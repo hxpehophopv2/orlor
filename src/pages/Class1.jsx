@@ -31,39 +31,21 @@ const Class1 = React.memo(() => {
       popup.className = 'term-pop term-pop-injected';
       popup.innerHTML = def;
       term.appendChild(popup);
+      term.setAttribute('tabindex', '0');
 
-      // GSAP Animations
-      const enter = () => {
-        term.classList.add('open');
-        gsap.killTweensOf(popup);
-        gsap.fromTo(popup, 
-          { opacity: 0, scale: 0.9, y: 15 }, 
-          { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: 'back.out(1.4)' }
-        );
-      };
-      
-      const leave = () => {
-        gsap.killTweensOf(popup);
-        gsap.to(popup, { 
-          opacity: 0, 
-          scale: 0.95, 
-          y: 10, 
-          duration: 0.2, 
-          ease: 'power2.in',
-          onComplete: () => term.classList.remove('open')
-        });
-      };
+      const toggleOpen = () => term.classList.add('open');
+      const toggleClose = () => term.classList.remove('open');
 
-      term.addEventListener('mouseenter', enter);
-      term.addEventListener('mouseleave', leave);
-      term.addEventListener('focus', enter);
-      term.addEventListener('blur', leave);
+      term.addEventListener('mouseenter', toggleOpen);
+      term.addEventListener('mouseleave', toggleClose);
+      term.addEventListener('focus', toggleOpen);
+      term.addEventListener('blur', toggleClose);
 
       handlers.push(() => {
-        term.removeEventListener('mouseenter', enter);
-        term.removeEventListener('mouseleave', leave);
-        term.removeEventListener('focus', enter);
-        term.removeEventListener('blur', leave);
+        term.removeEventListener('mouseenter', toggleOpen);
+        term.removeEventListener('mouseleave', toggleClose);
+        term.removeEventListener('focus', toggleOpen);
+        term.removeEventListener('blur', toggleClose);
       });
     });
 
@@ -71,13 +53,20 @@ const Class1 = React.memo(() => {
     const anatomyParts = mainRef.current.querySelectorAll('.anatomy .part');
     const anatomyDesc = mainRef.current.querySelector('#anatomyDesc');
     anatomyParts.forEach(el => {
-      const clickHandler = () => {
+      el.setAttribute('tabindex', '0');
+      const interactHandler = () => {
         anatomyParts.forEach(p => p.classList.remove('active'));
         el.classList.add('active');
         if (anatomyDesc) anatomyDesc.innerHTML = el.getAttribute('data-desc');
       };
-      el.addEventListener('click', clickHandler);
-      handlers.push(() => el.removeEventListener('click', clickHandler));
+      el.addEventListener('mouseenter', interactHandler);
+      el.addEventListener('focus', interactHandler);
+      el.addEventListener('click', interactHandler);
+      handlers.push(() => {
+        el.removeEventListener('mouseenter', interactHandler);
+        el.removeEventListener('focus', interactHandler);
+        el.removeEventListener('click', interactHandler);
+      });
     });
 
     // ---------- enabled/active matrix ----------
@@ -90,13 +79,20 @@ const Class1 = React.memo(() => {
     const matrixCells = mainRef.current.querySelectorAll('.matrix .cell');
     const matrixDetail = mainRef.current.querySelector('#matrixDetail');
     matrixCells.forEach(btn => {
-      const clickHandler = () => {
+      btn.setAttribute('tabindex', '0');
+      const interactHandler = () => {
         matrixCells.forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
         if (matrixDetail) matrixDetail.innerHTML = matrixData[btn.getAttribute('data-key')];
       };
-      btn.addEventListener('click', clickHandler);
-      handlers.push(() => btn.removeEventListener('click', clickHandler));
+      btn.addEventListener('mouseenter', interactHandler);
+      btn.addEventListener('focus', interactHandler);
+      btn.addEventListener('click', interactHandler);
+      handlers.push(() => {
+        btn.removeEventListener('mouseenter', interactHandler);
+        btn.removeEventListener('focus', interactHandler);
+        btn.removeEventListener('click', interactHandler);
+      });
     });
 
     // ---------- locked class pills ----------
@@ -115,7 +111,7 @@ const Class1 = React.memo(() => {
     return () => {
       handlers.forEach(h => h());
     };
-  }, [t, currentLang]); // Re-run when translations change
+  });
 
   return (
     <main ref={mainRef}>

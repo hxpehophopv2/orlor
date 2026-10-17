@@ -1,14 +1,31 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import Header from "./components/Header";
-import TableOfContents from "./components/TableOfContents";
+import Home from "./pages/Home";
+import SubjectLayout from "./layouts/SubjectLayout";
 import Class1 from "./pages/Class1";
 import Class2 from "./pages/Class2";
 import Class3 from "./pages/Class3";
 import Class4 from "./pages/Class4";
+import Class5 from "./pages/Class5";
+import INT134_Set1 from "./pages/INT134_Set1";
+import INT134_Set2 from "./pages/INT134_Set2";
+import INT134_Set3 from "./pages/INT134_Set3";
+import INT134_Set4 from "./pages/INT134_Set4";
+import INT182_Class1 from "./pages/INT182_Class1";
+import INT182_Class2 from "./pages/INT182_Class2";
+import INT182_Class3 from "./pages/INT182_Class3";
+import INT182_Class4 from "./pages/INT182_Class4";
+import INT182_Class5 from "./pages/INT182_Class5";
+import INT144_Class1 from "./pages/INT144_Class1";
+import INT144_Class2 from "./pages/INT144_Class2";
+import INT144_Class3 from "./pages/INT144_Class3";
+import INT144_Class4 from "./pages/INT144_Class4";
+import INT144_Class5 from "./pages/INT144_Class5";
 import { useI18n } from "./context/I18nContext";
 import gsap from "gsap";
 import LoadingScreen from "./components/LoadingScreen";
+import PageReveal from "./components/PageReveal";
+import { SetProvider } from "./context/SetContext";
 import "./index.css";
 import "./progress.css";
 
@@ -139,16 +156,38 @@ function App() {
       {showBootScreen && (
         <LoadingScreen onComplete={() => setShowBootScreen(false)} />
       )}
-      <Header />
-      <div className="overlay" id="overlay"></div>
-      <div className="layout">
-        <TableOfContents />
-        <Routes>
-          <Route path="/" element={<Navigate to="/class1" replace />} />
-          <Route path="/class1" element={<Class1 />} />
-          <Route path="/class2" element={<Class2 />} />
-          <Route path="/class3" element={<Class3 />} />
-          <Route path="/class4" element={<Class4 />} />
+      <SetProvider>
+        <PageReveal>
+          <Routes>
+            <Route path="/" element={<Home />} />
+          <Route path="/int134" element={<SubjectLayout />}>
+            <Route index element={<Navigate to="class1" replace />} />
+            <Route path="class1" element={<Class1 />} />
+            <Route path="class2" element={<Class2 />} />
+            <Route path="class3" element={<Class3 />} />
+            <Route path="class4" element={<Class4 />} />
+            <Route path="class5" element={<Class5 />} />
+            <Route path="set1" element={<INT134_Set1 />} />
+            <Route path="set2" element={<INT134_Set2 />} />
+            <Route path="set3" element={<INT134_Set3 />} />
+            <Route path="set4" element={<INT134_Set4 />} />
+          </Route>
+          <Route path="/int182" element={<SubjectLayout />}>
+            <Route index element={<Navigate to="class1" replace />} />
+            <Route path="class1" element={<INT182_Class1 />} />
+            <Route path="class2" element={<INT182_Class2 />} />
+            <Route path="class3" element={<INT182_Class3 />} />
+            <Route path="class4" element={<INT182_Class4 />} />
+            <Route path="class5" element={<INT182_Class5 />} />
+          </Route>
+          <Route path="/int144" element={<SubjectLayout />}>
+            <Route index element={<Navigate to="class1" replace />} />
+            <Route path="class1" element={<INT144_Class1 />} />
+            <Route path="class2" element={<INT144_Class2 />} />
+            <Route path="class3" element={<INT144_Class3 />} />
+            <Route path="class4" element={<INT144_Class4 />} />
+            <Route path="class5" element={<INT144_Class5 />} />
+          </Route>
           <Route
             path="*"
             element={
@@ -158,12 +197,42 @@ function App() {
             }
           />
         </Routes>
-      </div>
+      </PageReveal>
+      </SetProvider>
+
+      {/* Global Footer */}
+      <footer
+        style={{
+          textAlign: "center",
+          padding: "16px 20px",
+          color: "rgba(255,255,255,0.4)",
+          fontSize: "0.85rem",
+          borderTop: "1px solid rgba(255,255,255,0.05)",
+          background: "var(--aubergine-950)",
+        }}
+      >
+        made by{" "}
+        <a
+          href="https://github.com/hxpehophopv2"
+          target="_blank"
+          rel="noreferrer"
+          style={{
+            color: "var(--pink)",
+            textDecoration: "none",
+            fontWeight: "bold",
+          }}
+        >
+          Hope/Wáng
+        </a>{" "}
+        prompting AI for days
+      </footer>
 
       {/* Progress Indicator */}
-      <div className={`scroll-progress ${showProgress ? "visible" : ""}`}>
-        {scrollProgress}%
-      </div>
+      {location.pathname !== "/" && (
+        <div className={`scroll-progress ${showProgress ? "visible" : ""}`}>
+          {scrollProgress}%
+        </div>
+      )}
 
       <button
         id="toTop"

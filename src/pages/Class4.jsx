@@ -507,7 +507,7 @@ const PercentEncodingLab = () => {
    MAIN CLASS 4 PAGE
    ═══════════════════════════════════════════════ */
 const Class4 = React.memo(() => {
-  const { currentLang } = useI18n();
+  const { currentLang, t } = useI18n();
   const lang = currentLang === 'en' ? 'en' : 'th';
   const mainRef = useRef(null);
   const [quizContainer, setQuizContainer] = useState(null);
@@ -527,26 +527,26 @@ const Class4 = React.memo(() => {
       popup.className = 'term-pop term-pop-injected';
       popup.innerHTML = def;
       term.appendChild(popup);
+      term.setAttribute('tabindex', '0');
 
-      const enter = () => {
-        term.classList.add('open');
-        gsap.killTweensOf(popup);
-        gsap.fromTo(popup, { opacity: 0, scale: 0.9, y: 15 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: 'back.out(1.4)' });
-      };
-      const leave = () => {
-        gsap.killTweensOf(popup);
-        gsap.to(popup, { opacity: 0, scale: 0.95, y: 10, duration: 0.2, ease: 'power2.in', onComplete: () => term.classList.remove('open') });
-      };
-      term.addEventListener('mouseenter', enter);
-      term.addEventListener('mouseleave', leave);
+      const toggleOpen = () => term.classList.add('open');
+      const toggleClose = () => term.classList.remove('open');
+
+      term.addEventListener('mouseenter', toggleOpen);
+      term.addEventListener('mouseleave', toggleClose);
+      term.addEventListener('focus', toggleOpen);
+      term.addEventListener('blur', toggleClose);
+
       handlers.push(() => {
-        term.removeEventListener('mouseenter', enter);
-        term.removeEventListener('mouseleave', leave);
+        term.removeEventListener('mouseenter', toggleOpen);
+        term.removeEventListener('mouseleave', toggleClose);
+        term.removeEventListener('focus', toggleOpen);
+        term.removeEventListener('blur', toggleClose);
       });
     });
 
     return () => handlers.forEach(h => h());
-  }, [lang]);
+  });
 
   return (
     <main ref={mainRef}>
@@ -649,12 +649,19 @@ const Class4 = React.memo(() => {
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card">
             <h4><Globe style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#e95420' }} />0.0.0.0</h4>
-            <p>{lang === 'en' ? 'Every network address this machine has — including the one the internet reaches. Needs a firewall rule to let traffic in.' : 'ทุก network address ที่เครื่องนี้มี — รวมถึง address ที่อินเทอร์เน็ตเข้าถึงได้ ต้องมี {<span className="term" data-def="กฎของ Firewall ที่กำหนดว่าอนุญาตหรือปฏิเสธ traffic แบบใด (เช่น เปิดพอร์ต 80)">firewall rule</span>}'}</p>
+            <p>{lang === 'en' ? 'Every network address this machine has — including the one the internet reaches. Needs a firewall rule to let traffic in.' : <>ทุก network address ที่เครื่องนี้มี — รวมถึง address ที่อินเทอร์เน็ตเข้าถึงได้ ต้องมี <span className="term" data-def="กฎของ Firewall ที่กำหนดว่าอนุญาตหรือปฏิเสธ traffic แบบใด (เช่น เปิดพอร์ต 80)">firewall rule</span></>}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'rgba(16,185,129,0.35)' }}>
             <h4><Lock style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />127.0.0.1</h4>
-            <p>{lang === 'en' ? 'Loopback only — this machine and nothing else. Packets NEVER touch a network card. No firewall rule needed. MySQL is here by default for security.' : '{<span className="term" data-def="127.0.0.1 หรือ localhost เครือข่ายจำลองที่ใช้สื่อสารกันเองภายในเครื่อง">Loopback</span>} เท่านั้น — เครื่องนี้และไม่มีอะไรอื่น Packet ไม่แตะ {<span className="term" data-def="อุปกรณ์ที่ใช้เชื่อมต่อคอมพิวเตอร์เข้ากับเครือข่ายภายนอก">network card</span>} เลย ไม่ต้องมี firewall rule MySQL อยู่ที่นี่ by default เพื่อความปลอดภัย'}</p>
+            <p>{lang === 'en' ? 'Loopback only — this machine and nothing else. Packets NEVER touch a network card. No firewall rule needed. MySQL is here by default for security.' : <><span className="term" data-def="127.0.0.1 หรือ localhost เครือข่ายจำลองที่ใช้สื่อสารกันเองภายในเครื่อง">Loopback</span> เท่านั้น — เครื่องนี้และไม่มีอะไรอื่น Packet ไม่แตะ <span className="term" data-def="อุปกรณ์ที่ใช้เชื่อมต่อคอมพิวเตอร์เข้ากับเครือข่ายภายนอก">network card</span> เลย ไม่ต้องมี firewall rule MySQL อยู่ที่นี่ by default เพื่อความปลอดภัย</>}</p>
           </div>
+        </div>
+
+        <div className="callout" style={{ borderLeft: '4px solid #ef4444' }}>
+          <strong><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 6, color: '#ef4444' }} />{lang === 'en' ? 'Never open port 3306 in UFW.' : 'ห้ามเปิด port 3306 ใน UFW เด็ดขาด'}</strong>
+          {lang === 'en'
+            ? ' MySQL binds to 127.0.0.1 — by design. If you need MySQL Workbench access from your laptop, connect via an SSH tunnel, not by punching a hole in the firewall. A senior student once opened port 3306 to use Workbench during their final project demo. The professor asked why. There was no good answer.'
+            : ' MySQL bind กับ 127.0.0.1 — โดยตั้งใจ ถ้าคุณต้องการใช้ MySQL Workbench จากแล็ปท็อป ให้เชื่อมต่อผ่าน SSH tunnel ไม่ใช่เจาะรู firewall นักศึกษารุ่นพี่เคยเปิด port 3306 เพื่อใช้ Workbench ตอนสาธิตโปรเจกต์จบ อาจารย์ถามว่าเปิดไว้ทำไม ไม่มีคำตอบที่ดี'}
         </div>
       </section>
 
@@ -698,7 +705,7 @@ const Class4 = React.memo(() => {
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card">
             <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />sudo mysql</h4>
-            <p>{lang === 'en' ? 'Works with no password. You\'re root on Linux, MySQL trusts that. This is the unix_socket auth plugin — OS identity IS the credential.' : 'ทำงานได้โดยไม่ต้องใช้ password เพราะคุณเป็น root บน Linux MySQL เชื่อถือนั้น นี่คือ {<span className="term" data-def="ปลั๊กอินตรวจสอบสิทธิ์ของ MySQL ที่ใช้ตัวตนระดับ OS แทนรหัสผ่าน">unix_socket auth plugin</span>} — ตัวตนของ OS คือ credential'}</p>
+            <p>{lang === 'en' ? 'Works with no password. You\'re root on Linux, MySQL trusts that. This is the unix_socket auth plugin — OS identity IS the credential.' : <>ทำงานได้โดยไม่ต้องใช้ password เพราะคุณเป็น root บน Linux MySQL เชื่อถือนั้น นี่คือ <span className="term" data-def="ปลั๊กอินตรวจสอบสิทธิ์ของ MySQL ที่ใช้ตัวตนระดับ OS แทนรหัสผ่าน">unix_socket auth plugin</span> — ตัวตนของ OS คือ credential</>}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
             <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />mysql (no sudo)</h4>
@@ -718,6 +725,12 @@ const Class4 = React.memo(() => {
             ? 'This is not politeness. An application that can only touch its own data cannot destroy anything else when it is wrong — or when somebody else is driving it.'
             : 'นี่ไม่ใช่แค่ความสุภาพ Application ที่สัมผัสได้เฉพาะข้อมูลของตัวเองไม่สามารถทำลายสิ่งอื่นได้ แม้จะมีข้อผิดพลาด — หรือเมื่อมีคนอื่นควบคุมมัน'}
         </p>
+
+        <div className="callout tip">
+          <strong><span dangerouslySetInnerHTML={{ __html: t("c4_srv_title") }} /></strong>
+          <p style={{ marginTop: 8 }} dangerouslySetInnerHTML={{ __html: t("c4_srv_p1") }}></p>
+          <p style={{ marginTop: 8 }} dangerouslySetInnerHTML={{ __html: t("c4_srv_p2") }}></p>
+        </div>
 
         <Terminal title="sysadmin@lvm68001">
           <span className="ln t-comment">-- Three scripts, read them BEFORE you run them</span>
@@ -784,6 +797,17 @@ const Class4 = React.memo(() => {
           <span className="ln t-out">| 68130500035 | Teeruch   | Songtalay | IT    |</span>
           <span className="ln t-out">+-------------+-----------+-----------+-------+</span>
         </Terminal>
+
+        <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)', marginTop: 16 }}>
+          <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
+            <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />{lang === 'en' ? 'schema.sql — NOT idempotent' : 'schema.sql — ไม่ใช่ idempotent'}</h4>
+            <p>{lang === 'en' ? 'Run it twice and it errors: "Table students already exists." It creates structure — it cannot create what already exists. If you need to re-run it, you must DROP the table first.' : 'รันซ้ำแล้วจะ error: "Table students already exists." มันสร้างโครงสร้าง — สร้างสิ่งที่มีอยู่แล้วไม่ได้ ถ้าจะรันซ้ำต้อง DROP table ก่อน'}</p>
+          </div>
+          <div className="compare-card" style={{ borderColor: 'rgba(16,185,129,0.35)' }}>
+            <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />{lang === 'en' ? 'seed.sql — idempotent' : 'seed.sql — เป็น idempotent'}</h4>
+            <p>{lang === 'en' ? 'Starts with DELETE FROM students — wipes and re-inserts every time. Run it 10 times, you always end up with the same known state. Safe to re-run; dangerous on a real production database that has real data.' : 'เริ่มต้นด้วย DELETE FROM students — ล้างและแทรกใหม่ทุกครั้ง รัน 10 รอบก็ได้ state เดิมเสมอ รันซ้ำได้ปลอดภัย แต่อันตรายบน database จริงที่มีข้อมูลจริง'}</p>
+          </div>
+        </div>
       </section>
 
       {/* ── SECTION 4: APPLICATION SETUP ── */}
@@ -798,6 +822,25 @@ const Class4 = React.memo(() => {
             : 'การ deploy โปรแกรมไม่ใช่แค่การ copy ไฟล์ มันมาพร้อมกับรายการสิ่งที่ต้องการและคำอธิบายตารางที่คาดหวัง และจะไม่รันจนกว่าทั้งสองอย่างจะถูกจัดการ'}
         </p>
 
+        <div className="callout">
+          <strong>{lang === 'en' ? 'The /health endpoint pattern:' : 'Pattern ของ /health endpoint:'}</strong>
+          {lang === 'en'
+            ? ' How do you know your server is alive? Add one endpoint — GET /health — that requires no database. If it responds, the process is running. If it times out, the process is dead. This is the one endpoint you can always call, even when the database is down. Every other endpoint that touches the DB will return 500 (Internal Server Error) until the database comes back.'
+            : ' คุณรู้ได้ยังไงว่า server ยังมีชีวิตอยู่? เพิ่มหนึ่ง endpoint — GET /health — ที่ไม่ต้องใช้ database ถ้ามันตอบ แปลว่า process ยังรันอยู่ ถ้า timeout แปลว่า process ตายแล้ว นี่คือ endpoint เดียวที่เรียกได้เสมอ แม้ database จะล่ม ส่วน endpoint อื่นที่แตะ DB จะคืน 500 (Internal Server Error) จนกว่า database จะกลับมา'}
+        </div>
+        <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(3,1fr)', marginBottom: 24 }}>
+          {[{ code: '200', label: lang === 'en' ? 'GET /health' : 'GET /health', desc: lang === 'en' ? 'Process alive, no DB needed' : 'Process มีชีวิต ไม่ต้องใช้ DB', color: '#10b981' },
+            { code: '500', label: lang === 'en' ? 'GET /students' : 'GET /students', desc: lang === 'en' ? 'DB is down — internal error' : 'DB ล่ม — internal error', color: '#ef4444' },
+            { code: '503', label: lang === 'en' ? 'GET /students' : 'GET /students', desc: lang === 'en' ? 'DB overloaded — bad gateway' : 'DB รับไม่ไหว — bad gateway', color: '#f59e0b' },
+          ].map(item => (
+            <div key={item.code + item.label} className="compare-card" style={{ borderColor: `${item.color}55`, textAlign: 'center' }}>
+              <div style={{ fontSize: '1.6rem', fontWeight: 700, color: item.color, fontFamily: 'Ubuntu Mono, monospace' }}>{item.code}</div>
+              <code style={{ fontSize: '0.72rem', display: 'block', marginBottom: 6, color: 'var(--ink-soft)' }}>{item.label}</code>
+              <p style={{ fontSize: '0.8rem', margin: 0 }}>{item.desc}</p>
+            </div>
+          ))}
+        </div>
+
         <h3 className="sub-title">{lang === 'en' ? 'npm ci vs npm install — A Critical Difference' : 'npm ci vs npm install — ความแตกต่างที่สำคัญมาก'}</h3>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
@@ -806,7 +849,7 @@ const Class4 = React.memo(() => {
           </div>
           <div className="compare-card" style={{ borderColor: 'rgba(16,185,129,0.35)' }}>
             <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />npm ci</h4>
-            <p>{lang === 'en' ? 'Installs EXACTLY as recorded in package-lock.json. Refuses to guess. Requires package-lock.json to exist. This is the deployment command.' : 'ติดตั้งตาม {<span className="term" data-def="ไฟล์ที่ล็อกเวอร์ชันที่แน่นอนของทุก package ที่ติดตั้ง (รับประกันว่าติดตั้งใหม่จะได้ของเหมือนเดิม)">package-lock.json</span>} เป๊ะๆ ปฏิเสธการเดา ต้องมีไฟล์นี้อยู่ นี่คือคำสั่งสำหรับ deployment'}</p>
+            <p>{lang === 'en' ? 'Installs EXACTLY as recorded in package-lock.json. Refuses to guess. Requires package-lock.json to exist. This is the deployment command.' : <>ติดตั้งตาม <span className="term" data-def="ไฟล์ที่ล็อกเวอร์ชันที่แน่นอนของทุก package ที่ติดตั้ง (รับประกันว่าติดตั้งใหม่จะได้ของเหมือนเดิม)">package-lock.json</span> เป๊ะๆ ปฏิเสธการเดา ต้องมีไฟล์นี้อยู่ นี่คือคำสั่งสำหรับ deployment</>}</p>
           </div>
         </div>
 

@@ -540,7 +540,7 @@ const ServerBlockSim = () => {
    MAIN CLASS 3 PAGE
    ═══════════════════════════════════════════════ */
 const Class3 = React.memo(() => {
-  const { currentLang } = useI18n();
+  const { currentLang, t } = useI18n();
   const lang = currentLang === 'en' ? 'en' : 'th';
   const mainRef = useRef(null);
   const [quizContainer, setQuizContainer] = useState(null);
@@ -560,26 +560,26 @@ const Class3 = React.memo(() => {
       popup.className = 'term-pop term-pop-injected';
       popup.innerHTML = def;
       term.appendChild(popup);
+      term.setAttribute('tabindex', '0');
 
-      const enter = () => {
-        term.classList.add('open');
-        gsap.killTweensOf(popup);
-        gsap.fromTo(popup, { opacity: 0, scale: 0.9, y: 15 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: 'back.out(1.4)' });
-      };
-      const leave = () => {
-        gsap.killTweensOf(popup);
-        gsap.to(popup, { opacity: 0, scale: 0.95, y: 10, duration: 0.2, ease: 'power2.in', onComplete: () => term.classList.remove('open') });
-      };
-      term.addEventListener('mouseenter', enter);
-      term.addEventListener('mouseleave', leave);
+      const toggleOpen = () => term.classList.add('open');
+      const toggleClose = () => term.classList.remove('open');
+
+      term.addEventListener('mouseenter', toggleOpen);
+      term.addEventListener('mouseleave', toggleClose);
+      term.addEventListener('focus', toggleOpen);
+      term.addEventListener('blur', toggleClose);
+
       handlers.push(() => {
-        term.removeEventListener('mouseenter', enter);
-        term.removeEventListener('mouseleave', leave);
+        term.removeEventListener('mouseenter', toggleOpen);
+        term.removeEventListener('mouseleave', toggleClose);
+        term.removeEventListener('focus', toggleOpen);
+        term.removeEventListener('blur', toggleClose);
       });
     });
 
     return () => handlers.forEach(h => h());
-  }, [lang]);
+  });
 
   return (
     <main ref={mainRef}>
@@ -650,8 +650,8 @@ const Class3 = React.memo(() => {
         </h2>
         <p>
           {lang === 'en'
-            ? '"{<span className="term" data-def="Advanced Package Tool: เครื่องมือติดตั้งและจัดการ software ใน Ubuntu/Debian">apt install</span>} nginx" does not install nginx. It installs whichever nginx this machine has been told about. And there are two completely different builds.'
-            : '"{<span className="term" data-def="Advanced Package Tool: เครื่องมือติดตั้งและจัดการ software ใน Ubuntu/Debian">apt install</span>} nginx" ไม่ได้ติดตั้ง nginx — มันติดตั้ง nginx ตัวที่เครื่องนี้ถูกบอกให้รู้จัก และมีสอง build ที่แตกต่างกันโดยสิ้นเชิง'}
+            ? <>"<span className="term" data-def="Advanced Package Tool: เครื่องมือติดตั้งและจัดการ software ใน Ubuntu/Debian">apt install</span> nginx" does not install nginx. It installs whichever nginx this machine has been told about. And there are two completely different builds.</>
+            : <>"<span className="term" data-def="Advanced Package Tool: เครื่องมือติดตั้งและจัดการ software ใน Ubuntu/Debian">apt install</span> nginx" ไม่ได้ติดตั้ง nginx — มันติดตั้ง nginx ตัวที่เครื่องนี้ถูกบอกให้รู้จัก และมีสอง build ที่แตกต่างกันโดยสิ้นเชิง</>}
         </p>
 
         <div className="callout warn">
@@ -763,14 +763,14 @@ const Class3 = React.memo(() => {
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.4)' }}>
             <h4 style={{ color: '#f87171' }}><Server style={{ width: 14, height: 14, display: 'inline', marginRight: 4 }} /> {lang === 'en' ? 'Master Process (root)' : 'Master Process (root)'}</h4>
             <ul>
-              <li>{lang === 'en' ? 'Binds port 80 (needs root — ports < 1024 need privilege)' : 'Bind port 80 ต้องการ {<span className="term" data-def="ผู้ดูแลระบบสูงสุดใน Linux (Superuser)">root</span>} เพราะ port < 1024 ต้องมีสิทธิ์'}</li>
+              <li>{lang === 'en' ? 'Binds port 80 (needs root — ports < 1024 need privilege)' : <>Bind port 80 ต้องการ <span className="term" data-def="ผู้ดูแลระบบสูงสุดใน Linux (Superuser)">root</span> เพราะ port {'<'} 1024 ต้องมีสิทธิ์</>}</li>
               <li>{lang === 'en' ? 'Reads and validates nginx.conf' : 'อ่านและตรวจสอบ nginx.conf'}</li>
               <li>{lang === 'en' ? 'Spawns worker processes' : 'สร้าง worker processes'}</li>
               <li>{lang === 'en' ? 'Does NOT handle actual web requests' : 'ไม่ได้จัดการ web request จริงๆ'}</li>
             </ul>
           </div>
           <div className="compare-card" style={{ borderColor: 'rgba(16,185,129,0.4)' }}>
-            <h4 style={{ color: '#34d399' }}><Layers style={{ width: 14, height: 14, display: 'inline', marginRight: 4 }} /> {lang === 'en' ? 'Worker Processes (nginx user)' : '{<span className="term" data-def="โพรเซสลูกที่รับหน้าที่เสิร์ฟไฟล์ให้ user จริงๆ โดยลดสิทธิ์ลงมาเพื่อความปลอดภัย">Worker Processes</span>} (nginx user)'}</h4>
+            <h4 style={{ color: '#34d399' }}><Layers style={{ width: 14, height: 14, display: 'inline', marginRight: 4 }} /> {lang === 'en' ? 'Worker Processes (nginx user)' : <><span className="term" data-def="โพรเซสลูกที่รับหน้าที่เสิร์ฟไฟล์ให้ user จริงๆ โดยลดสิทธิ์ลงมาเพื่อความปลอดภัย">Worker Processes</span> (nginx user)</>}</h4>
             <ul>
               <li>{lang === 'en' ? 'Handle all actual HTTP requests' : 'จัดการ HTTP request จริงทั้งหมด'}</li>
               <li>{lang === 'en' ? 'Read your HTML/CSS/JS files from disk' : 'อ่านไฟล์ HTML/CSS/JS จาก disk'}</li>
@@ -948,6 +948,10 @@ const Class3 = React.memo(() => {
           <span className="ln t-out">    {'}'}</span>
           <span className="ln t-out">{'}'}</span>
         </Terminal>
+        
+        <div className="callout" style={{ marginTop: 12 }}>
+          <p dangerouslySetInnerHTML={{ __html: t("c3_www_note") }}></p>
+        </div>
       </section>
 
       {/* ── SECTION 5: WHAT A STATIC SERVER CANNOT DO ── */}

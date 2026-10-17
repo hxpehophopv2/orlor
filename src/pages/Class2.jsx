@@ -925,30 +925,26 @@ const Class2 = React.memo(() => {
       popup.className = 'term-pop term-pop-injected';
       popup.innerHTML = def;
       term.appendChild(popup);
+      term.setAttribute('tabindex', '0');
 
-      const enter = () => {
-        term.classList.add('open');
-        gsap.killTweensOf(popup);
-        gsap.fromTo(popup, { opacity: 0, scale: 0.9, y: 15 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: 'back.out(1.4)' });
-      };
-      const leave = () => {
-        gsap.killTweensOf(popup);
-        gsap.to(popup, { opacity: 0, scale: 0.95, y: 10, duration: 0.2, ease: 'power2.in', onComplete: () => term.classList.remove('open') });
-      };
-      term.addEventListener('mouseenter', enter);
-      term.addEventListener('mouseleave', leave);
-      term.addEventListener('focus', enter);
-      term.addEventListener('blur', leave);
+      const toggleOpen = () => term.classList.add('open');
+      const toggleClose = () => term.classList.remove('open');
+
+      term.addEventListener('mouseenter', toggleOpen);
+      term.addEventListener('mouseleave', toggleClose);
+      term.addEventListener('focus', toggleOpen);
+      term.addEventListener('blur', toggleClose);
+
       handlers.push(() => {
-        term.removeEventListener('mouseenter', enter);
-        term.removeEventListener('mouseleave', leave);
-        term.removeEventListener('focus', enter);
-        term.removeEventListener('blur', leave);
+        term.removeEventListener('mouseenter', toggleOpen);
+        term.removeEventListener('mouseleave', toggleClose);
+        term.removeEventListener('focus', toggleOpen);
+        term.removeEventListener('blur', toggleClose);
       });
     });
 
     return () => handlers.forEach(h => h());
-  }, []);
+  });
 
   return (
     <main ref={mainRef}>
