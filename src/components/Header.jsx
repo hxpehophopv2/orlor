@@ -32,7 +32,10 @@ const Header = () => {
           .map((part, index, arr) => {
             const isINT182 = location.pathname.includes("/int182");
             const isINT144 = location.pathname.includes("/int144");
-            const accentColor = isINT182
+            const isINT191 = location.pathname.includes("/int191");
+            const accentColor = isINT191
+              ? "hsl(262, 80%, 72%)"
+              : isINT182
               ? "#f472b6"
               : isINT144
                 ? "hsl(185, 70%, 55%)"

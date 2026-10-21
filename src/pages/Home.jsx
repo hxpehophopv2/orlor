@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useI18n } from "../context/I18nContext";
-import { Server, BookOpen, Users, Lock, ArrowRight, Globe } from "lucide-react";
+import { Server, BookOpen, Users, Database, Lock, ArrowRight, Globe } from "lucide-react";
 
 export default function Home() {
   const { currentLang, changeLanguage } = useI18n();
@@ -284,6 +284,76 @@ export default function Home() {
                 display: "flex",
                 alignItems: "center",
                 color: "var(--int144)",
+                fontWeight: "bold",
+                fontSize: "0.9rem",
+              }}
+            >
+              {currentLang === "en" ? "Enter Course" : "เข้าเรียน"}
+              <ArrowRight
+                className="arrow-icon"
+                size={16}
+                style={{ marginLeft: "6px", transition: "transform 0.3s ease" }}
+              />
+            </div>
+          </div>
+
+          {/* INT191 */}
+          <div
+            className="compare-card"
+            onClick={() => navigate("/int191/class6")}
+            style={{
+              cursor: "pointer",
+              transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+              borderColor: "var(--line)",
+              background: "var(--card)",
+              display: "flex",
+              flexDirection: "column",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = "var(--int191)";
+              e.currentTarget.style.transform = "scale(1.02)";
+              e.currentTarget.querySelector(".arrow-icon").style.transform =
+                "translateX(4px)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = "var(--line)";
+              e.currentTarget.style.transform = "scale(1)";
+              e.currentTarget.querySelector(".arrow-icon").style.transform =
+                "translateX(0)";
+            }}
+          >
+            <h4
+              style={{
+                color: "var(--int191)",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                fontSize: "1.2rem",
+                marginBottom: "8px",
+              }}
+            >
+              <Database size={24} /> INT191
+            </h4>
+            <div
+              style={{
+                fontWeight: "bold",
+                marginBottom: "12px",
+                color: "var(--ink)",
+              }}
+            >
+              Relational Database Concepts and Design
+            </div>
+            <p style={{ color: "var(--ink-soft)", flex: 1 }}>
+              {currentLang === "en"
+                ? "Learn how to design relational databases: logical design, enhanced ER, and normalization."
+                : "เรียนรู้การออกแบบฐานข้อมูลเชิงสัมพันธ์: logical design, enhanced ER และ normalization"}
+            </p>
+            <div
+              style={{
+                marginTop: "20px",
+                display: "flex",
+                alignItems: "center",
+                color: "var(--int191)",
                 fontWeight: "bold",
                 fontSize: "0.9rem",
               }}

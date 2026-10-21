@@ -2,6 +2,7 @@ import React from "react";
 import { useLocation, Link } from "react-router-dom";
 import { useI18n } from "../context/I18nContext";
 import { useSetContext } from "../context/SetContext";
+import { INT191, INT191_CLASSES } from "../data/int191";
 import { Circle, CheckCircle2, XCircle } from "lucide-react";
 
 const toc2_th = [
@@ -228,6 +229,8 @@ const TableOfContents = () => {
   const location = useLocation();
   const isINT182 = location.pathname.startsWith("/int182");
   const isINT144 = location.pathname.startsWith("/int144");
+  const isINT191 = location.pathname.startsWith("/int191");
+  const int191Class = INT191_CLASSES.find((n) => location.pathname.includes(`/int191/class${n}`));
   const isInt144C1 = location.pathname.includes("/int144/class1");
   const isInt144C2 = location.pathname.includes("/int144/class2");
   const isInt144C3 = location.pathname.includes("/int144/class3");
@@ -505,6 +508,22 @@ const TableOfContents = () => {
           </Link>
         </>
       )}
+      {isINT191 &&
+        INT191_CLASSES.map((n) => (
+          <Link
+            key={n}
+            to={`/int191/class${n}`}
+            className={`class-pill ${int191Class === n ? "active" : ""}`}
+            style={{
+              textDecoration: "none",
+              width: "100%",
+              boxSizing: "border-box",
+            }}
+          >
+            {currentLang === "en" ? `Class ${n}: ` : `คลาส ${n}: `}
+            {INT191[n].title}
+          </Link>
+        ))}
       {isINT144 && (
         <>
           <Link
@@ -580,7 +599,18 @@ const TableOfContents = () => {
   let tocTitle;
   let tocList;
 
-  if (isINT144) {
+  if (isINT191) {
+    if (int191Class) {
+      tocTitle =
+        (currentLang === "en" ? `Class ${int191Class} · ` : `สารบัญคลาส ${int191Class} · `) +
+        INT191[int191Class].title;
+      tocList = INT191[int191Class].sections.map(([id, label]) => (
+        <li key={id}>
+          <a href={`#${id}`}>{label}</a>
+        </li>
+      ));
+    }
+  } else if (isINT144) {
     if (isInt144C1) {
       tocTitle =
         currentLang === "en"

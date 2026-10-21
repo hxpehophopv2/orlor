@@ -21,6 +21,11 @@ import INT144_Class2 from "./pages/INT144_Class2";
 import INT144_Class3 from "./pages/INT144_Class3";
 import INT144_Class4 from "./pages/INT144_Class4";
 import INT144_Class5 from "./pages/INT144_Class5";
+import INT191_Class6 from "./pages/INT191_Class6";
+import INT191_Class7 from "./pages/INT191_Class7";
+import INT191_Class8 from "./pages/INT191_Class8";
+import INT191_Class9 from "./pages/INT191_Class9";
+import INT191_Class10 from "./pages/INT191_Class10";
 import { useI18n } from "./context/I18nContext";
 import gsap from "gsap";
 import LoadingScreen from "./components/LoadingScreen";
@@ -187,6 +192,14 @@ function App() {
             <Route path="class3" element={<INT144_Class3 />} />
             <Route path="class4" element={<INT144_Class4 />} />
             <Route path="class5" element={<INT144_Class5 />} />
+          </Route>
+          <Route path="/int191" element={<SubjectLayout />}>
+            <Route index element={<Navigate to="class6" replace />} />
+            <Route path="class6" element={<INT191_Class6 />} />
+            <Route path="class7" element={<INT191_Class7 />} />
+            <Route path="class8" element={<INT191_Class8 />} />
+            <Route path="class9" element={<INT191_Class9 />} />
+            <Route path="class10" element={<INT191_Class10 />} />
           </Route>
           <Route
             path="*"

@@ -6,7 +6,7 @@ import TableOfContents from '../components/TableOfContents';
 export default function SubjectLayout() {
   const { pathname } = useLocation();
   // Theme classes live in index.css; contents keeps header/sidebar/main in the same grid flow.
-  const theme = pathname.startsWith('/int144') ? 'int144-theme' : pathname.startsWith('/int182') ? 'int182-theme' : '';
+  const theme = pathname.startsWith('/int191') ? 'int191-theme' : pathname.startsWith('/int144') ? 'int144-theme' : pathname.startsWith('/int182') ? 'int182-theme' : '';
   return (
     <div className={theme} style={{ display: 'contents' }}>
       <Header />

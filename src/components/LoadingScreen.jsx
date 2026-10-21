@@ -62,7 +62,7 @@ const LoadingScreen = ({ onComplete }) => {
     let currentLine = 0;
     // Calculate interval to make loading relatively fast but observable (e.g., total 2.5s)
     // 2500ms / 45 lines = ~55ms per line
-    const intervalTime = 25;
+    const intervalTime = 15;
 
     const interval = setInterval(() => {
       if (currentLine < asciiArtLines.length) {
@@ -77,7 +77,7 @@ const LoadingScreen = ({ onComplete }) => {
             ease: "power2.inOut",
             onComplete: onComplete,
           });
-        }, 200);
+        }, 50);
       }
     }, intervalTime);
 

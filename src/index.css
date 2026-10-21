@@ -16,6 +16,10 @@
   --int144-dark: hsl(197, 85%, 28%);
   --int144-light: hsl(185, 70%, 85%);
   --int144-soft: hsla(185, 70%, 55%, 0.12);
+  --int191: hsl(262, 80%, 72%);
+  --int191-dark: hsl(262, 60%, 40%);
+  --int191-light: hsl(262, 80%, 90%);
+  --int191-soft: hsla(262, 80%, 72%, 0.14);
   --paper: #fbf8f6;
   --paper-alt: #f3eae5;
   --card: #ffffff;
@@ -39,6 +43,14 @@
   --orange-dark: var(--pink-dark);
   --orange-light: var(--pink-light);
   --orange-soft: var(--pink-soft);
+}
+
+/* INT191 Theme Override */
+.int191-theme {
+  --orange: var(--int191);
+  --orange-dark: var(--int191-dark);
+  --orange-light: var(--int191-light);
+  --orange-soft: var(--int191-soft);
 }
 
 /* INT144 Theme Override */
@@ -3400,4 +3412,145 @@ select:focus:not(:focus-visible),
 summary:focus:not(:focus-visible),
 svg *:focus:not(:focus-visible) {
   outline: none;
+}
+
+/* INT191 graphics: key chips, table cards, small data tables */
+.chip {
+  display: inline-block;
+  font: 700 11px/1 "Ubuntu Mono", monospace;
+  padding: 3px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--orange-dark);
+  color: var(--orange-dark);
+  background: var(--card);
+}
+.chip-pk {
+  background: var(--orange-dark);
+  color: var(--card);
+}
+.chip-nn,
+.chip-uk,
+.chip-ck {
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+}
+.chip-new {
+  background: var(--success-bg);
+  border-color: var(--success);
+  color: var(--success);
+}
+.tc {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  overflow: hidden;
+  font-size: 0.85rem;
+}
+.tc-hl {
+  border-color: var(--orange-dark);
+  box-shadow: 0 0 0 1px var(--orange-dark);
+}
+.tc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--paper-alt);
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.tc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.tc-row:last-child {
+  border-bottom: 0;
+}
+.tc-row-hl {
+  background: var(--orange-soft);
+}
+.tc-name {
+  flex: 1 1 90px;
+  font-weight: 600;
+}
+.tc-chips {
+  display: flex;
+  gap: 4px;
+}
+.tc-type {
+  color: var(--ink-soft);
+  font: 0.78rem "Ubuntu Mono", monospace;
+}
+.dt {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 0 8px;
+}
+.dt th {
+  background: var(--paper-alt);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+.dt td,
+.dt tr:nth-child(even) td {
+  background: var(--card);
+  vertical-align: middle;
+}
+.dt tr:last-child td {
+  border-bottom: 0;
+}
+.dt tr.dt-hl td {
+  background: var(--orange-soft);
+}
+.dt tr.dt-bad td {
+  background: var(--fail-bg);
+  color: var(--ink);
+  font-weight: 700;
+}
+.dt td.dt-col {
+  background: var(--orange-soft);
+}
+.dt td.dt-col em {
+  font-style: normal;
+}
+pre.sql {
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  overflow-x: auto;
+  font: 0.8rem/1.5 "Ubuntu Mono", monospace;
+  color: var(--ink);
+}
+.dt td.dt-cell {
+  background: var(--orange-light);
+}
+.dt tr.dt-gone td {
+  text-decoration: line-through;
+}
+.dt-wide th,
+.dt-wide td {
+  white-space: nowrap;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+}
+/* Glossary terms inside scrolling tables: no popup, since the wrapper would clip it. */
+.tbl-wrap .term {
+  border-bottom: 0;
+  cursor: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.tbl-wrap .term-pop {
+  display: none;
 }
