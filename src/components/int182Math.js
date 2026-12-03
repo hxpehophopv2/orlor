@@ -403,3 +403,104 @@ export function distanceSpread(d, n = 200, seed = 11) {
   }
   return { near, far, ratio: near / far };
 }
+
+/* ---------- Class 11 ---------- */
+
+// Activation functions. The perceptron uses the unit step (z > 0 gives 1).
+export const ACT = {
+  step: (z) => (z > 0 ? 1 : 0),
+  sigmoid: (z) => 1 / (1 + Math.exp(-z)),
+  tanh: Math.tanh,
+  relu: (z) => Math.max(0, z),
+};
+
+// Truth tables for the rows 00, 01, 10, 11.
+export const GATE_ROWS = [[0, 0], [0, 1], [1, 0], [1, 1]];
+export const GATES = { AND: [0, 0, 0, 1], OR: [0, 1, 1, 1], XOR: [0, 1, 1, 0] };
+export const perceptronOut = (w1, w2, b, x1, x2) => ACT.step(w1 * x1 + w2 * x2 + b);
+export const solves = (gate, w1, w2, b) => GATE_ROWS.every(([a, c], i) => perceptronOut(w1, w2, b, a, c) === GATES[gate][i]);
+
+// Sum of squared errors.
+export const sse = (errors) => errors.reduce((s, e) => s + e * e, 0);
+
+// A toy loss with a global minimum near x = -2.4 and a local one near x = 2.1, for the gradient descent demo.
+export const lossToy = (x) => x ** 4 / 20 - x ** 2 / 2 + 0.3 * x + 2;
+export const lossGrad = (x) => x ** 3 / 5 - x + 0.3;
+// Positions after each gradient step, kept inside [-4, 4] so the demo stays on screen.
+export function descend(x0, lr, steps) {
+  const path = [x0];
+  let x = x0;
+  for (let i = 0; i < steps; i++) {
+    x = Math.max(-4, Math.min(4, x - lr * lossGrad(x)));
+    path.push(x);
+  }
+  return path;
+}
+
+// Class 12. The seven fixes on slide 22: [English, Thai].
+export const MITIGATION = [
+  ['Bias detection', 'ตรวจหา bias'],
+  ['Debiasing algorithms', 'อัลกอริทึมลด bias'],
+  ['Diverse training data', 'ข้อมูลฝึกที่หลากหลาย'],
+  ['Regular audits', 'ตรวจสอบเป็นประจำ'],
+  ['Transparency and explainability', 'ความโปร่งใสและการอธิบายได้'],
+  ['Ethical AI practices', 'แนวปฏิบัติ AI ที่มีจริยธรรม'],
+  ['Reinforcement learning with human feedback (RLHF)', 'reinforcement learning จาก feedback ของคน (RLHF)'],
+];
+// The eight bias types on slide 21. fix indexes MITIGATION.
+export const BIAS_TYPES = [
+  { name: 'Sampling bias', fix: 2, ex: ['The lecturer\'s case: screening data collected only from people aged 50 to 60, then used on everyone.', 'กรณีของอาจารย์: ข้อมูลคัดกรองที่เก็บจากคนอายุ 50 ถึง 60 เท่านั้น แล้วนำไปใช้กับทุกคน'] },
+  { name: 'Algorithmic bias', fix: 1, ex: ['A hiring model that learns past managers favoured one group and keeps scoring that group higher.', 'โมเดลรับสมัครงานที่เรียนว่าผู้จัดการในอดีตชอบกลุ่มหนึ่ง แล้วให้คะแนนกลุ่มนั้นสูงต่อไป'] },
+  { name: 'Confirmation bias', fix: 3, ex: ['A team keeps the test results that support the model it already likes and drops the rest.', 'ทีมเก็บผลทดสอบที่สนับสนุนโมเดลที่ชอบอยู่แล้ว และทิ้งผลที่เหลือ'] },
+  { name: 'Measurement bias', fix: 0, ex: ['A health feature that needs an expensive test, so poorer patients have it missing or recorded late.', 'feature สุขภาพที่ต้องใช้การตรวจราคาแพง ผู้ป่วยที่มีฐานะน้อยจึงไม่มีค่าหรือบันทึกช้า'] },
+  { name: 'Generative bias', fix: 6, ex: ['Ask an image model for "a doctor" and get the same look every time, with no real diversity.', 'สั่งโมเดลภาพว่า "หมอ" แล้วได้หน้าตาแบบเดียวทุกครั้ง ไม่มีความหลากหลายจริง'] },
+  { name: 'Reporting bias', fix: 4, ex: ['The lecturer\'s case: a team shows the cases the model gets right and hides the errors.', 'กรณีของอาจารย์: ทีมแสดงกรณีที่โมเดลตอบถูก และซ่อนกรณีที่ผิด'] },
+  { name: 'Automation bias', fix: 5, ex: ['The Uber safety driver trusted the self-driving system and was looking down when it failed.', 'คนขับสำรองของ Uber เชื่อระบบขับเอง และก้มมองที่อื่นตอนที่ระบบพลาด'] },
+  { name: 'Group bias', fix: 3, ex: ['The lecturer\'s case: a recommender that gives women many promotions and older men none.', 'กรณีของอาจารย์: ระบบแนะนำที่ให้ผู้หญิงได้โปรโมชันมาก แต่ผู้ชายสูงวัยไม่ได้เลย'] },
+];
+
+// Uber, Tempe, Arizona, 18 March 2018, from the NTSB report. t = seconds before impact.
+export const UBER_EVENTS = [
+  { t: 5.6, en: 'The system first detects the pedestrian and labels her a vehicle.', th: 'ระบบตรวจพบคนเดินเท้าครั้งแรก และติด label ว่าเป็นรถ' },
+  { t: 4, en: 'The label keeps flipping between vehicle, other and bicycle. Each flip throws away her tracked path, so the system cannot predict she is crossing.', th: 'label สลับไปมาระหว่างรถ อื่นๆ และจักรยาน ทุกครั้งที่สลับ ระบบทิ้งเส้นทางที่ติดตามไว้ จึงทำนายไม่ได้ว่าเธอกำลังข้ามถนน' },
+  { t: 1.2, en: 'The system decides a crash is coming. By design it holds back for 1 second before acting.', th: 'ระบบตัดสินว่าจะชน แต่ถูกออกแบบให้รอ 1 วินาทีก่อนลงมือ' },
+  { t: 0.2, en: 'An alarm sounds and the car starts to slow. Too late.', th: 'เสียงเตือนดังและรถเริ่มชะลอ สายเกินไปแล้ว' },
+  { t: 0.02, en: 'The safety driver, who had been looking down, grabs the wheel.', th: 'คนขับสำรองที่ก้มมองอยู่ คว้าพวงมาลัย' },
+  { t: 0, en: 'Impact. She dies of her injuries.', th: 'ชน เธอเสียชีวิตจากอาการบาดเจ็บ' },
+];
+// Events already reached when the clock shows t seconds before impact.
+export const uberAt = (t) => UBER_EVENTS.filter((e) => e.t >= t);
+
+// The five principles on slide 12, and the lecturer's cases mapped onto them and onto ART.
+export const PRINCIPLES = ['fairness', 'transparency', 'accountability', 'privacy', 'safety'];
+export const CASES = [
+  { id: 'face', name: ['Face-reading hiring app', 'แอปอ่านหน้าคัดคนเข้าทำงาน'], p: ['fairness', 'transparency', 'privacy'], art: 'AT',
+    why: ['Judges applicants by their face from CCTV. Nobody can explain a rejection, and the footage was never consented to for hiring. The lecturer refused to advise on it.', 'ตัดสินผู้สมัครจากหน้าตาในกล้องวงจรปิด ไม่มีใครอธิบายได้ว่าทำไมถูกปฏิเสธ และไม่ได้ขอความยินยอมใช้ภาพเพื่อคัดคน อาจารย์ปฏิเสธที่จะเป็นที่ปรึกษา'] },
+  { id: 'promo', name: ['Promotion recommender', 'ระบบแนะนำโปรโมชัน'], p: ['fairness', 'accountability'], art: 'A',
+    why: ['Women get many promotions and older men get none. Someone has to answer for the values built into it.', 'ผู้หญิงได้โปรโมชันมาก ผู้ชายสูงวัยไม่ได้เลย ต้องมีคนรับผิดชอบต่อคุณค่าที่ฝังอยู่ในระบบ'] },
+  { id: 'car', name: ['Self-driving dilemma', 'ทางเลือกของรถขับเอง'], p: ['safety', 'accountability'], art: 'R',
+    why: ['Four passengers or four pedestrians, too late to brake. Someone chose the rule in advance, and that choice has an owner.', 'ผู้โดยสารสี่คนหรือคนเดินถนนสี่คน เบรกไม่ทันแล้ว มีคนเลือกกฎไว้ล่วงหน้า และทางเลือกนั้นต้องมีเจ้าของ'] },
+  { id: 'chat', name: ['Chatbot medical advice', 'แชตบอตให้คำแนะนำเรื่องยา'], p: ['safety', 'accountability'], art: 'R',
+    why: ['A patient followed a chatbot instead of a doctor and changed a dose. Human-like systems reach vulnerable users who may trust them too much.', 'ผู้ป่วยทำตามแชตบอตแทนหมอแล้วปรับขนาดยา ระบบที่เหมือนคนเข้าถึงผู้ใช้ที่เปราะบางซึ่งอาจเชื่อมันมากเกินไป'] },
+  { id: 'uber', name: ['Uber self-driving crash', 'รถขับเองของ Uber ชน'], p: ['safety', 'accountability', 'transparency'], art: 'RT',
+    why: ['A chain of actors: the software, the company that turned off emergency braking, and the safety driver. Investigators could trace each step only because the system logged it.', 'มีผู้เกี่ยวข้องหลายทอด: ซอฟต์แวร์ บริษัทที่ปิดการเบรกฉุกเฉิน และคนขับสำรอง ผู้สอบสวนตามรอยแต่ละขั้นได้เพราะระบบบันทึกไว้'] },
+];
+
+// Class 13. Toy shapes that follow the NHTSA crash slides 12 to 14: a decline after 2006, a summer peak, an evening peak.
+export const CRASH = {
+  year: { labels: ['2001', '02', '03', '04', '05', '06', '07', '08', '09', '10'], v: [37, 38, 38, 38, 39, 38, 37, 34, 31, 30] },
+  month: { labels: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], v: [24, 22, 26, 28, 32, 33, 35, 34, 32, 31, 28, 27] },
+  hour: { labels: ['0', '', '', '3', '', '', '6', '', '', '9', '', '', '12', '', '', '15', '', '', '18', '', '', '21', '', ''], v: [18, 17, 16, 12, 9, 10, 14, 15, 11, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 23, 22, 21, 20, 19] },
+};
+// The values drawn five ways in the visual cue demo, and the cues ranked from most to least accurate (slide 28).
+export const CUE_VALUES = [40, 30, 20, 10];
+export const CUE_RANK = ['position', 'length', 'angle', 'area', 'shade'];
+// How many times taller bar a looks than bar b when the axis starts at base instead of 0.
+export const barRatio = (a, b, base) => (a - base) / (b - base);
+// Toy casting defects. paretoRows sorts them largest first and adds the running share of the total.
+export const DEFECTS = [['Porosity', 30], ['Cracks', 52], ['Misrun', 7], ['Shrinkage', 32], ['Inclusions', 5], ['Cold shut', 12], ['Other', 4]];
+export function paretoRows(defects) {
+  const total = defects.reduce((s, [, n]) => s + n, 0);
+  let run = 0;
+  return [...defects].sort((x, y) => y[1] - x[1]).map(([name, n]) => { run += n; return { name, n, cum: run / total }; });
+}

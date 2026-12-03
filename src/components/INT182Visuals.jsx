@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Fish, Wine } from "lucide-react";
 import { rich182 } from "./Gloss";
-import { PEOPLE, knn, gini, weightedGini, bayes, clickProb, pond, POND, metrics, EX_ROWS, cellOf, cost, M1, M2, crossover, at, rocPoints, auc, CV_ROWS, SPLITS, PACMAN, pacmanScore, RULES, firedRules, washMembership, ENV_COLS, ENV_ROWS, ENV_KEY, GOAL, isGoal, puzzleActions, slide, scramble, graphSearch, gridSearch, minimax, MAZE, CS50_GRAPH, MINIMAX_TREE, HOUSES, nearestHouse, toyClusters, knnMap, boundaryCells, distanceSpread } from "./int182Math";
+import { PEOPLE, knn, gini, weightedGini, bayes, clickProb, pond, POND, metrics, EX_ROWS, cellOf, cost, M1, M2, crossover, at, rocPoints, auc, CV_ROWS, SPLITS, PACMAN, pacmanScore, RULES, firedRules, washMembership, ENV_COLS, ENV_ROWS, ENV_KEY, GOAL, isGoal, puzzleActions, slide, scramble, graphSearch, gridSearch, minimax, MAZE, CS50_GRAPH, MINIMAX_TREE, HOUSES, nearestHouse, toyClusters, knnMap, boundaryCells, distanceSpread, ACT, GATE_ROWS, GATES, perceptronOut, solves, lossToy, descend, MITIGATION, BIAS_TYPES, UBER_EVENTS, uberAt, PRINCIPLES, CASES, CRASH, CUE_VALUES, CUE_RANK, barRatio, DEFECTS, paretoRows } from "./int182Math";
 import { peas, ioExamples } from "../data/int182Tables";
 
 // Interactive graphics for the INT182 class pages. Every graphic takes `en` (true = English labels).
@@ -1091,6 +1091,469 @@ export function MessyData({ en }) {
         </table>
       </div>
       <p className="vis-cap">{tx(en, "Highlighted cells are the problems: missing values, and a price of 0.001 thousand dollars that is probably a wrong label. Garbage in, garbage out.", "ช่องที่ไฮไลต์คือปัญหา: ค่าที่หายไป และราคา 0.001 พันดอลลาร์ซึ่งน่าจะเป็น label ผิด garbage in, garbage out")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 11: activation functions ---------- */
+
+const ACT_LIST = [["step", "Unit step", "Unit step"], ["sigmoid", "Sigmoid", "Sigmoid"], ["tanh", "Tanh", "Tanh"], ["relu", "ReLU", "ReLU"]];
+const AX = (z) => 20 + ((z + 6) / 12) * 280;
+const AY = (y) => 100 - (Math.max(-1.25, Math.min(1.25, y)) / 1.25) * 80;
+
+export function ActivationPlot({ en }) {
+  const [focus, setFocus] = useState("sigmoid");
+  const [z, setZ] = useState(0);
+  const path = (f) => Array.from({ length: 121 }, (_, i) => { const x = -6 + i / 10; return `${i ? "L" : "M"}${AX(x).toFixed(1)} ${AY(ACT[f](x)).toFixed(1)}`; }).join(" ");
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Highlight", "เน้น")}>
+        {ACT_LIST.map(([k, a, b]) => (
+          <button key={k} type="button" className="hero-chip vis-btn" aria-pressed={focus === k} onClick={() => setFocus(k)}>{tx(en, a, b)}</button>
+        ))}
+      </div>
+      <svg viewBox="0 0 320 200" style={{ ...svgBox, maxWidth: 520, maxHeight: 260 }} role="img" aria-label={tx(en, "Step, sigmoid, tanh and ReLU plotted for z from -6 to 6.", "กราฟ step, sigmoid, tanh และ ReLU สำหรับ z ตั้งแต่ -6 ถึง 6")}>
+        <line x1="20" y1={AY(0)} x2="300" y2={AY(0)} stroke="var(--line)" />
+        <line x1={AX(0)} y1="20" x2={AX(0)} y2="180" stroke="var(--line)" />
+        <text x="304" y={AY(0) + 4} fontSize="11">z</text>
+        <text x={AX(0) + 4} y="28" fontSize="11">1</text>
+        <text x={AX(0) + 4} y="178" fontSize="11">-1</text>
+        {ACT_LIST.map(([k]) => (
+          <path key={k} d={path(k)} fill="none" stroke={k === focus ? "var(--orange-dark)" : "var(--ink-soft)"} strokeWidth={k === focus ? 3 : 1.2} opacity={k === focus ? 1 : 0.45} />
+        ))}
+        <line x1={AX(z)} y1="20" x2={AX(z)} y2="180" stroke="var(--orange-dark)" strokeDasharray="4 3" />
+        <circle cx={AX(z)} cy={AY(ACT[focus](z))} r="6" fill="var(--card)" stroke="var(--orange-dark)" strokeWidth="2.5" />
+      </svg>
+      <label className="vis-cap" htmlFor="act-z" style={{ margin: 0 }}>z = {z.toFixed(1)}</label>
+      <input id="act-z" className="vis-range" type="range" min="-6" max="6" step="0.1" value={z} onChange={(e) => setZ(+e.target.value)} />
+      <div className="tbl-wrap" aria-live="polite" style={{ margin: 0 }}>
+        <table>
+          <tbody>
+            <tr>{ACT_LIST.map(([k, a, b]) => <td key={k} style={k === focus ? { fontWeight: 700 } : undefined}>{tx(en, a, b)}: {ACT[k](z).toFixed(2)}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="vis-cap">{tx(en, "ReLU keeps growing past the top of the plot. At z = -6, tanh is about -1, the lecturer's example.", "ReLU โตต่อไปเกินขอบบนของกราฟ ที่ z = -6 ค่า tanh ประมาณ -1 ตามตัวอย่างของอาจารย์")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 11: one perceptron against AND, OR and XOR ---------- */
+
+const PX = (v) => 40 + v * 120;
+const PY = (v) => 160 - v * 120;
+
+export function PerceptronPlay({ en }) {
+  const [gate, setGate] = useState("AND");
+  const [w, setW] = useState({ w1: 0.5, w2: 0.5, b: -0.2 });
+  const ok = solves(gate, w.w1, w.w2, w.b);
+  // Two points on the line w1*x1 + w2*x2 + b = 0, spanning the plot.
+  let line = null;
+  if (Math.abs(w.w2) > 1e-9) line = [-0.3, 1.3].map((x1) => [x1, -(w.w1 * x1 + w.b) / w.w2]);
+  else if (Math.abs(w.w1) > 1e-9) line = [-0.3, 1.3].map((x2) => [-w.b / w.w1, x2]);
+  const set = (k) => (e) => setW({ ...w, [k]: +e.target.value });
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Gate", "เกต")}>
+        {Object.keys(GATES).map((g) => (
+          <button key={g} type="button" className="hero-chip vis-btn" aria-pressed={gate === g} onClick={() => setGate(g)}>{g}</button>
+        ))}
+      </div>
+      <div className="vis-two">
+        <div>
+          <svg viewBox="0 0 200 200" style={{ ...svgBox, maxWidth: 260, maxHeight: 260 }} role="img" aria-label={tx(en, `The four inputs of ${gate} and the perceptron's line.`, `input ทั้งสี่ของ ${gate} และเส้นของ perceptron`)}>
+            <defs><clipPath id="pp-clip"><rect x="10" y="10" width="180" height="180" /></clipPath></defs>
+            <rect x="10" y="10" width="180" height="180" fill="none" stroke="var(--line)" />
+            {line && <line clipPath="url(#pp-clip)" x1={PX(line[0][0])} y1={PY(line[0][1])} x2={PX(line[1][0])} y2={PY(line[1][1])} stroke="var(--orange-dark)" strokeWidth="2.5" />}
+            {GATE_ROWS.map(([a, c], i) => (
+              <g key={i}>
+                <circle cx={PX(a)} cy={PY(c)} r="12" fill={GATES[gate][i] ? "var(--orange-dark)" : "var(--card)"} stroke="var(--orange-dark)" strokeWidth="2.5" />
+                <text x={PX(a)} y={PY(c) + 28} fontSize="11" textAnchor="middle">{a}{c}</text>
+              </g>
+            ))}
+          </svg>
+          <p className="vis-cap" style={{ textAlign: "center" }}>{tx(en, "Filled = target 1, hollow = target 0.", "ทึบ = เป้าหมาย 1 กลวง = เป้าหมาย 0")}</p>
+        </div>
+        <div className="vis-col">
+          {[["w1", "w1"], ["w2", "w2"], ["b", "b (bias)"]].map(([k, label]) => (
+            <div key={k}>
+              <label className="vis-cap" htmlFor={`pp-${k}`} style={{ margin: 0 }}>{label} = {w[k].toFixed(1)}</label>
+              <input id={`pp-${k}`} className="vis-range" type="range" min="-2" max="2" step="0.1" value={w[k]} onChange={set(k)} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="tbl-wrap" aria-live="polite">
+        <table>
+          <thead><tr><th>x1 x2</th><th>z = w1x1 + w2x2 + b</th><th>{tx(en, "Output", "ผลลัพธ์")}</th><th>{tx(en, "Target", "เป้าหมาย")}</th><th></th></tr></thead>
+          <tbody>
+            {GATE_ROWS.map(([a, c], i) => {
+              const out = perceptronOut(w.w1, w.w2, w.b, a, c);
+              const right = out === GATES[gate][i];
+              return (
+                <tr key={i}>
+                  <td>{a} {c}</td><td style={mono}>{(w.w1 * a + w.w2 * c + w.b).toFixed(1)}</td><td>{out}</td><td>{GATES[gate][i]}</td>
+                  <td style={{ color: right ? "var(--success)" : "var(--fail)", fontWeight: 700 }}>{right ? tx(en, "right", "ถูก") : tx(en, "wrong", "ผิด")}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="vis-cap" aria-live="polite">
+        <b>{ok ? tx(en, `Solved: one straight line separates ${gate}.`, `แก้ได้: เส้นตรงเส้นเดียวแบ่ง ${gate} ได้`) : gate === "XOR" ? tx(en, "XOR can never be solved here: no single straight line puts 01 and 10 on one side and 00 and 11 on the other.", "XOR แก้ไม่ได้เลย: ไม่มีเส้นตรงเส้นเดียวที่แยก 01 กับ 10 ไว้ฝั่งหนึ่ง และ 00 กับ 11 ไว้อีกฝั่ง") : tx(en, "Not yet. Move the sliders until every row is right.", "ยังไม่ได้ ลองเลื่อนแถบจนทุกแถวถูก")}</b>
+      </p>
+      <p className="vis-cap">{tx(en, "Output is 1 when z is above 0 (unit step). Hint for AND: w1 = 1, w2 = 1, b = -1.5.", "ผลลัพธ์เป็น 1 เมื่อ z มากกว่า 0 (unit step) ใบ้สำหรับ AND: w1 = 1, w2 = 1, b = -1.5")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 11: gradient descent on a toy loss ---------- */
+
+const GX = (x) => 20 + ((x + 4) / 8) * 300;
+const GY = (l) => 190 - (Math.min(l, 8.5) / 8.5) * 170;
+
+export function GradientStepper({ en }) {
+  const [start, setStart] = useState(3.5);
+  const [lr, setLr] = useState(0.1);
+  const [steps, setSteps] = useState(0);
+  const path = descend(start, lr, steps);
+  const x = path[path.length - 1];
+  const moving = steps > 0 && Math.abs(x - path[path.length - 2]) > 0.01;
+  const curve = Array.from({ length: 161 }, (_, i) => { const v = -4 + i / 20; return `${i ? "L" : "M"}${GX(v).toFixed(1)} ${GY(lossToy(v)).toFixed(1)}`; }).join(" ");
+  const status = steps === 0
+    ? tx(en, "Press Step.", "กด ก้าวต่อไป")
+    : moving
+      ? (x - path[path.length - 2]) * (path[path.length - 2] - path[path.length - 3]) < 0 ? tx(en, "Overshooting: the steps are too big, so it bounces across the valley and never settles.", "กระโดดเลย: ก้าวใหญ่เกินไป จึงเด้งข้ามหุบไปมาและไม่หยุด") : tx(en, "Still moving: the steps are small, so it is slow.", "ยังเคลื่อนอยู่: ก้าวเล็ก จึงช้า")
+      : x < 0 ? tx(en, "Settled in the global minimum, the lowest valley.", "หยุดที่ global minimum หุบที่ต่ำที่สุด") : tx(en, "Settled in a local minimum: a valley, but not the lowest one.", "หยุดที่ local minimum: เป็นหุบ แต่ไม่ใช่หุบที่ต่ำที่สุด");
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Start", "จุดเริ่ม")}>
+        <span className="vis-cap" style={{ margin: 0 }}>{tx(en, "Start", "จุดเริ่ม")}</span>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={start < 0} onClick={() => { setStart(-3.5); setSteps(0); }}>{tx(en, "Left", "ซ้าย")}</button>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={start > 0} onClick={() => { setStart(3.5); setSteps(0); }}>{tx(en, "Right", "ขวา")}</button>
+        <button type="button" className="hero-chip vis-btn" onClick={() => setSteps(steps + 10)}>{tx(en, "Step x10", "ก้าวต่อไป x10")}</button>
+        <button type="button" className="hero-chip vis-btn" disabled={steps === 0} onClick={() => setSteps(0)}>{tx(en, "Reset", "เริ่มใหม่")}</button>
+      </div>
+      <label className="vis-cap" htmlFor="gd-lr" style={{ margin: 0 }}>{tx(en, `Learning rate: ${lr.toFixed(2)}`, `learning rate: ${lr.toFixed(2)}`)}</label>
+      <input id="gd-lr" className="vis-range" type="range" min="0.02" max="1" step="0.02" value={lr} onChange={(e) => { setLr(+e.target.value); setSteps(0); }} />
+      <svg viewBox="0 0 340 200" style={{ ...svgBox, maxWidth: 560, maxHeight: 280 }} role="img" aria-label={tx(en, "A loss curve with two valleys and the path of gradient descent.", "เส้น loss ที่มีสองหุบ และเส้นทางของ gradient descent")}>
+        <path d={curve} fill="none" stroke="var(--ink-soft)" strokeWidth="2" />
+        <text x={GX(-2.4)} y={GY(lossToy(-2.4)) - 12} fontSize="10" textAnchor="middle">global</text>
+        <text x={GX(2.1)} y={GY(lossToy(2.1)) - 12} fontSize="10" textAnchor="middle">local</text>
+        {path.map((p, i) => <circle key={i} cx={GX(p)} cy={GY(lossToy(p))} r={i === path.length - 1 ? 7 : 3} fill={i === path.length - 1 ? "var(--orange-dark)" : "var(--orange-light)"} />)}
+      </svg>
+      <p className="vis-cap" aria-live="polite">
+        {tx(en, `Steps: ${steps}. Loss: ${lossToy(x).toFixed(2)}.`, `จำนวนก้าว: ${steps} loss: ${lossToy(x).toFixed(2)}`)} <b>{status}</b>
+      </p>
+      <p className="vis-cap">{tx(en, "Toy loss curve. Try the right start at 0.1 (local minimum), the left start (global), a tiny rate like 0.02 (slow), and 0.9 (big jumps, which can even leap into another valley).", "เส้น loss จำลอง ลองเริ่มขวาที่ 0.1 (local minimum) เริ่มซ้าย (global) อัตราเล็กมากอย่าง 0.02 (ช้า) และ 0.9 (กระโดดไกล อาจข้ามไปอีกหุบได้)")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 11: reading training curves ---------- */
+
+export const CURVES = {
+  good: { en: "Validation a little above training", th: "validation สูงกว่า training เล็กน้อย", val: (e, t) => t + 0.08, verdict: ["Usually fine: the model generalizes.", "ปกติดี: โมเดล generalize ได้"] },
+  over: { en: "Validation far above training", th: "validation สูงกว่า training มาก", val: (e, t) => t + 0.05 + Math.max(0, e - 8) * 0.035, verdict: ["Overfitting: it memorizes the training data. Use more data, a smaller model, or stop earlier.", "overfit: จำข้อมูลฝึก ใช้ข้อมูลมากขึ้น โมเดลเล็กลง หรือหยุดเร็วขึ้น"] },
+  under: { en: "Validation about equal to training, both high", th: "validation ใกล้เคียง training และสูงทั้งคู่", val: (e, t) => t + 0.01, verdict: ["Underfitting: the model is too simple or has not learned yet.", "underfit: โมเดลง่ายเกินไปหรือยังเรียนไม่พอ"] },
+  wrong: { en: "Validation below training", th: "validation ต่ำกว่า training", val: (e, t) => t - 0.18, verdict: ["Something is very wrong: check for leaked or mixed-up data splits.", "มีอะไรผิดปกติมาก: ตรวจว่าข้อมูลรั่วหรือแบ่งชุดสลับกันหรือไม่"] },
+};
+export const train = (k, e) => (k === "under" ? 0.95 - 0.12 * (1 - Math.exp(-e / 8)) : 0.15 + 1.0 * Math.exp(-e / 6));
+const CX = (e) => 30 + (e / 30) * 290;
+const CY = (l) => 170 - (Math.max(0, Math.min(1.3, l)) / 1.3) * 150;
+
+export function TrainingCurves({ en }) {
+  const [k, setK] = useState("good");
+  const c = CURVES[k];
+  const line = (f) => Array.from({ length: 31 }, (_, e) => `${e ? "L" : "M"}${CX(e).toFixed(1)} ${CY(f(e)).toFixed(1)}`).join(" ");
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Case", "กรณี")}>
+        {Object.entries(CURVES).map(([key, v]) => (
+          <button key={key} type="button" className="hero-chip vis-btn" aria-pressed={k === key} onClick={() => setK(key)}>{tx(en, v.en, v.th)}</button>
+        ))}
+      </div>
+      <svg viewBox="0 0 340 200" style={{ ...svgBox, maxWidth: 560, maxHeight: 260 }} role="img" aria-label={tx(en, `Training and validation loss over 30 epochs: ${c.en}.`, `training loss และ validation loss ตลอด 30 epoch: ${c.th}`)}>
+        <line x1="30" y1="170" x2="320" y2="170" stroke="var(--line)" />
+        <line x1="30" y1="20" x2="30" y2="170" stroke="var(--line)" />
+        <text x="175" y="192" fontSize="11" textAnchor="middle">epoch</text>
+        <text x="8" y="95" fontSize="11" textAnchor="middle" transform="rotate(-90 8 95)">loss</text>
+        <path d={line((e) => train(k, e))} fill="none" stroke="var(--int144-dark)" strokeWidth="2.5" />
+        <path d={line((e) => c.val(e, train(k, e)))} fill="none" stroke="var(--orange-dark)" strokeWidth="2.5" strokeDasharray="6 4" />
+      </svg>
+      <p className="vis-cap" style={{ marginTop: 0 }}>{tx(en, "Solid = training loss, dashed = validation loss. Lower is better. Toy curves.", "เส้นทึบ = training loss เส้นประ = validation loss ยิ่งต่ำยิ่งดี เป็นเส้นจำลอง")}</p>
+      <p className="vis-cap" aria-live="polite"><b>{tx(en, c.verdict[0], c.verdict[1])}</b></p>
+    </div>
+  );
+}
+
+/* ---------- Class 11: an MLP for the iris flowers ---------- */
+
+export function MlpDiagram({ en }) {
+  const ins = [["sepal length", "ความยาวกลีบเลี้ยง"], ["sepal width", "ความกว้างกลีบเลี้ยง"], ["petal length", "ความยาวกลีบดอก"], ["petal width", "ความกว้างกลีบดอก"]];
+  const outs = [["setosa", "0.6"], ["versicolor", "0.1"], ["virginica", "0.2"]];
+  const iy = [40, 85, 130, 175], hy = [80, 135], oy = [55, 107, 160];
+  return (
+    <div className="vis">
+      <svg viewBox="0 0 470 215" style={{ ...svgBox, maxWidth: 620, maxHeight: 260 }} role="img" aria-label={tx(en, "An MLP for iris: 4 inputs, 2 hidden nodes, 3 outputs. The outputs 0.6, 0.1 and 0.2 mean setosa.", "MLP สำหรับ iris: input 4 ตัว hidden 2 ตัว output 3 ตัว ผลลัพธ์ 0.6, 0.1 และ 0.2 หมายถึง setosa")}>
+        {iy.flatMap((a, i) => hy.map((b, j) => <line key={`a${i}${j}`} x1="150" y1={a} x2="240" y2={b} stroke="var(--line)" />))}
+        {hy.flatMap((a, i) => oy.map((b, j) => <line key={`b${i}${j}`} x1="240" y1={a} x2="330" y2={b} stroke="var(--line)" />))}
+        {ins.map(([a, b], i) => (
+          <g key={a}><text x="138" y={iy[i] + 4} fontSize="12" textAnchor="end">{tx(en, a, b)}</text><circle cx="150" cy={iy[i]} r="9" fill="var(--card)" stroke="var(--ink-soft)" strokeWidth="1.5" /></g>
+        ))}
+        {hy.map((y, i) => <circle key={i} cx="240" cy={y} r="11" fill="var(--int144-dark)" />)}
+        {outs.map(([name, v], i) => (
+          <g key={name}>
+            <circle cx="330" cy={oy[i]} r="11" fill={i === 0 ? "var(--orange-dark)" : "var(--card)"} stroke="var(--orange-dark)" strokeWidth="2" />
+            <text x="348" y={oy[i] + 4} fontSize="12" fontWeight={i === 0 ? 700 : 400}>{name} {v}</text>
+          </g>
+        ))}
+        <text x="150" y="208" fontSize="11" textAnchor="middle">{tx(en, "input", "input")}</text>
+        <text x="240" y="208" fontSize="11" textAnchor="middle">{tx(en, "hidden", "hidden")}</text>
+        <text x="330" y="208" fontSize="11" textAnchor="middle">{tx(en, "output", "output")}</text>
+      </svg>
+      <p className="vis-cap">{tx(en, "The lecturer's 4-2-3 network for 150 iris flowers. The strongest output wins: 0.6 means setosa. Outputs near 0.33 each mean the network is unsure.", "เครือข่าย 4-2-3 ของอาจารย์สำหรับดอก iris 150 ดอก output ที่แรงที่สุดชนะ: 0.6 หมายถึง setosa ถ้าทุก output ใกล้ 0.33 แปลว่าเครือข่ายไม่แน่ใจ")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 12: the Uber crash, second by second ---------- */
+
+export function UberTimeline({ en }) {
+  const [t, setT] = useState(6);
+  const seen = uberAt(t);
+  const UX = (s) => 20 + ((6 - s) / 6) * 300;
+  return (
+    <div className="vis">
+      <label className="vis-cap" htmlFor="uber-t" style={{ margin: 0 }}>{tx(en, `Seconds before impact: ${t.toFixed(1)}`, `วินาทีก่อนชน: ${t.toFixed(1)}`)}</label>
+      <input id="uber-t" className="vis-range" type="range" min="0" max="6" step="0.1" value={6 - t} onChange={(e) => setT(Math.round((6 - +e.target.value) * 10) / 10)} aria-valuetext={tx(en, `${t.toFixed(1)} seconds before impact`, `${t.toFixed(1)} วินาทีก่อนชน`)} />
+      <svg viewBox="0 0 340 50" style={{ ...svgBox, maxWidth: 560, maxHeight: 90 }} role="img" aria-label={tx(en, "A timeline from 6 seconds before impact to impact, with the events marked.", "เส้นเวลาจาก 6 วินาทีก่อนชนจนถึงตอนชน พร้อมจุดของแต่ละเหตุการณ์")}>
+        <line x1="20" y1="22" x2="320" y2="22" stroke="var(--line)" strokeWidth="3" />
+        <line x1="20" y1="22" x2={UX(t)} y2="22" stroke="var(--orange-dark)" strokeWidth="3" />
+        {UBER_EVENTS.map((e) => <circle key={e.t} cx={UX(e.t)} cy="22" r="6" fill={e.t >= t ? "var(--orange-dark)" : "var(--card)"} stroke="var(--orange-dark)" strokeWidth="1.5" />)}
+        <text x="20" y="44" fontSize="10" textAnchor="middle">6 s</text>
+        <text x="320" y="44" fontSize="10" textAnchor="middle">{tx(en, "impact", "ชน")}</text>
+      </svg>
+      <ol aria-live="polite" style={{ margin: 0 }}>
+        {seen.map((e) => <li key={e.t}><b style={mono}>{e.t} s</b> {tx(en, e.en, e.th)}</li>)}
+      </ol>
+      {!seen.length && <p className="vis-cap">{tx(en, "Drag the slider to run the clock.", "ลากแถบเพื่อเดินเวลา")}</p>}
+      <p className="vis-cap">{tx(en, "Tempe, Arizona, March 2018. Times from the NTSB investigation.", "เมือง Tempe รัฐ Arizona มีนาคม 2018 เวลาจากการสอบสวนของ NTSB")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 12: the eight bias types ---------- */
+
+export function BiasExplorer({ en }) {
+  const [i, setI] = useState(0);
+  const b = BIAS_TYPES[i];
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Bias type", "ประเภท bias")}>
+        {BIAS_TYPES.map((x, j) => (
+          <button key={x.name} type="button" className="hero-chip vis-btn" aria-pressed={i === j} onClick={() => setI(j)}>{x.name.replace(" bias", "")}</button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        <p style={{ margin: "8px 0" }}><b>{txr(en, b.name, b.name)}</b></p>
+        <p style={{ margin: "8px 0" }}>{tx(en, b.ex[0], b.ex[1])}</p>
+        <p className="vis-cap" style={{ margin: 0 }}>{tx(en, "Fix it with: ", "แก้ด้วย: ")}<b>{tx(en, MITIGATION[b.fix][0], MITIGATION[b.fix][1])}</b></p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Class 12: which principles a case touches ---------- */
+
+const P_TH = { fairness: "ความเป็นธรรม", transparency: "ความโปร่งใส", accountability: "ความรับผิดชอบ", privacy: "ความเป็นส่วนตัว", safety: "ความปลอดภัย" };
+const ART = { A: "Accountability", R: "Responsibility", T: "Transparency" };
+
+export function CaseLens({ en }) {
+  const [id, setId] = useState(CASES[0].id);
+  const c = CASES.find((x) => x.id === id);
+  const cell = (on) => ({ padding: "10px", borderRadius: "8px", textAlign: "center", border: "1.5px solid var(--orange-dark)", background: on ? "var(--orange-dark)" : "var(--card)", color: on ? "var(--card)" : "var(--ink-soft)", fontWeight: on ? 700 : 400 });
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Case", "กรณี")}>
+        {CASES.map((x) => (
+          <button key={x.id} type="button" className="hero-chip vis-btn" aria-pressed={id === x.id} onClick={() => setId(x.id)}>{tx(en, x.name[0], x.name[1])}</button>
+        ))}
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: "8px", margin: "12px 0" }}>
+        {PRINCIPLES.map((p) => <div key={p} style={cell(c.p.includes(p))}>{tx(en, p[0].toUpperCase() + p.slice(1), P_TH[p])}</div>)}
+      </div>
+      <div aria-live="polite">
+        <p style={{ margin: "8px 0" }}>{tx(en, c.why[0], c.why[1])}</p>
+        <p className="vis-cap" style={{ margin: 0 }}>ART: <b>{[...c.art].map((l) => ART[l]).join(", ")}</b></p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Class 13: drill down from years to hours ---------- */
+
+const GRAIN = { year: ["By year", "รายปี", "Crashes fell from 2006 to 2010."], month: ["By month", "รายเดือน", "A summer peak, every year: more people drive on holiday."], hour: ["By hour", "รายชั่วโมง", "A small bump at the morning commute, and the peak in the evening after work."] };
+const GRAIN_TH = { year: "อุบัติเหตุลดลงจากปี 2006 ถึง 2010", month: "ยอดสูงช่วงฤดูร้อนทุกปี เพราะคนขับรถเที่ยวมากขึ้น", hour: "มีเนินเล็กๆ ช่วงเดินทางไปทำงานตอนเช้า และสูงสุดช่วงเย็นหลังเลิกงาน" };
+
+export function GranularityDrill({ en }) {
+  const [g, setG] = useState("year");
+  const { labels, v } = CRASH[g];
+  const max = Math.max(...v), w = 300 / v.length;
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Level of detail", "ระดับความละเอียด")}>
+        {Object.entries(GRAIN).map(([k, [a, b]]) => <button key={k} type="button" className="hero-chip vis-btn" aria-pressed={g === k} onClick={() => setG(k)}>{tx(en, a, b)}</button>)}
+      </div>
+      <svg viewBox="0 0 340 170" style={{ ...svgBox, maxWidth: 560, maxHeight: 260 }} role="img" aria-label={tx(en, `Fatal crashes ${GRAIN[g][0].toLowerCase()}.`, `อุบัติเหตุร้ายแรง${GRAIN[g][1]}`)}>
+        <line x1="25" y1="145" x2="330" y2="145" stroke="var(--line)" />
+        {v.map((x, i) => <rect key={i} x={28 + i * w} y={145 - (x / max) * 125} width={w - 2} height={(x / max) * 125} fill={x === max ? "var(--orange-dark)" : "var(--int144-dark)"} />)}
+        {labels.map((l, i) => l && <text key={i} x={28 + i * w + (w - 2) / 2} y="160" fontSize="9" textAnchor="middle">{l}</text>)}
+      </svg>
+      <p className="vis-cap" aria-live="polite"><b>{en ? GRAIN[g][2] : GRAIN_TH[g]}</b></p>
+      <p className="vis-cap">{tx(en, "Toy shapes that follow the slides. The real count: 363,839 fatal crashes in the US from 2001 to 2010 (NHTSA).", "รูปร่างจำลองตามสไลด์ ตัวเลขจริง: อุบัติเหตุร้ายแรง 363,839 ครั้งในสหรัฐ ปี 2001 ถึง 2010 (NHTSA)")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 13: the same four values, five visual cues ---------- */
+
+export function CueRanking({ en }) {
+  const total = CUE_VALUES.reduce((a, b) => a + b, 0), max = Math.max(...CUE_VALUES);
+  const names = { position: ["Position", "ตำแหน่ง"], length: ["Length", "ความยาว"], angle: ["Angle", "มุม"], area: ["Area", "พื้นที่"], shade: ["Shade", "เฉดสี"] };
+  let a0 = -Math.PI / 2;
+  const slices = CUE_VALUES.map((x, i) => { const a1 = a0 + (x / total) * 2 * Math.PI; const d = `M30 30 L${30 + 26 * Math.cos(a0)} ${30 + 26 * Math.sin(a0)} A26 26 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${30 + 26 * Math.cos(a1)} ${30 + 26 * Math.sin(a1)} Z`; a0 = a1; return <path key={i} d={d} fill={["var(--orange-dark)", "var(--int144-dark)", "var(--ink-soft)", "var(--line)"][i]} stroke="var(--card)" />; });
+  const draw = {
+    position: CUE_VALUES.map((x, i) => <circle key={i} cx={8 + i * 15} cy={56 - (x / max) * 48} r="4" fill="var(--int144-dark)" />),
+    length: CUE_VALUES.map((x, i) => <rect key={i} x={3 + i * 15} y={58 - (x / max) * 50} width="11" height={(x / max) * 50} fill="var(--int144-dark)" />),
+    angle: slices,
+    area: CUE_VALUES.map((x, i) => <circle key={i} cx={[16, 44, 16, 44][i]} cy={[16, 16, 44, 44][i]} r={13 * Math.sqrt(x / max)} fill="var(--int144-dark)" />),
+    shade: CUE_VALUES.map((x, i) => <rect key={i} x={3 + i * 15} y="18" width="13" height="24" fill="var(--int144-dark)" opacity={x / max} />),
+  };
+  return (
+    <div className="vis">
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(100px, 1fr))", gap: "12px" }}>
+        {CUE_RANK.map((k, i) => (
+          <figure key={k} style={{ margin: 0, textAlign: "center" }}>
+            <svg viewBox="0 0 60 60" style={{ ...svgBox, maxWidth: 110, maxHeight: 110 }} role="img" aria-label={tx(en, `The values 40, 30, 20 and 10 shown by ${k}.`, `ค่า 40, 30, 20 และ 10 แสดงด้วย${names[k][1]}`)}>{draw[k]}</svg>
+            <figcaption className="vis-cap" style={{ margin: "4px 0 0" }}><b>{i + 1}.</b> {tx(en, names[k][0], names[k][1])}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="vis-cap">{tx(en, "Every picture holds the same values: 40, 30, 20 and 10. Try to read how much bigger the first is than the last. Position and length are easy, the shade is guesswork. Ranked from most to least accurate, slide 28.", "ทุกภาพมีค่าเดียวกัน: 40, 30, 20 และ 10 ลองอ่านว่าตัวแรกใหญ่กว่าตัวสุดท้ายกี่เท่า ตำแหน่งและความยาวอ่านง่าย เฉดสีต้องเดา เรียงจากแม่นที่สุดไปน้อยที่สุด สไลด์ 28")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 13: a truncated axis ---------- */
+
+export function TruncatedAxis({ en }) {
+  const [base, setBase] = useState(0);
+  const bars = [["A", 40], ["B", 36], ["C", 38]];
+  const Y = (v) => 140 - ((v - base) / (42 - base)) * 120;
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Axis start", "จุดเริ่มแกน")}>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={base === 0} onClick={() => setBase(0)}>{tx(en, "Axis starts at 0", "แกนเริ่มที่ 0")}</button>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={base === 34} onClick={() => setBase(34)}>{tx(en, "Axis starts at 34", "แกนเริ่มที่ 34")}</button>
+      </div>
+      <svg viewBox="0 0 240 160" style={{ ...svgBox, maxWidth: 400, maxHeight: 240 }} role="img" aria-label={tx(en, `Three bars of 40, 36 and 38 on an axis starting at ${base}.`, `แท่งสามแท่ง 40, 36 และ 38 บนแกนที่เริ่มที่ ${base}`)}>
+        <line x1="40" y1="20" x2="40" y2="140" stroke="var(--line)" />
+        <line x1="40" y1="140" x2="230" y2="140" stroke="var(--line)" />
+        {[base, 42].map((t) => <text key={t} x="34" y={Y(t) + 4} fontSize="10" textAnchor="end">{t}</text>)}
+        {bars.map(([n, v], i) => (
+          <g key={n}>
+            <rect x={60 + i * 55} y={Y(v)} width="38" height={140 - Y(v)} fill={i === 1 ? "var(--orange-dark)" : "var(--int144-dark)"} />
+            <text x={79 + i * 55} y={Y(v) - 5} fontSize="10" textAnchor="middle">{v}</text>
+            <text x={79 + i * 55} y="154" fontSize="10" textAnchor="middle">{n}</text>
+          </g>
+        ))}
+      </svg>
+      <p className="vis-cap" aria-live="polite">{tx(en, `A is really ${barRatio(40, 36, 0).toFixed(2)} times B. On this axis it looks ${barRatio(40, 36, base).toFixed(2)} times as tall.`, `จริงๆ A เป็น ${barRatio(40, 36, 0).toFixed(2)} เท่าของ B บนแกนนี้มันดูสูงเป็น ${barRatio(40, 36, base).toFixed(2)} เท่า`)} <b>{base ? tx(en, "The gap is exaggerated.", "ความต่างถูกขยายเกินจริง") : tx(en, "Honest.", "ซื่อตรง")}</b></p>
+    </div>
+  );
+}
+
+/* ---------- Class 13: Pareto chart ---------- */
+
+export function ParetoBuilder({ en }) {
+  const [cut, setCut] = useState(80);
+  const rows = paretoRows(DEFECTS), max = rows[0].n, w = 270 / rows.length;
+  const few = rows.slice(0, rows.findIndex((r) => r.cum * 100 >= cut) + 1);
+  const PY = (c) => 150 - c * 130;
+  return (
+    <div className="vis">
+      <label className="vis-cap" htmlFor="pareto-cut" style={{ margin: 0 }}>{tx(en, `Cut-off: ${cut}%`, `เส้นตัด: ${cut}%`)}</label>
+      <input id="pareto-cut" className="vis-range" type="range" min="50" max="100" step="5" value={cut} onChange={(e) => setCut(+e.target.value)} />
+      <svg viewBox="0 0 340 185" style={{ ...svgBox, maxWidth: 560, maxHeight: 280 }} role="img" aria-label={tx(en, "Defect counts sorted from largest to smallest, with a cumulative percentage line.", "จำนวนข้อบกพร่องเรียงจากมากไปน้อย พร้อมเส้นเปอร์เซ็นต์สะสม")}>
+        <line x1="30" y1="150" x2="305" y2="150" stroke="var(--line)" />
+        <line x1="305" y1="20" x2="305" y2="150" stroke="var(--line)" />
+        {[0, 0.5, 1].map((c) => <text key={c} x="309" y={PY(c) + 4} fontSize="9">{c * 100}%</text>)}
+        <line x1="30" y1={PY(cut / 100)} x2="305" y2={PY(cut / 100)} stroke="var(--orange-dark)" strokeDasharray="4 3" />
+        {rows.map((r, i) => (
+          <g key={r.name}>
+            <rect x={33 + i * w} y={150 - (r.n / max) * 125} width={w - 6} height={(r.n / max) * 125} fill={few.includes(r) ? "var(--orange-dark)" : "var(--line)"} />
+            <text x={33 + i * w + (w - 6) / 2} y="163" fontSize="8" textAnchor="middle">{r.name.split(" ")[0]}</text>
+          </g>
+        ))}
+        <path d={rows.map((r, i) => `${i ? "L" : "M"}${33 + i * w + (w - 6) / 2} ${PY(r.cum)}`).join(" ")} fill="none" stroke="var(--int144-dark)" strokeWidth="2" />
+        {rows.map((r, i) => <circle key={r.name} cx={33 + i * w + (w - 6) / 2} cy={PY(r.cum)} r="3" fill="var(--int144-dark)" />)}
+      </svg>
+      <p className="vis-cap" aria-live="polite">{tx(en, `${few.length} of ${rows.length} causes (${few.map((r) => r.name).join(", ")}) make up ${Math.round(few.at(-1).cum * 100)}% of the defects.`, `สาเหตุ ${few.length} จาก ${rows.length} อย่าง (${few.map((r) => r.name).join(", ")}) คิดเป็น ${Math.round(few.at(-1).cum * 100)}% ของข้อบกพร่อง`)}</p>
+      <p className="vis-cap">{tx(en, "Toy casting defects. Left: counts. Right: cumulative share.", "ข้อบกพร่องงานหล่อจำลอง ซ้าย: จำนวน ขวา: สัดส่วนสะสม")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 13: a Sankey diagram, static ---------- */
+
+export function SankeyDiagram({ en }) {
+  // Toy budget of 100: band widths are proportional to the amount.
+  const outs = [["Marketing", "การตลาด", 30, 40], ["Operations", "การดำเนินงาน", 50, 95], ["R&D", "R&D", 20, 150]];
+  let y0 = 50;
+  return (
+    <div className="vis">
+      <svg viewBox="0 0 340 190" style={{ ...svgBox, maxWidth: 560, maxHeight: 260 }} role="img" aria-label={tx(en, "A Sankey diagram: a budget of 100 flows into marketing 30, operations 50 and R&D 20.", "Sankey diagram: งบ 100 ไหลไปการตลาด 30 การดำเนินงาน 50 และ R&D 20")}>
+        <rect x="40" y="50" width="14" height="100" fill="var(--ink-soft)" />
+        <text x="34" y="104" fontSize="11" textAnchor="end">{tx(en, "Budget", "งบ")} 100</text>
+        {outs.map(([a, b, v, ty], i) => {
+          const s0 = y0; y0 += v;
+          const c = ["var(--orange-dark)", "var(--int144-dark)", "var(--ink-soft)"][i];
+          return (
+            <g key={a}>
+              <path d={`M54 ${s0} C170 ${s0} 170 ${ty} 270 ${ty} L270 ${ty + v} C170 ${ty + v} 170 ${s0 + v} 54 ${s0 + v} Z`} fill={c} opacity="0.45" />
+              <rect x="270" y={ty} width="12" height={v} fill={c} />
+              <text x="288" y={ty + v / 2 + 4} fontSize="11">{tx(en, a, b)} {v}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <p className="vis-cap">{tx(en, "The lecturer's budget example with toy numbers. Each band is as wide as the amount it carries.", "ตัวอย่างงบประมาณของอาจารย์ ตัวเลขจำลอง แต่ละแถบกว้างเท่าปริมาณที่มันพาไป")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 13: linear vs log scale, static ---------- */
+
+export function LogScale({ en }) {
+  const pts = [1, 5, 10, 50, 100, 500, 1000];
+  const lin = (v) => 20 + (v / 1000) * 280, log = (v) => 20 + (Math.log10(v) / 3) * 280;
+  const axis = (y, f, ticks, label) => (
+    <g>
+      <text x="20" y={y - 14} fontSize="10">{label}</text>
+      <line x1="20" y1={y} x2="300" y2={y} stroke="var(--line)" />
+      {ticks.map((t) => <text key={t} x={f(t)} y={y + 16} fontSize="9" textAnchor="middle">{t}</text>)}
+      {pts.map((p) => <circle key={p} cx={f(p)} cy={y} r="4" fill="var(--orange-dark)" opacity="0.7" />)}
+    </g>
+  );
+  return (
+    <div className="vis">
+      <svg viewBox="0 0 320 130" style={{ ...svgBox, maxWidth: 540, maxHeight: 200 }} role="img" aria-label={tx(en, "The values 1, 5, 10, 50, 100, 500 and 1000 on a linear axis, where most bunch up at the left, and on a log axis, where they spread out.", "ค่า 1, 5, 10, 50, 100, 500 และ 1000 บนแกนเชิงเส้นที่ส่วนใหญ่กองอยู่ซ้าย และบนแกน log ที่กระจายออก")}>
+        {axis(35, lin, [0, 500, 1000], tx(en, "Linear", "เชิงเส้น"))}
+        {axis(100, log, [1, 10, 100, 1000], "Log")}
+      </svg>
+      <p className="vis-cap">{tx(en, "The same seven values. On a log scale each step multiplies by 10, so a wide range fits and the small values become readable.", "ค่าเจ็ดตัวเดียวกัน บนสเกล log แต่ละขั้นคูณ 10 ช่วงกว้างจึงใส่ได้ และค่าเล็กๆ อ่านออก")}</p>
     </div>
   );
 }

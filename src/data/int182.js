@@ -26,6 +26,23 @@ export const INT182 = {
     sections: [
       ['why', 'What Machine Learning Is'], ['types', 'Types of Machine Learning'], ['data', 'Data'], ['ml-vs-ds', 'Machine Learning vs Data Science'], ['can-cannot', 'What ML Can and Cannot Do'],
       ['neural', 'A Neural Network, Without the Math'], ['knn', 'k-Nearest Neighbors in Depth'], ['exercises', 'The Lecturer\'s Exercises'], ['exam', 'Exam Notes'] ] },
+  11: { title: 'Neural Networks',
+    lede: ['Nodes and weights, the perceptron and its limits, multi-layer networks, gradient descent, the main network types and how to read training curves.', 'node และน้ำหนัก perceptron และข้อจำกัด เครือข่ายหลายชั้น gradient descent ประเภทหลักของเครือข่าย และการอ่าน training curve'],
+    sections: [
+      ['history', 'Where Neural Networks Came From'], ['nodes', 'Nodes, Weights and Epochs'], ['perceptron', 'The Perceptron'], ['mlp', 'Multi-layer Perceptrons'],
+      ['learning', 'Loss and Gradient Descent'], ['types', 'Types of Neural Networks'], ['limits', 'What They Can and Cannot Do'], ['training', 'Overfitting and Training Curves'], ['exam', 'Exam Notes'] ] },
+  12: { title: 'AI Trends and AI Ethics',
+    lede: ['A neural network in TensorFlow Playground, where AI stands in 2025, the road to agentic AI, the harm AI can do, and how ethics, bias and responsible AI answer it.', 'neural network ใน TensorFlow Playground สถานะของ AI ในปี 2025 เส้นทางสู่ agentic AI ความเสียหายที่ AI ก่อได้ และ ethics, bias และ responsible AI ตอบเรื่องนี้อย่างไร'],
+    sections: [
+      ['playground', 'A Network in TensorFlow Playground'], ['index', 'Where AI Stands in 2025'], ['path', 'From Machine Learning to Agentic AI'], ['trends', 'Ten Trends for 2026'],
+      ['harms', 'When AI Causes Harm'], ['ethics', 'Ethics, Governance and Responsible AI'], ['principles', 'Principle Sets Compared'], ['bias', 'Bias in AI'],
+      ['art', 'Responsible AI and ART'], ['exam', 'Exam Notes'] ] },
+  13: { title: 'Data Visualization',
+    lede: ['Why we draw data, the four components of a chart, honest axes and scales, Pareto charts, Sankey and ribbon charts, and a gallery of chart types.', 'ทำไมต้องวาดข้อมูล องค์ประกอบสี่อย่างของ chart แกนและสเกลที่ซื่อตรง Pareto chart, Sankey และ ribbon chart และ chart แบบต่างๆ'],
+    sections: [
+      ['why', 'Why Visualize'], ['kinds', 'Infographics, Dashboards and More'], ['context', 'Context, Uncertainty and Granularity'], ['components', 'Components and Visual Cues'],
+      ['scales', 'Scales and Honest Axes'], ['pareto', 'Pareto Charts and the 80/20 Rule'], ['flow', 'Sankey and Ribbon Charts'], ['gallery', 'The Chart Gallery'],
+      ['highlight', 'Guide the Reader'], ['exam', 'Exam Notes'] ] },
 };
 export const INT182_CLASSES = Object.keys(INT182).map(Number);
 
@@ -36,5 +53,5 @@ export const INT182_CHEATSHEET = {
     ['metrics', 'Metrics from one matrix'], ['classifiers', 'Classifiers compared'], ['formulas', 'Formulas'],
     ['choose', 'Pick the metric'], ['cost', 'Cost of errors'], ['estimation', 'Estimating performance'], ['fit', 'Underfit and overfit'],
     ['peas', 'PEAS'], ['environments', 'Environment types'], ['agent-types', 'Agent types'],
-    ['search', 'Search algorithms'], ['ml', 'Machine learning'] ],
+    ['search', 'Search algorithms'], ['ml', 'Machine learning'], ['nn', 'Neural networks'], ['ethics', 'AI ethics'], ['viz', 'Data visualization'] ],
 };

@@ -21,6 +21,9 @@ import INT182_Class7 from "./pages/INT182_Class7";
 import INT182_Class8 from "./pages/INT182_Class8";
 import INT182_Class9 from "./pages/INT182_Class9";
 import INT182_Class10 from "./pages/INT182_Class10";
+import INT182_Class11 from "./pages/INT182_Class11";
+import INT182_Class12 from "./pages/INT182_Class12";
+import INT182_Class13 from "./pages/INT182_Class13";
 import INT182_CheatSheet from "./pages/INT182_CheatSheet";
 import INT144_Class1 from "./pages/INT144_Class1";
 import INT144_Class2 from "./pages/INT144_Class2";
@@ -214,6 +217,9 @@ function App() {
             <Route path="class8" element={<INT182_Class8 />} />
             <Route path="class9" element={<INT182_Class9 />} />
             <Route path="class10" element={<INT182_Class10 />} />
+            <Route path="class11" element={<INT182_Class11 />} />
+            <Route path="class12" element={<INT182_Class12 />} />
+            <Route path="class13" element={<INT182_Class13 />} />
             <Route path="cheatsheet" element={<INT182_CheatSheet />} />
           </Route>
           <Route path="/int144" element={<SubjectLayout />}>

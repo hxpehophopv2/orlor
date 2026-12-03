@@ -1,6 +1,6 @@
 // Run: node src/components/int182Math.check.mjs
 import assert from 'node:assert/strict';
-import { knn, gini, weightedGini, bayes, clickProb, pond, POND, metrics, EX_ROWS, cellOf, cost, M1, M2, crossover, rocPoints, auc, CV_ROWS, SPLITS, PACMAN, pacmanScore, firedRules, washMembership, ENV_COLS, ENV_ROWS, ENV_KEY, graphSearch, gridSearch, minimax, MAZE, CS50_GRAPH, MINIMAX_TREE, GOAL, isGoal, puzzleActions, slide, scramble, HOUSES, nearestHouse, toyClusters, knnLabel, knnMap, boundaryCells, distanceSpread } from './int182Math.js';
+import { knn, gini, weightedGini, bayes, clickProb, pond, POND, metrics, EX_ROWS, cellOf, cost, M1, M2, crossover, rocPoints, auc, CV_ROWS, SPLITS, PACMAN, pacmanScore, firedRules, washMembership, ENV_COLS, ENV_ROWS, ENV_KEY, graphSearch, gridSearch, minimax, MAZE, CS50_GRAPH, MINIMAX_TREE, GOAL, isGoal, puzzleActions, slide, scramble, HOUSES, nearestHouse, toyClusters, knnLabel, knnMap, boundaryCells, distanceSpread, ACT, solves, sse, lossToy, descend, MITIGATION, BIAS_TYPES, UBER_EVENTS, uberAt, PRINCIPLES, CASES, CRASH, CUE_VALUES, CUE_RANK, barRatio, DEFECTS, paretoRows } from './int182Math.js';
 
 const near = (a, b, eps = 1e-3) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
 
@@ -111,4 +111,40 @@ assert.ok(boundaryCells(knnMap(toy, 1)) > boundaryCells(knnMap(toy, 15)), 'k = 1
 const lo = distanceSpread(2), hi = distanceSpread(1000);
 assert.ok(hi.ratio > lo.ratio * 10, `ratio ${lo.ratio} vs ${hi.ratio}`);
 assert.deepEqual(distanceSpread(10), distanceSpread(10));
+// Class 11. AND and OR are linearly separable, XOR is not: no slider setting (step 0.1, -2 to 2) solves it.
+assert.ok(solves('AND', 1, 1, -1.5)); assert.ok(solves('OR', 1, 1, -0.5));
+let xorFound = false;
+for (let a = -20; a <= 20 && !xorFound; a++) for (let b = -20; b <= 20 && !xorFound; b++) for (let c = -20; c <= 20; c++) if (solves('XOR', a / 10, b / 10, c / 10)) { xorFound = true; break; }
+assert.equal(xorFound, false);
+// The lecturer's exercise: errors 8, 13, 1, 3.
+assert.equal(sse([8, 13, 1, 3]), 243); near(sse([8, 13, 1, 3]) / 4, 60.75);
+// Activations.
+assert.equal(ACT.sigmoid(0), 0.5); assert.ok(ACT.tanh(-6) < -0.99); assert.equal(ACT.relu(-1), 0); assert.equal(ACT.step(0), 0); assert.equal(ACT.step(1.7), 1);
+// Gradient descent on the toy loss: the right start settles in the local minimum, the left start in the global one, a big step keeps bouncing.
+const right = descend(3.5, 0.1, 200).at(-1), left = descend(-3.5, 0.1, 200).at(-1);
+assert.ok(right > 1.5 && right < 2.5, `right ${right}`); assert.ok(left < -2 && left > -3, `left ${left}`);
+assert.ok(lossToy(left) < lossToy(right));
+const big = descend(3.5, 0.9, 200); assert.ok(Math.abs(big.at(-1) - big.at(-2)) > 0.05, 'a learning rate of 0.9 should not settle');
+// Class 12. Eight bias types, each pointing at one of the seven fixes.
+assert.equal(BIAS_TYPES.length, 8); assert.equal(MITIGATION.length, 7);
+BIAS_TYPES.forEach((b) => assert.ok(MITIGATION[b.fix], b.name));
+// Uber events count down from 5.6 s to impact.
+UBER_EVENTS.forEach((e, i) => assert.ok(e.t >= 0 && e.t <= 6 && (i === 0 || e.t < UBER_EVENTS[i - 1].t)));
+assert.equal(uberAt(6).length, 0); assert.equal(uberAt(0).length, UBER_EVENTS.length); assert.equal(uberAt(1.2).length, 3);
+// Every case lights at least one known principle and only the letters A, R, T.
+CASES.forEach((c) => { assert.ok(c.p.length && c.p.every((p) => PRINCIPLES.includes(p)), c.id); assert.match(c.art, /^[ART]+$/); });
+// Class 13. Pareto rows are sorted, end at 100%, and fewer than half the causes reach 80%.
+const pr = paretoRows(DEFECTS);
+pr.forEach((r, i) => i && assert.ok(r.n <= pr[i - 1].n));
+near(pr.at(-1).cum, 1);
+assert.equal(pr.findIndex((r) => r.cum >= 0.8) + 1, 3); // 3 of 7 causes give 80% of defects
+// A truncated axis: 40 vs 36 is about 1.11 times from 0, but 3 times from 34.
+near(barRatio(40, 36, 0), 40 / 36); assert.equal(barRatio(40, 36, 34), 3);
+// Crash shapes: summer month peak, evening hour peak, decline from 2006.
+const peak = (a) => a.indexOf(Math.max(...a));
+assert.ok(peak(CRASH.month.v) >= 4 && peak(CRASH.month.v) <= 7);
+assert.ok(peak(CRASH.hour.v) >= 17 && peak(CRASH.hour.v) <= 21);
+assert.ok(CRASH.year.v[9] < CRASH.year.v[5]);
+Object.values(CRASH).forEach((c) => assert.equal(c.labels.length, c.v.length));
+assert.equal(CUE_VALUES.length, 4); assert.equal(CUE_RANK[0], 'position');
 console.log('int182Math ok');
