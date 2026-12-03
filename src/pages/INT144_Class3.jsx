@@ -1,10 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { UserStoryCard, ZoomLevels, BacklogDepth, TimeboxFill, VelocityLine, MoscowCut, CakeSlice } from '../components/INT144Visuals';
-import {
-  FileText, Users, Target, Bug, Wrench, Lightbulb, Sparkles, Scissors, ShieldAlert,
-  HelpCircle, Flag, Layers, AlertTriangle, CheckCircle2, Clock,
-} from 'lucide-react';
+import { FileText, Bug, Wrench, Lightbulb, Sparkles, Scissors, ShieldAlert, HelpCircle, Flag, Layers } from 'lucide-react';
 
 const iconRow = { display: 'flex', alignItems: 'center', gap: '8px' };
 const grid = (min) => ({ gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))` });
@@ -173,27 +170,11 @@ export default function INT144_Class3() {
     <main ref={mainRef} className="int144-theme">
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">INT144 · Agile Software Development</span>
         <h1>Product Backlog</h1>
-        <p className="lede">
-          {en
-            ? 'User stories in one ordered backlog, split small, and prioritized for a fixed-date release.'
-            : 'user story ใน backlog เดียวที่เรียงลำดับ แตกเป็นชิ้นเล็ก และจัดลำดับสำหรับ release ที่วันตายตัว'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#backlog">Product Backlog</a>
-          <a className="hero-chip" href="#stories">User Stories</a>
-          <a className="hero-chip" href="#pbi">PBIs & DEEP</a>
-          <a className="hero-chip" href="#refinement">Refinement & Splitting</a>
-          <a className="hero-chip" href="#fixed">Fixed Date Release</a>
-          <a className="hero-chip" href="#moscow">MoSCoW</a>
-          <a className="hero-chip" href="#case">Case Study</a>
-        </div>
       </div>
 
       {/* 01 BACKLOG */}
       <section className="lesson" id="backlog">
-        <div className="section-kicker"><span className="num">01</span><span className="line"></span></div>
         <h2 className="section-title">Product Backlog</h2>
         <p>
           {en
@@ -253,7 +234,6 @@ export default function INT144_Class3() {
 
       {/* 02 USER STORIES */}
       <section className="lesson" id="stories">
-        <div className="section-kicker"><span className="num">02</span><span className="line"></span></div>
         <h2 className="section-title">User Stories</h2>
         <p>
           {en
@@ -277,12 +257,12 @@ export default function INT144_Class3() {
 
         <div className="compare-grid" style={grid(280)}>
           <div className="compare-card">
-            <h4 style={iconRow}><CheckCircle2 size={18} /> {en ? 'With a reason' : 'มีเหตุผล'}</h4>
+            <h4>{en ? 'With a reason' : 'มีเหตุผล'}</h4>
             <Story role="a bank customer" want="to withdraw money from an ATM" so="I am not constrained by opening hours or lines at the teller's" />
             <p style={{ marginTop: '8px' }}>{en ? 'The reason tells us: no bank hours, no 30-minute queue. So the ATM must be faster than the teller and available almost always.' : 'เหตุผลบอกว่า ไม่อยากถูกจำกัดด้วยเวลาธนาคาร ไม่อยากต่อคิว 30 นาที ATM จึงต้องเร็วกว่าเคาน์เตอร์และใช้ได้เกือบตลอดเวลา'}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'var(--fail)' }}>
-            <h4 style={{ ...iconRow, color: 'var(--fail)' }}><AlertTriangle size={18} /> {en ? 'Without a reason' : 'ไม่มีเหตุผล'}</h4>
+            <h4 style={{ color: 'var(--fail)' }}>{en ? 'Without a reason' : 'ไม่มีเหตุผล'}</h4>
             <Story role="a cashier" want="to see total amount in cash register displayed" />
             <p style={{ marginTop: '8px' }}>{en ? 'Why does a cashier want that? Without the reason it feels unimportant and may not fit the real need.' : 'ทำไมแคชเชียร์ต้องรู้ ถ้าไม่เห็นเหตุผลก็รู้สึกไม่สำคัญ และอาจไม่ตรงความต้องการจริง'}</p>
             <p style={{ marginTop: '8px' }}>{en ? 'Lecturer\'s reading: at a shift change you total the cash (starting cash plus cash transactions). If it does not match, you know whose shift to check. So it is a shift-change function, not an always-on display.' : 'อาจารย์ตีความว่า ตอนเปลี่ยนกะจะสรุปยอด (เงินตอนเริ่มบวกธุรกรรมเงินสด) ถ้าไม่ตรงก็รู้ว่าเป็นกะใคร จึงเป็นฟังก์ชันตอนเปลี่ยนกะ ไม่ใช่จอที่ขึ้นตลอด'}</p>
@@ -306,7 +286,7 @@ export default function INT144_Class3() {
         <h3 className="sub-title">{en ? 'Where are the details?' : 'รายละเอียดอยู่ที่ไหน'}</h3>
         <div className="compare-grid" style={grid(280)}>
           <div className="compare-card">
-            <h4 style={iconRow}><HelpCircle size={18} /> {en ? 'What would you ask?' : 'คุณจะถามอะไร'}</h4>
+            <h4>{en ? 'What would you ask?' : 'คุณจะถามอะไร'}</h4>
             <Story role="a customer" want="to cancel a reservation" />
             <ul style={list}>
               <li>{en ? 'Full or partial refund? A fee?' : 'คืนเต็มหรือบางส่วน มีค่าปรับไหม'}</li>
@@ -318,7 +298,7 @@ export default function INT144_Class3() {
             <p style={{ marginTop: '8px' }}>{en ? 'Ask the business side (the PO), because the answers change how we build.' : 'ถามฝั่งธุรกิจ (PO) เพราะคำตอบมีผลต่อวิธีพัฒนา'}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'var(--orange)' }}>
-            <h4 style={iconRow}><Scissors size={18} /> {en ? 'Details become smaller stories' : 'รายละเอียดกลายเป็น story ที่เล็กลง'}</h4>
+            <h4>{en ? 'Details become smaller stories' : 'รายละเอียดกลายเป็น story ที่เล็กลง'}</h4>
             <Story role="a premium member" want="I can cancel a reservation up to the last minute" />
             <Story role="a non-premium member" want="I can cancel a reservation up to 24 hours in advance" />
             <Story role="a member" want="I am e-mailed a confirmation when I cancel a reservation" />
@@ -359,7 +339,6 @@ export default function INT144_Class3() {
 
       {/* 03 PBI + DEEP */}
       <section className="lesson" id="pbi">
-        <div className="section-kicker"><span className="num">03</span><span className="line"></span></div>
         <h2 className="section-title">PBIs & DEEP</h2>
         <p>
           {en ? 'The backlog is made of ' : 'backlog ประกอบด้วย '}
@@ -372,7 +351,7 @@ export default function INT144_Class3() {
         <div className="compare-grid" style={grid(250)}>
           {pbiTypes.map(({ icon: Icon, name, ex }) => (
             <div className="compare-card" key={name}>
-              <h4 style={iconRow}><Icon size={18} /> {name}</h4>
+              <h4>{name}</h4>
               <p>{ex}</p>
             </div>
           ))}
@@ -446,7 +425,6 @@ export default function INT144_Class3() {
 
       {/* 04 REFINEMENT */}
       <section className="lesson" id="refinement">
-        <div className="section-kicker"><span className="num">04</span><span className="line"></span></div>
         <h2 className="section-title">Refinement & Splitting</h2>
         <p>
           <Term en="Updating the Product Backlog. The older name was grooming. Refinement is the newer one, and it matches stepwise refinement."
@@ -464,15 +442,15 @@ export default function INT144_Class3() {
         <h3 className="sub-title">{en ? 'Who does the grooming?' : 'ใครทำ grooming'}</h3>
         <div className="compare-grid" style={grid(220)}>
           <div className="compare-card" style={{ borderColor: 'var(--orange)' }}>
-            <h4 style={iconRow}><Target size={18} /> Product Owner</h4>
+            <h4>Product Owner</h4>
             <p>{en ? 'Accountable for the backlog, but does not work alone.' : 'accountable ต่อ backlog แต่ไม่ได้ทำคนเดียว'}</p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Users size={18} /> Scrum Team</h4>
+            <h4>Scrum Team</h4>
             <p>{en ? 'Developers suggest and split PBIs, estimate, and give impact information for prioritizing.' : 'นักพัฒนาช่วยเสนอและแตก PBI ประเมิน และให้ข้อมูลผลกระทบสำหรับจัดลำดับ'}</p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Users size={18} /> Stakeholders</h4>
+            <h4>Stakeholders</h4>
             <p>{en ? 'The PO talks to them, and may run workshops with external users and partners.' : 'PO คุยกับ stakeholders และอาจจัด workshop กับผู้ใช้และพันธมิตรภายนอก'}</p>
           </div>
         </div>
@@ -480,7 +458,7 @@ export default function INT144_Class3() {
         <h3 className="sub-title">{en ? 'When does grooming happen?' : 'grooming เกิดขึ้นเมื่อไร'}</h3>
         <div className="compare-grid" style={grid(220)}>
           {when.map(([t, th, e]) => (
-            <div className="compare-card" key={t}><h4 style={iconRow}><Clock size={18} /> {t}</h4><p>{en ? e : th}</p></div>
+            <div className="compare-card" key={t}><h4>{t}</h4><p>{en ? e : th}</p></div>
           ))}
         </div>
         <p>{en ? 'Not in the Retrospective: the Review is about the product, the Retrospective about the process. Done ahead, but not far ahead.' : 'ไม่เกิดใน Retrospective เพราะ Review เป็นเรื่องผลิตภัณฑ์ Retrospective เป็นเรื่องกระบวนการ ทำล่วงหน้าแต่ไม่ไกล'}</p>
@@ -532,7 +510,6 @@ export default function INT144_Class3() {
 
       {/* 05 FIXED DATE */}
       <section className="lesson" id="fixed">
-        <div className="section-kicker"><span className="num">05</span><span className="line"></span></div>
         <h2 className="section-title">Fixed Date Release Planning</h2>
         <p>
           {en
@@ -580,7 +557,6 @@ export default function INT144_Class3() {
 
       {/* 06 MOSCOW */}
       <section className="lesson" id="moscow">
-        <div className="section-kicker"><span className="num">06</span><span className="line"></span></div>
         <h2 className="section-title">MoSCoW Prioritization</h2>
         <p>
           {en
@@ -646,7 +622,6 @@ export default function INT144_Class3() {
 
       {/* 07 CASE */}
       <section className="lesson" id="case">
-        <div className="section-kicker"><span className="num">07</span><span className="line"></span></div>
         <h2 className="section-title">Case Study: Integrated Project 2023</h2>
         <p>
           {en

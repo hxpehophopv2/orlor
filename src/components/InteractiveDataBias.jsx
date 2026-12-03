@@ -235,7 +235,7 @@ function SelectionBiasSim({ currentLang }) {
                </div>
             ) : (
                <div style={{ padding: '20px', background: 'rgba(236,72,153,0.1)', border: '1px solid rgba(236,72,153,0.3)', borderRadius: '12px', color: '#fbcfe8', fontSize: '0.9rem', animation: 'fadeIn 0.3s' }}>
-                 <strong style={{ fontSize: '1.1rem', display: 'block', marginBottom: '8px' }}>{currentLang === 'en' ? 'Selection Bias (Attrition) ❌' : 'Selection Bias (ตกหล่น) ❌'}</strong>
+                 <strong style={{ fontSize: '1.1rem', display: 'block', marginBottom: '8px' }}>{currentLang === 'en' ? 'Selection Bias (Attrition) ' : 'Selection Bias (ตกหล่น) '}</strong>
                  <div style={{ lineHeight: 1.5 }}>
                    {currentLang === 'en' 
                      ? 'The 50 people who were struggling DROPPED OUT of the study. If the company only measures the people left at the end, they will falsely advertise a "100% SUCCESS RATE!". This is Selection Bias—the sample selected itself by quitting.'
@@ -434,7 +434,7 @@ function SurvivorshipBias({ currentLang }) {
             
             {selection === 'wings' && (
                <div style={{ padding: '16px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '12px', color: '#fca5a5', fontSize: '0.9rem', animation: 'fadeIn 0.3s' }}>
-                 <strong style={{ fontSize: '1.1rem', display: 'block', marginBottom: '8px' }}>{currentLang === 'en' ? 'WRONG! ❌' : 'ผิด! ❌'}</strong>
+                 <strong style={{ fontSize: '1.1rem', display: 'block', marginBottom: '8px' }}>{currentLang === 'en' ? 'WRONG! ' : 'ผิด! '}</strong>
                  <div style={{ lineHeight: 1.5 }}>
                    {currentLang === 'en' 
                      ? 'You are looking at the planes that SURVIVED. The fact they have bullet holes there means a plane can take damage to the wings and still fly home! The planes hit in the engine crashed and are missing from your dataset.' 
@@ -445,7 +445,7 @@ function SurvivorshipBias({ currentLang }) {
 
             {selection === 'engine' && (
                <div style={{ padding: '16px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: '12px', color: '#6ee7b7', fontSize: '0.9rem', animation: 'fadeIn 0.3s' }}>
-                 <strong style={{ fontSize: '1.1rem', display: 'block', marginBottom: '8px' }}>{currentLang === 'en' ? 'CORRECT! ✅' : 'ถูกต้อง! ✅'}</strong>
+                 <strong style={{ fontSize: '1.1rem', display: 'block', marginBottom: '8px' }}>{currentLang === 'en' ? 'CORRECT! ' : 'ถูกต้อง! '}</strong>
                  <div style={{ lineHeight: 1.5 }}>
                    {currentLang === 'en' 
                      ? "You avoided Survivorship Bias! The missing bullet holes on the engine tell you that any plane hit there didn't survive to be counted. The absence of data is the most important data!" 
@@ -561,7 +561,7 @@ function ConfirmationBias({ currentLang }) {
                </div>
             ) : (
                <div style={{ padding: '20px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '12px', color: '#fca5a5', fontSize: '0.9rem', animation: 'fadeIn 0.3s' }}>
-                 <strong style={{ fontSize: '1.1rem', display: 'block', marginBottom: '8px' }}>{currentLang === 'en' ? 'Cherry-Picking Data ❌' : 'การจับแพะชนแกะ ❌'}</strong>
+                 <strong style={{ fontSize: '1.1rem', display: 'block', marginBottom: '8px' }}>{currentLang === 'en' ? 'Cherry-Picking Data ' : 'การจับแพะชนแกะ '}</strong>
                  <div style={{ lineHeight: 1.5 }}>
                    {currentLang === 'en' 
                      ? 'The researcher desperately wants their theory to be true. So they DELETE all the students who drank lots of coffee but failed, and all the students who drank zero coffee but got A+s. Now the AI is tricked into learning a fake correlation!' 

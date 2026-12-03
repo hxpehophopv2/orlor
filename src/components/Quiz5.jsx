@@ -10,8 +10,8 @@ const quizData5 = [
     options: [
       {
         t: {
-          th: "URL ทั้งสองมีพอร์ตต่างกัน (8035 vs 3035) จึงถือว่าเป็นคนละ origin — กฎ CORS จึงมีผลบังคับ",
-          en: "The two URLs have different ports (8035 vs 3035), so they are different origins — CORS rules apply"
+          th: "URL ทั้งสองมีพอร์ตต่างกัน (8035 vs 3035) จึงถือว่าเป็นคนละ origin, กฎ CORS จึงมีผลบังคับ",
+          en: "The two URLs have different ports (8035 vs 3035), so they are different origins, CORS rules apply"
         },
         correct: true
       },
@@ -31,8 +31,8 @@ const quizData5 = [
       },
     ],
     explain: {
-      th: "บราวเซอร์นิยาม \"origin\" ว่าคือ scheme + host + port — ต้องตรงกันทั้งสามส่วน พอร์ต 8035 ≠ พอร์ต 3035 จึงเป็นคนละ origin บราวเซอร์จะบล็อกไม่ให้สคริปต์อ่าน response นั้น เว้นแต่เซิร์ฟเวอร์จะบอกอย่างชัดเจนว่าอนุญาต",
-      en: "A browser defines \"origin\" as scheme + host + port — ALL THREE must match. Port 8035 ≠ Port 3035, so this is cross-origin. The browser blocks scripts from reading the response unless the server explicitly says it's OK."
+      th: "บราวเซอร์นิยาม \"origin\" ว่าคือ scheme + host + port, ต้องตรงกันทั้งสามส่วน พอร์ต 8035 ≠ พอร์ต 3035 จึงเป็นคนละ origin บราวเซอร์จะบล็อกไม่ให้สคริปต์อ่าน response นั้น เว้นแต่เซิร์ฟเวอร์จะบอกอย่างชัดเจนว่าอนุญาต",
+      en: "A browser defines \"origin\" as scheme + host + port, ALL THREE must match. Port 8035 ≠ Port 3035, so this is cross-origin. The browser blocks scripts from reading the response unless the server explicitly says it's OK."
     }
   },
   {
@@ -43,8 +43,8 @@ const quizData5 = [
     options: [
       {
         t: {
-          th: "curl และแถบที่อยู่ไม่ได้ดึงข้อมูล \"ในนาม\" ของหน้าที่มาจาก origin อื่น — เฉพาะสคริปต์ที่อยู่ในหน้าเว็บเท่านั้นที่จะถูกจำกัดโดย CORS",
-          en: "curl and the address bar are not fetching \"on behalf of\" a page from another origin — only a script inside a page gets the CORS restriction"
+          th: "curl และแถบที่อยู่ไม่ได้ดึงข้อมูล \"ในนาม\" ของหน้าที่มาจาก origin อื่น, เฉพาะสคริปต์ที่อยู่ในหน้าเว็บเท่านั้นที่จะถูกจำกัดโดย CORS",
+          en: "curl and the address bar are not fetching \"on behalf of\" a page from another origin, only a script inside a page gets the CORS restriction"
         },
         correct: true
       },
@@ -64,8 +64,8 @@ const quizData5 = [
       },
     ],
     explain: {
-      th: "CORS ถูกบังคับใช้โดยบราวเซอร์เท่านั้น — และเฉพาะเมื่อสคริปต์ (เช่น fetch/XHR) ภายในหน้าเว็บส่งคำขอนั้น curl ไม่มีแนวคิดเรื่อง \"origin\" แถบที่อยู่ของบราวเซอร์ก็แค่ดึงเอกสาร — ไม่ใช่ในนามของใคร ข้อจำกัดนี้มีไว้เพื่อปกป้องคุณจากเว็บไซต์อันตรายที่อ่านข้อมูลจากธนาคารของคุณ มันเป็นกฎของบราวเซอร์ ไม่ใช่กฎของเซิร์ฟเวอร์",
-      en: "CORS is enforced by browsers only — and only when a script (like fetch/XHR) inside a page makes the request. curl has no concept of \"origin\". The browser's address bar also just fetches a document — not on behalf of anyone. The restriction exists to protect you from a malicious site reading data from your bank. It's a browser rule, not a server rule."
+      th: "CORS ถูกบังคับใช้โดยบราวเซอร์เท่านั้น, และเฉพาะเมื่อสคริปต์ (เช่น fetch/XHR) ภายในหน้าเว็บส่งคำขอนั้น curl ไม่มีแนวคิดเรื่อง \"origin\" แถบที่อยู่ของบราวเซอร์ก็แค่ดึงเอกสาร, ไม่ใช่ในนามของใคร ข้อจำกัดนี้มีไว้เพื่อปกป้องคุณจากเว็บไซต์อันตรายที่อ่านข้อมูลจากธนาคารของคุณ มันเป็นกฎของบราวเซอร์ ไม่ใช่กฎของเซิร์ฟเวอร์",
+      en: "CORS is enforced by browsers only, and only when a script (like fetch/XHR) inside a page makes the request. curl has no concept of \"origin\". The browser's address bar also just fetches a document, not on behalf of anyone. The restriction exists to protect you from a malicious site reading data from your bank. It's a browser rule, not a server rule."
     }
   },
   {
@@ -109,8 +109,8 @@ const quizData5 = [
     options: [
       {
         t: {
-          th: "CORS_ORIGIN ใน .env ยังชี้ไปที่พอร์ตเก่า — ต้องอัพเดตและ restart service ใหม่",
-          en: "CORS_ORIGIN in .env still points to the old port — you must update it and restart the service"
+          th: "CORS_ORIGIN ใน .env ยังชี้ไปที่พอร์ตเก่า, ต้องอัพเดตและ restart service ใหม่",
+          en: "CORS_ORIGIN in .env still points to the old port, you must update it and restart the service"
         },
         correct: true
       },
@@ -143,7 +143,7 @@ const quizData5 = [
       {
         t: {
           th: "path แบบ relative อย่าง /api/students หมายความว่า \"ถามคนที่เสิร์ฟหน้านี้ให้ฉัน\" บราวเซอร์จะสร้าง URL เต็มโดยใช้ origin เดียวกัน จึงไม่มี cross-origin request เกิดขึ้นเลย",
-          en: "A relative path /api/students means \"ask whoever served me this page\" — the browser builds the full URL using the same origin, so there is no cross-origin request at all"
+          en: "A relative path /api/students means \"ask whoever served me this page\", the browser builds the full URL using the same origin, so there is no cross-origin request at all"
         },
         correct: true
       },
@@ -164,7 +164,7 @@ const quizData5 = [
     ],
     explain: {
       th: "เมื่อใช้ /api/students (ไม่มี scheme ไม่มี host ไม่มีพอร์ต) บราวเซอร์จะเติมให้โดยใช้ origin ของหน้าปัจจุบัน หากหน้ามาจาก http://vm:80 การดึงข้อมูลก็จะไปที่ http://vm:80/api/students ซึ่งเป็น origin เดียวกัน nginx จะ proxy path /api/ นั้นภายในไปยังแอป Node.js ของคุณ จึงไม่มีการข้ามขอบเขต cross-origin เลย",
-      en: "When you use /api/students (no scheme, no host, no port), the browser completes it using the current page's origin. If the page came from http://vm:80, the fetch goes to http://vm:80/api/students — same origin. nginx then proxies that /api/ path internally to your Node.js app. No cross-origin boundary is ever crossed."
+      en: "When you use /api/students (no scheme, no host, no port), the browser completes it using the current page's origin. If the page came from http://vm:80, the fetch goes to http://vm:80/api/students, same origin. nginx then proxies that /api/ path internally to your Node.js app. No cross-origin boundary is ever crossed."
     }
   },
   {
@@ -175,15 +175,15 @@ const quizData5 = [
     options: [
       {
         t: {
-          th: "/api/students — ส่ง path เดิมทั้งหมดไปโดยไม่เปลี่ยนแปลง",
-          en: "/api/students — the whole original path is passed through unchanged"
+          th: "/api/students, ส่ง path เดิมทั้งหมดไปโดยไม่เปลี่ยนแปลง",
+          en: "/api/students, the whole original path is passed through unchanged"
         },
         correct: true
       },
       {
         t: {
-          th: "/students — prefix /api/ ถูกตัดออก",
-          en: "/students — the /api/ prefix is stripped"
+          th: "/students, prefix /api/ ถูกตัดออก",
+          en: "/students, the /api/ prefix is stripped"
         },
         correct: false
       },
@@ -208,8 +208,8 @@ const quizData5 = [
     options: [
       {
         t: {
-          th: "ทุก request ดูเหมือนมาจาก 127.0.0.1 (proxy เอง) — IP และ hostname ของ client จริงจะมองไม่เห็น",
-          en: "Every request appears to come from 127.0.0.1 (the proxy itself) — the real client IP and hostname are invisible"
+          th: "ทุก request ดูเหมือนมาจาก 127.0.0.1 (proxy เอง), IP และ hostname ของ client จริงจะมองไม่เห็น",
+          en: "Every request appears to come from 127.0.0.1 (the proxy itself), the real client IP and hostname are invisible"
         },
         correct: true
       },
@@ -229,8 +229,8 @@ const quizData5 = [
       },
     ],
     explain: {
-      th: "reverse proxy สร้าง request ใหม่ไปยัง backend — ไม่ได้ส่งต่อ request เดิม หากไม่มี proxy_set_header backend จะเห็น address ของ proxy (127.0.0.1) เป็น client log จึงไร้ประโยชน์ (\"127.0.0.1 ส่ง 10,000 request\") การทำ rate limiting พัง และคุณไม่สามารถรู้ได้ว่าใครทำอะไร header สี่ตัว (Host, X-Real-IP, X-Forwarded-For, X-Forwarded-Proto) มีไว้เพื่อคืนข้อมูลที่ proxy ดึงออกไปให้แก่ backend",
-      en: "A reverse proxy creates a NEW request to the backend — it does not forward the original. Without proxy_set_header, the backend sees the proxy's own address (127.0.0.1) as the client. Its logs become useless (\"127.0.0.1 made 10,000 requests\"), rate limiting breaks, and you cannot tell who did what. The four headers (Host, X-Real-IP, X-Forwarded-For, X-Forwarded-Proto) exist to give the backend back the information the proxy took away."
+      th: "reverse proxy สร้าง request ใหม่ไปยัง backend, ไม่ได้ส่งต่อ request เดิม หากไม่มี proxy_set_header backend จะเห็น address ของ proxy (127.0.0.1) เป็น client log จึงไร้ประโยชน์ (\"127.0.0.1 ส่ง 10,000 request\") การทำ rate limiting พัง และคุณไม่สามารถรู้ได้ว่าใครทำอะไร header สี่ตัว (Host, X-Real-IP, X-Forwarded-For, X-Forwarded-Proto) มีไว้เพื่อคืนข้อมูลที่ proxy ดึงออกไปให้แก่ backend",
+      en: "A reverse proxy creates a NEW request to the backend, it does not forward the original. Without proxy_set_header, the backend sees the proxy's own address (127.0.0.1) as the client. Its logs become useless (\"127.0.0.1 made 10,000 requests\"), rate limiting breaks, and you cannot tell who did what. The four headers (Host, X-Real-IP, X-Forwarded-For, X-Forwarded-Proto) exist to give the backend back the information the proxy took away."
     }
   },
   {
@@ -241,15 +241,15 @@ const quizData5 = [
     options: [
       {
         t: {
-          th: "location /school/api/ — nginx เลือก prefix ที่ยาวที่สุดเสมอ โดยไม่สนใจลำดับในไฟล์",
-          en: "location /school/api/ — nginx always picks the LONGEST matching prefix, regardless of order in the file"
+          th: "location /school/api/, nginx เลือก prefix ที่ยาวที่สุดเสมอ โดยไม่สนใจลำดับในไฟล์",
+          en: "location /school/api/, nginx always picks the LONGEST matching prefix, regardless of order in the file"
         },
         correct: true
       },
       {
         t: {
-          th: "location /school/ — เพราะถูกนิยามไว้ก่อน",
-          en: "location /school/ — it was defined first"
+          th: "location /school/, เพราะถูกนิยามไว้ก่อน",
+          en: "location /school/, it was defined first"
         },
         correct: false
       },
@@ -262,8 +262,8 @@ const quizData5 = [
       },
     ],
     explain: {
-      th: "การจับคู่ location prefix ของ nginx ใช้หลัก \"prefix ที่ยาวที่สุดชนะ\" — ไม่ใช่ \"match แรก\" /school/api/students ตรงกับทั้ง /school/ (7 ตัวอักษร) และ /school/api/ (12 ตัวอักษร) nginx เลือกอันที่ยาวกว่า: /school/api/ ลำดับในไฟล์ config ไม่มีผลกับ prefix location นี่คือเหตุผลที่ API proxy ชนะ static file server ได้อย่างถูกต้องแม้ว่าทั้งคู่จะ match ได้",
-      en: "nginx location prefix matching uses \"longest prefix wins\" — not \"first match\". /school/api/students matches BOTH /school/ (7 chars) and /school/api/ (12 chars). nginx picks the longer one: /school/api/. Order in the config file does not matter for prefix locations. This is why the API proxy correctly wins over the static file server even though both could match."
+      th: "การจับคู่ location prefix ของ nginx ใช้หลัก \"prefix ที่ยาวที่สุดชนะ\", ไม่ใช่ \"match แรก\" /school/api/students ตรงกับทั้ง /school/ (7 ตัวอักษร) และ /school/api/ (12 ตัวอักษร) nginx เลือกอันที่ยาวกว่า: /school/api/ ลำดับในไฟล์ config ไม่มีผลกับ prefix location นี่คือเหตุผลที่ API proxy ชนะ static file server ได้อย่างถูกต้องแม้ว่าทั้งคู่จะ match ได้",
+      en: "nginx location prefix matching uses \"longest prefix wins\", not \"first match\". /school/api/students matches BOTH /school/ (7 chars) and /school/api/ (12 chars). nginx picks the longer one: /school/api/. Order in the config file does not matter for prefix locations. This is why the API proxy correctly wins over the static file server even though both could match."
     }
   },
 ];

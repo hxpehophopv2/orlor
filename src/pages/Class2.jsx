@@ -1,32 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
-import {
-  Eye,
-  LogOut,
-  Radio,
-  Cog,
-  CheckCircle,
-  CheckCircle2,
-  Activity,
-  XCircle,
-  AlertCircle,
-  Target,
-  ArrowRightCircle,
-  MousePointerClick,
-  Check,
-  X,
-  RotateCcw,
-  ShieldAlert,
-  Terminal as TerminalIcon,
-  Zap,
-  Play,
-  Pause,
-  Server,
-  RefreshCw,
-  GitBranch,
-  Layers
-} from 'lucide-react';
+import { LogOut, CheckCircle2, Activity, XCircle, AlertCircle, Target, ArrowRightCircle, MousePointerClick, RotateCcw, ShieldAlert, Zap, Play, Pause, Server, RefreshCw, GitBranch, Layers, Terminal as TerminalIcon } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import Terminal from '../components/Terminal';
 import Quiz2 from '../components/Quiz2';
@@ -39,8 +14,8 @@ const SIGNALS = [
     color: '#f59e0b',
     catchable: true,
     desc: {
-      th: 'terminal หายไป — เกิดขึ้นเมื่อ logout หรือปิดหน้าต่าง terminal',
-      en: 'terminal disconnected — occurs on logout or closing terminal window'
+      th: 'terminal หายไป, เกิดขึ้นเมื่อ logout หรือปิดหน้าต่าง terminal',
+      en: 'terminal disconnected, occurs on logout or closing terminal window'
     }
   },
   {
@@ -49,8 +24,8 @@ const SIGNALS = [
     color: '#3b82f6',
     catchable: true,
     desc: {
-      th: 'Ctrl+C — สั่งขอร้องให้หยุดการทำงานทันที',
-      en: 'Ctrl+C — polite request to interrupt execution immediately'
+      th: 'Ctrl+C, สั่งขอร้องให้หยุดการทำงานทันที',
+      en: 'Ctrl+C, polite request to interrupt execution immediately'
     }
   },
   {
@@ -59,8 +34,8 @@ const SIGNALS = [
     color: '#ef4444',
     catchable: false,
     desc: {
-      th: 'Kernel บังคับหยุดทันที — ห้าม catch/block/ignore เด็ดขาด!',
-      en: 'Kernel forced kill — CANNOT be caught, blocked, or ignored!'
+      th: 'Kernel บังคับหยุดทันที, ห้าม catch/block/ignore เด็ดขาด!',
+      en: 'Kernel forced kill, CANNOT be caught, blocked, or ignored!'
     }
   },
   {
@@ -157,7 +132,7 @@ const SignalSimulator = () => {
       } else if (isTrap) {
         setLogs(prev => [
           ...prev,
-          { time: now, text: `caught it — not going anywhere`, type: 'trap' },
+          { time: now, text: `caught it, not going anywhere`, type: 'trap' },
           { time: now, text: `[TRAP] SIGTERM (15) intercepted by script handler. Process still running.`, type: 'warn' }
         ]);
         setLastActionExplain({
@@ -374,7 +349,7 @@ const ProcessTree = () => {
   const handleSimulateLogout = () => {
     setBashAlive(false);
     setBannerNotice({
-      title: lang === 'en' ? '🚪 Simulating Logout (Bash Shell Closes)' : '🚪 จำลองการ Logout (Bash Shell ปิดตัว)',
+      title: lang === 'en' ? 'Simulating Logout (Bash Shell Closes)' : 'จำลองการ Logout (Bash Shell ปิดตัว)',
       detail: lang === 'en'
         ? `bash (PID 54754) closed → heartbeat.sh did NOT die! It was instantly adopted by systemd (PID 1). Notice line re-routing and PPID changing from 54754 to 1.`
         : `bash (PID 54754) ปิดตัวลง → heartbeat.sh ไม่ได้ตายตาม! แต่ถูก "รับเลี้ยง" (adopt) โดย systemd (PID 1) ทันที! สังเกตเส้นเชื่อมและ PPID ที่เปลี่ยนจาก 54754 เป็น 1`
@@ -385,10 +360,10 @@ const ProcessTree = () => {
     const newPid = heartbeatPid + 121;
     setHeartbeatPid(newPid);
     setBannerNotice({
-      title: lang === 'en' ? '⚡ Simulating Kill on Managed Service Process' : '⚡ จำลองการ Kill Process ของ Service',
+      title: lang === 'en' ? 'Simulating Kill on Managed Service Process' : 'จำลองการ Kill Process ของ Service',
       detail: lang === 'en'
-        ? `Old process (PID ${heartbeatPid}) killed! But systemd (Restart=always) instantly spawned a NEW replacement process (PID ${newPid}) — Service status remained Active throughout! "The service is NOT the process!"`
-        : `Process เก่า (PID ${heartbeatPid}) ถูก kill! แต่ systemd ตรวจพบ (Restart=always) จึง spawn Process ใหม่ขึ้นมาแทนที่ทันที (PID ใหม่ ${newPid}) — สังเกตว่า Service ยังคง Active! "The service is NOT the process!"`
+        ? `Old process (PID ${heartbeatPid}) killed! But systemd (Restart=always) instantly spawned a NEW replacement process (PID ${newPid}), Service status remained Active throughout! "The service is NOT the process!"`
+        : `Process เก่า (PID ${heartbeatPid}) ถูก kill! แต่ systemd ตรวจพบ (Restart=always) จึง spawn Process ใหม่ขึ้นมาแทนที่ทันที (PID ใหม่ ${newPid}), สังเกตว่า Service ยังคง Active! "The service is NOT the process!"`
     });
   };
 
@@ -406,8 +381,8 @@ const ProcessTree = () => {
       pid: 1,
       ppid: 0,
       info: lang === 'en'
-        ? 'PID 1 — Runs continuously. Has no parent; root process of the entire system.'
-        : 'PID 1 — มีชีวิตอยู่ตลอด ไม่มี parent คือ root process ของทั้งระบบ',
+        ? 'PID 1, Runs continuously. Has no parent; root process of the entire system.'
+        : 'PID 1, มีชีวิตอยู่ตลอด ไม่มี parent คือ root process ของทั้งระบบ',
       color: '#f59e0b',
       x: 50,
       y: 10
@@ -418,8 +393,8 @@ const ProcessTree = () => {
       pid: 820,
       ppid: 1,
       info: lang === 'en'
-        ? 'SSH daemon — Listens for incoming connections; started at boot.'
-        : 'SSH daemon — รอรับการเชื่อมต่อจากภายนอก เปิดมาตั้งแต่บูต',
+        ? 'SSH daemon, Listens for incoming connections; started at boot.'
+        : 'SSH daemon, รอรับการเชื่อมต่อจากภายนอก เปิดมาตั้งแต่บูต',
       color: '#3b82f6',
       x: 25,
       y: 32
@@ -430,8 +405,8 @@ const ProcessTree = () => {
       pid: 819,
       ppid: 1,
       info: lang === 'en'
-        ? 'cron daemon — Runs scheduled time-based tasks as root.'
-        : 'cron daemon — รันงานตามเวลาที่กำหนด รันเป็น root',
+        ? 'cron daemon, Runs scheduled time-based tasks as root.'
+        : 'cron daemon, รันงานตามเวลาที่กำหนด รันเป็น root',
       color: '#8b5cf6',
       x: 75,
       y: 32
@@ -445,8 +420,8 @@ const ProcessTree = () => {
       pid: 54754,
       ppid: 820,
       info: lang === 'en'
-        ? 'Your interactive shell created on SSH login — child of sshd.'
-        : 'shell ของเราที่ได้มาตอน ssh เข้ามา — เป็นลูกของ sshd',
+        ? 'Your interactive shell created on SSH login, child of sshd.'
+        : 'shell ของเราที่ได้มาตอน ssh เข้ามา, เป็นลูกของ sshd',
       color: '#10b981',
       x: 25,
       y: 60
@@ -460,11 +435,11 @@ const ProcessTree = () => {
     ppid: isAdopted ? 1 : 54754,
     info: isAdopted
       ? (lang === 'en'
-          ? `PID ${heartbeatPid} | PPID 1 (Adopted by systemd) — Survived logout because PID 1 adopted it!`
-          : `PID ${heartbeatPid} | PPID 1 (Adopted by systemd) — รอดจากการ logout เพราะโดน PID 1 รับเลี้ยง!`)
+          ? `PID ${heartbeatPid} | PPID 1 (Adopted by systemd), Survived logout because PID 1 adopted it!`
+          : `PID ${heartbeatPid} | PPID 1 (Adopted by systemd), รอดจากการ logout เพราะโดน PID 1 รับเลี้ยง!`)
       : (lang === 'en'
-          ? `PID ${heartbeatPid} | PPID 54754 (bash) — Running as background job in your shell.`
-          : `PID ${heartbeatPid} | PPID 54754 (bash) — รันเป็น background job ใน shell ของคุณ`),
+          ? `PID ${heartbeatPid} | PPID 54754 (bash), Running as background job in your shell.`
+          : `PID ${heartbeatPid} | PPID 54754 (bash), รันเป็น background job ใน shell ของคุณ`),
     color: isAdopted ? '#f59e0b' : '#ef4444',
     x: isAdopted ? 50 : 12,
     y: isAdopted ? 78 : 84
@@ -570,7 +545,7 @@ const ProcessTree = () => {
 
       {selected ? (
         <div className="proc-info-box" style={{ borderColor: selected.color + '66' }}>
-          <strong style={{ color: selected.color }}>{selected.label}</strong> — PID: {selected.pid} | PPID: {selected.ppid}
+          <strong style={{ color: selected.color }}>{selected.label}</strong>, PID: {selected.pid} | PPID: {selected.ppid}
           <br />
           {selected.info}
         </div>
@@ -678,7 +653,7 @@ const JobControlSimulator = () => {
         <div className="job-list-wrap">
           <div className="table-header">{lang === 'en' ? 'Background Jobs ($ jobs):' : 'Background Jobs ($ jobs):'}</div>
           {jobs.length === 0 ? (
-            <div className="empty-jobs">{lang === 'en' ? 'No active jobs running — try clicking spawn buttons above' : 'ไม่มี Job รันอยู่ในขณะนี้ — ลองกดสร้าง Job ด้านบน'}</div>
+            <div className="empty-jobs">{lang === 'en' ? 'No active jobs running, try clicking spawn buttons above' : 'ไม่มี Job รันอยู่ในขณะนี้, ลองกดสร้าง Job ด้านบน'}</div>
           ) : (
             <table className="jobs-table">
               <thead>
@@ -952,30 +927,16 @@ const Class2 = React.memo(() => {
 
       {/* ── HERO ── */}
       <div className="hero">
-        <span className="eyebrow-badge">Class 2 · Managing Processes</span>
         <h1>{lang === 'en' ? 'How Processes Work & How Far Can We Control Them?' : 'โพรเซสทำงานอย่างไร และเราจัดการมันได้แค่ไหน?'}</h1>
-        <p className="lede">
-          {lang === 'en'
-            ? 'Every service you started in Class 1 is a process behind the scenes. Today we learn to inspect, terminate, survive logouts, and hand processes off to systemd.'
-            : 'ทุก service ที่คุณเคยเปิดใน Class 1 คือ "โพรเซส" (process) อยู่เบื้องหลัง — วันนี้เราจะเรียนรู้วิธีมอง, หยุด, หนีจาก logout, และส่งมอบโพรเซสให้ systemd ดูแล เพื่อให้มันรอดจากทุกสถานการณ์'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#seeing"><Eye className="icon-sm" /> {lang === 'en' ? 'Seeing Processes' : 'มองเห็นโพรเซส'}</a>
-          <a className="hero-chip" href="#detaching"><LogOut className="icon-sm" /> {lang === 'en' ? 'Surviving Logout' : 'หนีจาก Logout'}</a>
-          <a className="hero-chip" href="#signals"><Radio className="icon-sm" /> Signals</a>
-          <a className="hero-chip" href="#systemd"><Cog className="icon-sm" /> {lang === 'en' ? 'Deploy with systemd' : 'ส่งให้ systemd'}</a>
-          <a className="hero-chip" href="#quiz"><CheckCircle className="icon-sm" /> {lang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}</a>
-        </div>
       </div>
 
       {/* ── SECTION 0: WHERE WE ARE ── */}
       <section className="lesson" id="intro">
-        <div className="section-kicker"><span className="num">00</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Where Are We in This Course?' : 'เราอยู่ตรงไหนในวิชานี้?'}</h2>
         <p>
           {lang === 'en'
             ? 'In Class 1, you learned how to start/stop existing services with systemctl. Today, we build custom services and understand how processes run under the OS.'
-            : 'Class 1 คุณเรียนรู้ว่า service ที่มีอยู่แล้วสั่ง start/stop ได้ด้วย systemctl — วันนี้คือการสร้าง service ขึ้นมาเอง และเข้าใจว่า service นั้นทำงานอย่างไรใต้ระบบ'}
+            : 'Class 1 คุณเรียนรู้ว่า service ที่มีอยู่แล้วสั่ง start/stop ได้ด้วย systemctl, วันนี้คือการสร้าง service ขึ้นมาเอง และเข้าใจว่า service นั้นทำงานอย่างไรใต้ระบบ'}
         </p>
         <div className="compare-grid">
           <div className="compare-card">
@@ -988,28 +949,27 @@ const Class2 = React.memo(() => {
           </div>
           <div className="compare-card">
             <h4><ArrowRightCircle className="icon-sm" /> {lang === 'en' ? 'Class 3+ (Next)' : 'Class 3+ (ต่อไป)'}</h4>
-            <p>{lang === 'en' ? 'Deploy web servers, databases & containers that survive logouts' : 'deploy web server, database, containers — ทั้งหมดเป็น process ที่ต้องรอดจากการ logout'}</p>
+            <p>{lang === 'en' ? 'Deploy web servers, databases & containers that survive logouts' : 'deploy web server, database, containers, ทั้งหมดเป็น process ที่ต้องรอดจากการ logout'}</p>
           </div>
         </div>
         <div className="callout">
-          <strong>{lang === 'en' ? 'Key Question Today:' : 'คำถามหลักของวันนี้:'}</strong> {lang === 'en' ? 'If you run ./myapp & and exit your session — will it still be running tomorrow? Answer is NO — and this lesson explains why.' : 'ถ้ารัน ./myapp & แล้ว exit ออกไป — แล้วกลับมาวันรุ่งขึ้น มันยังรันอยู่ไหม? คำตอบคือ "ไม่" — และเหตุผลคือทั้งหมดของ Class 2 นี้'}
+          <strong>{lang === 'en' ? 'Key Question Today:' : 'คำถามหลักของวันนี้:'}</strong> {lang === 'en' ? 'If you run ./myapp & and exit your session, will it still be running tomorrow? Answer is NO, and this lesson explains why.' : 'ถ้ารัน ./myapp & แล้ว exit ออกไป, แล้วกลับมาวันรุ่งขึ้น มันยังรันอยู่ไหม? คำตอบคือ "ไม่", และเหตุผลคือทั้งหมดของ Class 2 นี้'}
         </div>
       </section>
 
       {/* ── SECTION 1: SEEING ── */}
       <section className="lesson" id="seeing">
-        <div className="section-kicker"><span className="num">01</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Seeing Running Processes' : 'มองเห็นสิ่งที่กำลังรันอยู่'}</h2>
         <p>
           {lang === 'en'
             ? 'Before controlling anything, you must be able to see it. But the simple ps command alone does NOT show the entire system.'
-            : 'ก่อนจัดการอะไรได้ ต้องมองเห็นก่อน — แต่ คำสั่ง ps เพียงอย่างเดียวไม่ได้แสดงระบบให้คุณ'}
+            : 'ก่อนจัดการอะไรได้ ต้องมองเห็นก่อน, แต่ คำสั่ง ps เพียงอย่างเดียวไม่ได้แสดงระบบให้คุณ'}
         </p>
         <div className="callout warn">
           <span className="tag">{lang === 'en' ? 'Misconception #1' : 'ความเข้าใจผิดอันดับ 1'}</span>
           {lang === 'en'
-            ? '"I ran ps and did not see my service!" — That is NOT proof that it is not running! Plain ps only shows your current terminal session (2-3 processes) out of 100+ system processes.'
-            : '"ผมรัน ps แล้วไม่เห็น service ของผม" — นั่นไม่ใช่หลักฐานว่ามันไม่รัน! ps เฉยๆ แสดงแค่ terminal ของตัวเอง (2-3 ตัว) จาก 100+ ตัวทั้งระบบ'}
+            ? '"I ran ps and did not see my service!", That is NOT proof that it is not running! Plain ps only shows your current terminal session (2-3 processes) out of 100+ system processes.'
+            : '"ผมรัน ps แล้วไม่เห็น service ของผม", นั่นไม่ใช่หลักฐานว่ามันไม่รัน! ps เฉยๆ แสดงแค่ terminal ของตัวเอง (2-3 ตัว) จาก 100+ ตัวทั้งระบบ'}
         </div>
 
         <h3 className="sub-title">{lang === 'en' ? 'Process Inspection Commands' : 'คำสั่งดูโพรเซส'}</h3>
@@ -1053,18 +1013,18 @@ const Class2 = React.memo(() => {
           </table>
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'PID vs PPID — Two Numbers to Distinguish' : 'PID กับ PPID — สองตัวเลขที่ต้องแยกออก'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'PID vs PPID, Two Numbers to Distinguish' : 'PID กับ PPID, สองตัวเลขที่ต้องแยกออก'}</h3>
         <p>
           {lang === 'en' ? 'Every process carries two identification numbers:' : 'ทุกโพรเซสมีหมายเลขประจำตัวสองตัว:'}
         </p>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
           <div className="compare-card">
             <h4>PID (Process ID)</h4>
-            <p>{lang === 'en' ? 'The process own unique ID — used when sending signals or killing it.' : 'หมายเลขประจำตัวของโพรเซสนั้นๆ เอง — ใช้ระบุตอนจะ kill หรือสั่งอะไรเกี่ยวกับมัน'}</p>
+            <p>{lang === 'en' ? 'The process own unique ID, used when sending signals or killing it.' : 'หมายเลขประจำตัวของโพรเซสนั้นๆ เอง, ใช้ระบุตอนจะ kill หรือสั่งอะไรเกี่ยวกับมัน'}</p>
           </div>
           <div className="compare-card">
             <h4>PPID (Parent Process ID)</h4>
-            <p>{lang === 'en' ? 'The ID of the parent process that created it. Used to trace who launched it.' : 'หมายเลขของโพรเซสที่ "ให้กำเนิด" มัน — ใช้ trace ว่าใครเป็นคนรัน ทำไม ถ้า parent ตาย ลูกอาจตายด้วย'}</p>
+            <p>{lang === 'en' ? 'The ID of the parent process that created it. Used to trace who launched it.' : 'หมายเลขของโพรเซสที่ "ให้กำเนิด" มัน, ใช้ trace ว่าใครเป็นคนรัน ทำไม ถ้า parent ตาย ลูกอาจตายด้วย'}</p>
           </div>
         </div>
         <Terminal title="sysadmin@lvm68001">
@@ -1076,11 +1036,11 @@ const Class2 = React.memo(() => {
           <span className="ln t-out t-comment">           ↑PID=2  ↑PPID=1 → Parent is systemd</span>
         </Terminal>
 
-        <h3 className="sub-title">{lang === 'en' ? 'Process Tree — Everything hangs on systemd' : 'process tree — ทุกอย่างแขวนอยู่บน systemd'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'Process Tree, Everything hangs on systemd' : 'process tree, ทุกอย่างแขวนอยู่บน systemd'}</h3>
         <p>
           {lang === 'en'
-            ? 'pstree -p draws the full hierarchy — every process is a descendant of PID 1 (systemd).'
-            : 'pstree -p วาด tree ของทุกโพรเซสในระบบ — จะเห็นว่า ทุกโพรเซสเป็นลูกหลานของ PID 1 (systemd) ทั้งหมด'}
+            ? 'pstree -p draws the full hierarchy, every process is a descendant of PID 1 (systemd).'
+            : 'pstree -p วาด tree ของทุกโพรเซสในระบบ, จะเห็นว่า ทุกโพรเซสเป็นลูกหลานของ PID 1 (systemd) ทั้งหมด'}
         </p>
         <ProcessTree />
 
@@ -1089,12 +1049,12 @@ const Class2 = React.memo(() => {
           <table>
             <tbody>
               <tr><th>{lang === 'en' ? 'Code' : 'ตัวอักษร'}</th><th>{lang === 'en' ? 'Meaning' : 'ความหมาย'}</th></tr>
-              <tr><td><code>R</code></td><td>Running — {lang === 'en' ? 'Currently using CPU' : 'กำลังใช้ CPU อยู่'}</td></tr>
-              <tr><td><code>S</code></td><td>Sleeping — {lang === 'en' ? 'Waiting for events or I/O' : 'นอนรอคำสั่งหรือ event (ปกติของ service ที่ idle)'}</td></tr>
-              <tr><td><code>T</code></td><td>Stopped — {lang === 'en' ? 'Suspended (e.g. via Ctrl+Z)' : 'ถูกหยุด (เช่น กด Ctrl+Z) ยังอยู่ในระบบแต่ไม่ทำงาน'}</td></tr>
-              <tr><td><code>Z</code></td><td>Zombie — {lang === 'en' ? 'Terminated but parent hasn\'t collected exit code' : 'ตายแล้วแต่ parent ยังไม่ได้ "เก็บ" ค่า exit'}</td></tr>
-              <tr><td><code>+</code> (suffix)</td><td>Foreground — {lang === 'en' ? 'Receiving terminal input' : 'อยู่หน้า terminal (รับ input ได้)'}</td></tr>
-              <tr><td><code>s</code> (lowercase)</td><td>Session leader — {lang === 'en' ? 'Root of session' : 'เป็นหัวหน้าของ session'}</td></tr>
+              <tr><td><code>R</code></td><td>Running: {lang === 'en' ? 'Currently using CPU' : 'กำลังใช้ CPU อยู่'}</td></tr>
+              <tr><td><code>S</code></td><td>Sleeping: {lang === 'en' ? 'Waiting for events or I/O' : 'นอนรอคำสั่งหรือ event (ปกติของ service ที่ idle)'}</td></tr>
+              <tr><td><code>T</code></td><td>Stopped: {lang === 'en' ? 'Suspended (e.g. via Ctrl+Z)' : 'ถูกหยุด (เช่น กด Ctrl+Z) ยังอยู่ในระบบแต่ไม่ทำงาน'}</td></tr>
+              <tr><td><code>Z</code></td><td>Zombie: {lang === 'en' ? 'Terminated but parent hasn\'t collected exit code' : 'ตายแล้วแต่ parent ยังไม่ได้ "เก็บ" ค่า exit'}</td></tr>
+              <tr><td><code>+</code> (suffix)</td><td>Foreground: {lang === 'en' ? 'Receiving terminal input' : 'อยู่หน้า terminal (รับ input ได้)'}</td></tr>
+              <tr><td><code>s</code> (lowercase)</td><td>Session leader: {lang === 'en' ? 'Root of session' : 'เป็นหัวหน้าของ session'}</td></tr>
             </tbody>
           </table>
         </div>
@@ -1102,44 +1062,42 @@ const Class2 = React.memo(() => {
 
       {/* ── SECTION 2: DETACHING ── */}
       <section className="lesson" id="detaching">
-        <div className="section-kicker"><span className="num">02</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Your Terminal Owns Your Processes' : 'terminal ของคุณเป็นเจ้าของ process ของคุณ'}</h2>
         <p>
           {lang === 'en'
             ? 'Close terminal → processes inside it disappear. Here is how job control and detaching work.'
-            : 'ปิด terminal → โพรเซสที่รันอยู่ในนั้นจะหายตามไปด้วย — นี่คือสิ่งที่ต้องเข้าใจและแก้ไข'}
+            : 'ปิด terminal → โพรเซสที่รันอยู่ในนั้นจะหายตามไปด้วย, นี่คือสิ่งที่ต้องเข้าใจและแก้ไข'}
         </p>
 
         <h3 className="sub-title">{lang === 'en' ? 'Foreground vs Background' : 'Foreground vs Background'}</h3>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
           <div className="compare-card">
             <h4>Foreground</h4>
-            <p>{lang === 'en' ? 'Program receives keyboard input directly. Terminal blocks until it finishes.' : 'โปรแกรมรับ input จาก keyboard ตรงๆ คุณพิมพ์อะไรไม่ได้จนกว่ามันจะจบ — เหมาะกับงานที่ต้องดูผล'}</p>
+            <p>{lang === 'en' ? 'Program receives keyboard input directly. Terminal blocks until it finishes.' : 'โปรแกรมรับ input จาก keyboard ตรงๆ คุณพิมพ์อะไรไม่ได้จนกว่ามันจะจบ, เหมาะกับงานที่ต้องดูผล'}</p>
           </div>
           <div className="compare-card">
             <h4>Background</h4>
-            <p>{lang === 'en' ? 'Program runs behind the scenes. Terminal remains usable using &.' : 'ทำงานอยู่ด้านหลัง คุณยังพิมพ์คำสั่งอื่นได้ — ใช้ & ต่อท้ายคำสั่ง'}</p>
+            <p>{lang === 'en' ? 'Program runs behind the scenes. Terminal remains usable using &.' : 'ทำงานอยู่ด้านหลัง คุณยังพิมพ์คำสั่งอื่นได้, ใช้ & ต่อท้ายคำสั่ง'}</p>
           </div>
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'Job Control Playground' : 'Job Control Playground — สลับ foreground/background & logout'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'Job Control Playground' : 'Job Control Playground, สลับ foreground/background & logout'}</h3>
         <JobControlSimulator />
       </section>
 
       {/* ── SECTION 3: SIGNALS ── */}
       <section className="lesson" id="signals">
-        <div className="section-kicker"><span className="num">03</span><span className="line"></span></div>
-        <h2 className="section-title">{lang === 'en' ? 'Signals — kill Does Not Always Kill' : 'Signals — kill ไม่ได้ kill เสมอไป'}</h2>
+        <h2 className="section-title">{lang === 'en' ? 'Signals, kill Does Not Always Kill' : 'Signals, kill ไม่ได้ kill เสมอไป'}</h2>
         <p>
           {lang === 'en'
-            ? 'kill does not directly destroy a process — it delivers a signal message which processes can catch or ignore.'
-            : 'kill ไม่ได้ "ฆ่า" process จริงๆ — มันแค่ ส่งข้อความ (signal) ไปบอก — และโปรแกรมสามารถเลือกที่จะ ignore หรือ handle message นั้นได้!'}
+            ? 'kill does not directly destroy a process, it delivers a signal message which processes can catch or ignore.'
+            : 'kill ไม่ได้ "ฆ่า" process จริงๆ, มันแค่ ส่งข้อความ (signal) ไปบอก, และโปรแกรมสามารถเลือกที่จะ ignore หรือ handle message นั้นได้!'}
         </p>
         <div className="callout warn">
           <span className="tag">{lang === 'en' ? 'Misconception #2' : 'ความเข้าใจผิดอันดับ 2'}</span>
           {lang === 'en'
             ? 'Do not jump straight to kill -9! It denies the process any chance to flush buffers or close DB connections.'
-            : 'หลายคนเห็นว่า kill -9 แรงสุดก็ใช้มันก่อนเสมอ — นั่นผิดมาก! โปรแกรมจะไม่ได้รับโอกาสเซฟข้อมูล ปิด connection, หรือ flush ไฟล์ database อาจเสียหาย!'}
+            : 'หลายคนเห็นว่า kill -9 แรงสุดก็ใช้มันก่อนเสมอ, นั่นผิดมาก! โปรแกรมจะไม่ได้รับโอกาสเซฟข้อมูล ปิด connection, หรือ flush ไฟล์ database อาจเสียหาย!'}
         </div>
 
         <h3 className="sub-title">{lang === 'en' ? 'Interactive Signal Simulator' : 'ทดลองส่ง Signal แบบ interactive'}</h3>
@@ -1148,21 +1106,19 @@ const Class2 = React.memo(() => {
 
       {/* ── SECTION 4: SYSTEMD ── */}
       <section className="lesson" id="systemd">
-        <div className="section-kicker"><span className="num">04</span><span className="line"></span></div>
-        <h2 className="section-title">{lang === 'en' ? 'Handing Off to systemd — "Running" ≠ "Deployed"' : 'ส่งให้ systemd ดูแล — "รันอยู่" ≠ "Deploy แล้ว"'}</h2>
+        <h2 className="section-title">{lang === 'en' ? 'Handing Off to systemd, "Running" ≠ "Deployed"' : 'ส่งให้ systemd ดูแล, "รันอยู่" ≠ "Deploy แล้ว"'}</h2>
         <p>
           {lang === 'en'
             ? 'nohup solves part of the problem, but real deployment requires systemd unit files for auto-restarts and boot persistence.'
-            : 'nohup แก้ปัญหาได้บางส่วน แต่ยังไม่ใช่ deploy จริงๆ — มีปัญหาหลายอย่างที่ยังอยู่'}
+            : 'nohup แก้ปัญหาได้บางส่วน แต่ยังไม่ใช่ deploy จริงๆ, มีปัญหาหลายอย่างที่ยังอยู่'}
         </p>
 
-        <h3 className="sub-title">{lang === 'en' ? 'Interactive Systemd Lifecycle Builder' : 'สร้าง unit file เอง — ลองแก้และสั่ง Systemctl'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'Interactive Systemd Lifecycle Builder' : 'สร้าง unit file เอง, ลองแก้และสั่ง Systemctl'}</h3>
         <UnitFileBuilder />
       </section>
 
       {/* ── SECTION 5: QUIZ ── */}
       <section className="lesson" id="quiz">
-        <div className="section-kicker"><span className="num">05</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}</h2>
         <div id="quizContainer2"></div>
         <div className="quiz-score">
@@ -1173,7 +1129,6 @@ const Class2 = React.memo(() => {
 
       {/* ── SECTION 6: CHEATSHEET ── */}
       <section className="lesson" id="cheatsheet">
-        <div className="section-kicker"><span className="num">06</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Class 2 Cheat Sheet' : 'Cheat Sheet Class 2'}</h2>
         <div className="cheat-grid">
           <div className="cheat-card">
@@ -1215,9 +1170,9 @@ const Class2 = React.memo(() => {
 
         <div className="callout tip" style={{ marginTop: '24px' }}>
           <span className="tag">{lang === 'en' ? '3 Key Takeaways' : '3 ประโยคที่ต้องจำ'}</span>
-          1. <strong>ps alone proves nothing</strong> — Use ps aux or pgrep -af<br />
-          2. <strong>kill does not mean instant death</strong> — It sends signals; only SIGKILL (9) forces immediate exit<br />
-          3. <strong>Service ≠ Process</strong> — Killing the process does not stop the service if Restart=always is set
+          1. <strong>ps alone proves nothing</strong>, Use ps aux or pgrep -af<br />
+          2. <strong>kill does not mean instant death</strong>, It sends signals; only SIGKILL (9) forces immediate exit<br />
+          3. <strong>Service ≠ Process</strong>, Killing the process does not stop the service if Restart=always is set
         </div>
       </section>
 

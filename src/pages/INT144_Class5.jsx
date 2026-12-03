@@ -1,10 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { TrustMeter, TeamDiagram, LineChart, ShapeIcons, ReleaseTimeline, AskTellQuadrant } from '../components/INT144Visuals';
-import {
-  Quote, FileText, Users, Target, ShieldAlert, HelpCircle, Heart, Focus, Flame, DoorOpen, Handshake,
-  Compass, Shield, Eraser, Wrench, Megaphone, Gavel, Crown, ArrowLeftRight,
-} from 'lucide-react';
+import { Quote, FileText, Users, Target, ShieldAlert, HelpCircle, Heart, Focus, Flame, DoorOpen, Handshake, Compass, Shield, Eraser, Wrench, Megaphone, Gavel, Crown } from 'lucide-react';
 
 const iconRow = { display: 'flex', alignItems: 'center', gap: '8px' };
 const grid = (min) => ({ gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))` });
@@ -173,27 +170,11 @@ export default function INT144_Class5() {
     <main ref={mainRef} className="int144-theme">
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">INT144 · Agile Software Development</span>
         <h1>Scrum Values & Team</h1>
-        <p className="lede">
-          {en
-            ? 'Five values that build trust, group vs team, and what each Scrum accountability does.'
-            : 'ค่านิยมห้าข้อที่สร้างความไว้วางใจ group กับ team และหน้าที่ของแต่ละ accountability'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#values">Scrum Values</a>
-          <a className="hero-chip" href="#working-team">Working Team</a>
-          <a className="hero-chip" href="#scrum-team">The Scrum Team</a>
-          <a className="hero-chip" href="#developers">Developers</a>
-          <a className="hero-chip" href="#product-owner">Product Owner</a>
-          <a className="hero-chip" href="#scrum-master">ScrumMaster</a>
-          <a className="hero-chip" href="#roles">Roles Side by Side</a>
-        </div>
       </div>
 
       {/* 01 VALUES */}
       <section className="lesson" id="values">
-        <div className="section-kicker"><span className="num">01</span><span className="line"></span></div>
         <h2 className="section-title">Scrum Values</h2>
         <div className="callout">
           <span className="tag" style={iconRow}><FileText size={14} /> {en ? 'Recall' : 'ทบทวน'}</span>
@@ -248,7 +229,7 @@ export default function INT144_Class5() {
         <div className="compare-grid" style={grid(250)}>
           {values.map(({ icon: Icon, name, ...d }) => (
             <div className="compare-card" key={name}>
-              <h4 style={iconRow}><Icon size={18} /> {name}</h4>
+              <h4>{name}</h4>
               <p>{en ? d.en : d.th}</p>
             </div>
           ))}
@@ -257,7 +238,6 @@ export default function INT144_Class5() {
 
       {/* 02 WORKING TEAM */}
       <section className="lesson" id="working-team">
-        <div className="section-kicker"><span className="num">02</span><span className="line"></span></div>
         <h2 className="section-title">Working Team</h2>
         <h3 className="sub-title">Responsibility vs Accountability</h3>
         <div className="compare-grid" style={grid(280)}>
@@ -310,7 +290,6 @@ export default function INT144_Class5() {
 
       {/* 03 SCRUM TEAM */}
       <section className="lesson" id="scrum-team">
-        <div className="section-kicker"><span className="num">03</span><span className="line"></span></div>
         <h2 className="section-title">The Scrum Team</h2>
         <TeamDiagram en={en} />
         <div className="compare-grid" style={grid(250)}>
@@ -333,7 +312,6 @@ export default function INT144_Class5() {
 
       {/* 04 DEVELOPERS */}
       <section className="lesson" id="developers">
-        <div className="section-kicker"><span className="num">04</span><span className="line"></span></div>
         <h2 className="section-title">Developers</h2>
         <div className="callout">
           <span className="tag" style={iconRow}><Target size={14} /> {en ? 'Developers are accountable for' : 'Developers accountable ต่อ'}</span>
@@ -380,7 +358,6 @@ export default function INT144_Class5() {
 
       {/* 05 PRODUCT OWNER */}
       <section className="lesson" id="product-owner">
-        <div className="section-kicker"><span className="num">05</span><span className="line"></span></div>
         <h2 className="section-title">Product Owner</h2>
         <div className="callout">
           <span className="tag" style={iconRow}><Crown size={14} /> {en ? 'Accountable for' : 'accountable ต่อ'}</span>
@@ -406,7 +383,7 @@ export default function INT144_Class5() {
             <p style={{ fontWeight: 600, color: 'var(--ink)' }}>{en ? 'The PO plays ' : 'PO ทำหน้าที่เป็น '}<Term en="Owns what the product is and why, and talks to the market and the business." th="ดูแลว่าผลิตภัณฑ์คืออะไรและทำไม และสื่อสารกับตลาดและธุรกิจ">Product Manager</Term></p>
           </div>
           <div className="compare-card" style={{ display: 'grid', placeItems: 'center', borderColor: 'var(--orange)' }}>
-            <h4 style={iconRow}><ArrowLeftRight size={18} /> Product Owner</h4>
+            <h4>Product Owner</h4>
           </div>
           <div className="compare-card">
             <h4>Scrum Team</h4>
@@ -453,7 +430,6 @@ export default function INT144_Class5() {
 
       {/* 06 SCRUM MASTER */}
       <section className="lesson" id="scrum-master">
-        <div className="section-kicker"><span className="num">06</span><span className="line"></span></div>
         <h2 className="section-title">ScrumMaster</h2>
         <div className="callout">
           <span className="tag" style={iconRow}><Compass size={14} /> {en ? 'Accountable for' : 'accountable ต่อ'}</span>
@@ -468,7 +444,7 @@ export default function INT144_Class5() {
         <div className="compare-grid" style={grid(280)}>
           {smResp.map(({ icon: Icon, name, ...d }) => (
             <div className="compare-card" key={name}>
-              <h4 style={iconRow}><Icon size={18} /> {name}</h4>
+              <h4>{name}</h4>
               <p>{en ? d.en : d.th}</p>
             </div>
           ))}
@@ -506,7 +482,6 @@ export default function INT144_Class5() {
 
       {/* 07 ROLES */}
       <section className="lesson" id="roles">
-        <div className="section-kicker"><span className="num">07</span><span className="line"></span></div>
         <h2 className="section-title">Roles Side by Side</h2>
         <div style={{ overflowX: 'auto' }}>
           <table>

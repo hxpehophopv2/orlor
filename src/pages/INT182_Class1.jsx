@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../context/I18nContext';
-import { Database, Code, BrainCircuit, Activity, FileWarning, Search, Zap, Layers, Network, BookOpen, AlertTriangle } from 'lucide-react';
+
 import { createPortal } from 'react-dom';
 import Quiz from '../components/Quiz_INT182_Class1';
 import InteractiveDataBias from '../components/InteractiveDataBias';
@@ -53,29 +53,11 @@ export default function INT182_Class1() {
 
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">
-          {currentLang === 'en' ? 'INT182 · Data Science' : 'INT182 · วิทยาการข้อมูล'}
-        </span>
         <h1>{currentLang === 'en' ? 'Intro to Data Science & AI' : 'บทนำสู่วิทยาการข้อมูลและ AI'}</h1>
-        <p className="lede">
-          {currentLang === 'en' 
-            ? 'Understanding the foundation of Data Science, Engineering, and Machine Learning.' 
-            : 'ทำความเข้าใจพื้นฐานของวิทยาการข้อมูล วิศวกรรมข้อมูล และแมชชีนเลิร์นนิง'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#intro">{currentLang === 'en' ? 'Data Science' : 'Data Science คืออะไร?'}</a>
-          <a className="hero-chip" href="#ds-vs-de">{currentLang === 'en' ? 'Roles' : 'ความแตกต่างของสายงาน'}</a>
-          <a className="hero-chip" href="#pipeline">{currentLang === 'en' ? 'Life Cycle' : 'วงจรชีวิต Data Science'}</a>
-          <a className="hero-chip" href="#bias">{currentLang === 'en' ? 'Bias' : 'ความลำเอียง (Bias)'}</a>
-          <a className="hero-chip" href="#bigdata">{currentLang === 'en' ? 'Big Data' : '5V ของ Big Data'}</a>
-        </div>
       </div>
 
       {/* INTRO: WHAT IS DS */}
       <section className="lesson" id="intro">
-        <div className="section-kicker">
-          <span className="num">01</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'What is Data Science?' : 'Data Science คืออะไร?'}
         </h2>
@@ -95,24 +77,24 @@ export default function INT182_Class1() {
         
         <div className="compare-grid" style={{ marginBottom: '1.5rem' }}>
           <div className="compare-card">
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Code size={18} /> Hacking Skills
+            <h4>
+              Hacking Skills
             </h4>
             <p>
               {currentLang === 'en' ? 'Coding, APIs, Databases.' : 'การเขียนโค้ด, การเรียกใช้ API, และการจัดการระบบฐานข้อมูล'}
             </p>
           </div>
           <div className="compare-card">
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Activity size={18} /> Math & Stats
+            <h4>
+              Math & Stats
             </h4>
             <p>
               {currentLang === 'en' ? 'Hypothesis testing, Algebra, Calculus.' : 'การทดสอบสมมติฐานทางสถิติ, พีชคณิต, แคลคูลัส'}
             </p>
           </div>
           <div className="compare-card">
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <BookOpen size={18} /> Domain Expertise
+            <h4>
+              Domain Expertise
             </h4>
             <p>
               {currentLang === 'en' ? 'Business, Medical, Finance knowledge.' : 'ความรู้เฉพาะทางในอุตสาหกรรมนั้นๆ เช่น ธุรกิจ การแพทย์ การเงิน'}
@@ -147,9 +129,6 @@ export default function INT182_Class1() {
 
       {/* DEFINITIONS */}
       <section className="lesson" id="ds-vs-de">
-        <div className="section-kicker">
-          <span className="num">02</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'DS vs DE vs ML vs AI' : 'ความแตกต่างของแต่ละสายงาน'}
         </h2>
@@ -157,8 +136,8 @@ export default function INT182_Class1() {
         <div className="compare-grid">
           
           <div className="compare-card">
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Database size={18} /> Data Engineering (DE)
+            <h4>
+              Data Engineering (DE)
             </h4>
             <p>
               {currentLang === 'en' 
@@ -168,8 +147,8 @@ export default function INT182_Class1() {
           </div>
 
           <div className="compare-card">
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Search size={18} /> Data Science (DS)
+            <h4>
+              Data Science (DS)
             </h4>
             <p>
               {currentLang === 'en' 
@@ -179,8 +158,8 @@ export default function INT182_Class1() {
           </div>
 
           <div className="compare-card">
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <BrainCircuit size={18} /> Machine Learning (ML)
+            <h4>
+              Machine Learning (ML)
             </h4>
             <p>
               {currentLang === 'en' 
@@ -190,8 +169,8 @@ export default function INT182_Class1() {
           </div>
 
           <div className="compare-card">
-            <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Zap size={18} /> Artificial Intelligence (AI)
+            <h4>
+              Artificial Intelligence (AI)
             </h4>
             <p>
               {currentLang === 'en' 
@@ -204,9 +183,6 @@ export default function INT182_Class1() {
 
       {/* PIPELINE */}
       <section className="lesson" id="pipeline">
-        <div className="section-kicker">
-          <span className="num">03</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Data Science Life Cycle (7 Steps)' : 'วงจรชีวิต Data Science (7 ขั้นตอน)'}
         </h2>
@@ -219,13 +195,13 @@ export default function INT182_Class1() {
 
         <div className="callout">
           <ol style={{ margin: 0, paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            <li><strong>{currentLang === 'en' ? 'Business Problem' : 'ปัญหาทางธุรกิจ'}</strong> — {currentLang === 'en' ? 'Ask "why"' : 'ตั้งคำถาม "ทำไม" เหมือนเณรน้อยเจ้าปัญญา'}</li>
-            <li><strong>{currentLang === 'en' ? 'Data Acquisition' : 'รวบรวมข้อมูล'}</strong> — {currentLang === 'en' ? 'Gathering data' : 'หาและดึงข้อมูลจากแหล่งต่างๆ'}</li>
-            <li><strong>{currentLang === 'en' ? 'Data Preparation' : 'เตรียมข้อมูล'}</strong> — {currentLang === 'en' ? 'Most time-consuming step' : 'ใช้เวลามากที่สุดในการทำความสะอาดข้อมูล'}</li>
-            <li><strong>{currentLang === 'en' ? 'Exploratory Data Analysis (EDA)' : 'สำรวจข้อมูล (EDA)'}</strong> — {currentLang === 'en' ? 'Most important step' : 'สำคัญที่สุดในการเข้าใจภาพรวมข้อมูล'}</li>
-            <li><strong>{currentLang === 'en' ? 'Data Modeling' : 'สร้างโมเดล'}</strong> — {currentLang === 'en' ? 'Most technical step' : 'ใช้เทคนิคขั้นสูงทางคณิตศาสตร์'}</li>
-            <li><strong>{currentLang === 'en' ? 'Visualization' : 'แสดงผลและสื่อสาร'}</strong> — {currentLang === 'en' ? 'Communication' : 'นำเสนอให้คนทั่วไปเข้าใจได้ง่าย'}</li>
-            <li><strong>{currentLang === 'en' ? 'Deployment' : 'นำไปใช้งาน'}</strong> — {currentLang === 'en' ? 'Maintenance' : 'ดูแลและบำรุงรักษา'}</li>
+            <li><strong>{currentLang === 'en' ? 'Business Problem' : 'ปัญหาทางธุรกิจ'}</strong>, {currentLang === 'en' ? 'Ask "why"' : 'ตั้งคำถาม "ทำไม" เหมือนเณรน้อยเจ้าปัญญา'}</li>
+            <li><strong>{currentLang === 'en' ? 'Data Acquisition' : 'รวบรวมข้อมูล'}</strong>, {currentLang === 'en' ? 'Gathering data' : 'หาและดึงข้อมูลจากแหล่งต่างๆ'}</li>
+            <li><strong>{currentLang === 'en' ? 'Data Preparation' : 'เตรียมข้อมูล'}</strong>, {currentLang === 'en' ? 'Most time-consuming step' : 'ใช้เวลามากที่สุดในการทำความสะอาดข้อมูล'}</li>
+            <li><strong>{currentLang === 'en' ? 'Exploratory Data Analysis (EDA)' : 'สำรวจข้อมูล (EDA)'}</strong>, {currentLang === 'en' ? 'Most important step' : 'สำคัญที่สุดในการเข้าใจภาพรวมข้อมูล'}</li>
+            <li><strong>{currentLang === 'en' ? 'Data Modeling' : 'สร้างโมเดล'}</strong>, {currentLang === 'en' ? 'Most technical step' : 'ใช้เทคนิคขั้นสูงทางคณิตศาสตร์'}</li>
+            <li><strong>{currentLang === 'en' ? 'Visualization' : 'แสดงผลและสื่อสาร'}</strong>, {currentLang === 'en' ? 'Communication' : 'นำเสนอให้คนทั่วไปเข้าใจได้ง่าย'}</li>
+            <li><strong>{currentLang === 'en' ? 'Deployment' : 'นำไปใช้งาน'}</strong>, {currentLang === 'en' ? 'Maintenance' : 'ดูแลและบำรุงรักษา'}</li>
           </ol>
         </div>
 
@@ -260,9 +236,6 @@ export default function INT182_Class1() {
 
       {/* BIAS */}
       <section className="lesson" id="bias">
-        <div className="section-kicker">
-          <span className="num">04</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Data Bias' : 'ความลำเอียงของข้อมูล (Data Bias)'}
         </h2>
@@ -303,9 +276,6 @@ export default function INT182_Class1() {
 
       {/* 5 V's of BIG DATA */}
       <section className="lesson" id="bigdata">
-        <div className="section-kicker">
-          <span className="num">05</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'The 5 V\'s of Big Data' : 'คุณลักษณะ 5V ของ Big Data'}
         </h2>
@@ -344,9 +314,6 @@ export default function INT182_Class1() {
 
       {/* QUIZ SECTION */}
       <section className="lesson" id="quiz">
-        <div className="section-kicker">
-          <span className="num">06</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}
         </h2>

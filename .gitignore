@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Course source material (slides, transcripts): kept locally, not pushed
+knowledge/
+CLAUDE.md
+.claude/
+.agents/
+skills*

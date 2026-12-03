@@ -1,24 +1,14 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useI18n } from '../context/I18nContext';
 import SetQuestion from '../components/SetQuestion';
 
 export default function INT134_Set2() {
   const { currentLang } = useI18n();
 
-  useEffect(() => {
-    document.title = "INT134 Set 2: Frontend Deploy | OrLor";
-  }, []);
-
   return (
     <main className="int134-theme page-content">
       <div className="hero">
-        <span className="eyebrow-badge">INT134: Set 2</span>
         <h1>{currentLang === 'en' ? 'Frontend Deployment' : 'การ Deploy Frontend'}</h1>
-        <p className="lede">
-          {currentLang === 'en' 
-            ? 'An advanced practice set covering package trust, privilege drops, network boundaries, firewalls, and server block resolution.' 
-            : 'แบบฝึกทักษะขั้นสูงครอบคลุมเรื่องความเชื่อถือของแพ็กเกจ การลดสิทธิ์ ขอบเขตเครือข่าย ไฟร์วอลล์ และการเลือก Server Block ของ Nginx'}
-        </p>
       </div>
 
       <div className="callout" style={{ marginBottom: '2rem' }}>

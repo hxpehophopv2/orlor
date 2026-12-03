@@ -1,37 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
-import {
-  Globe,
-  Package,
-  Server,
-  Shield,
-  CheckCircle,
-  CheckCircle2,
-  XCircle,
-  AlertCircle,
-  AlertTriangle,
-  Terminal as TerminalIcon,
-  Wifi,
-  WifiOff,
-  Lock,
-  Unlock,
-  ChevronRight,
-  ArrowRight,
-  RotateCcw,
-  RefreshCw,
-  FileCode,
-  FolderOpen,
-  Eye,
-  MousePointerClick,
-  Layers,
-  Zap,
-  Play,
-  Settings,
-  Info,
-  Network,
-  Filter,
-} from 'lucide-react';
+import { Globe, Package, Server, Shield, CheckCircle, CheckCircle2, XCircle, AlertCircle, AlertTriangle, Lock, Unlock, ChevronRight, RefreshCw, FileCode, FolderOpen, Eye, Layers, Zap, Play, Settings, Info, Network, Terminal as TerminalIcon } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import Terminal from '../components/Terminal';
 import Quiz3 from '../components/Quiz3';
@@ -52,8 +22,8 @@ const RepoTrustVisualizer = () => {
       title: { th: 'ขั้นที่ 1: ดูว่า apt มี nginx อะไรให้บ้าง', en: 'Step 1: Check what nginx apt currently offers' },
       output: `nginx:\n  Installed: (none)\n  Candidate: 1.24.0-2ubuntu7.15\n  Version table:\n    1.24.0-2ubuntu7.15 500\n      500 http://th.archive.ubuntu.com/ubuntu noble-updates/main`,
       explain: {
-        th: 'Ubuntu มี nginx เวอร์ชัน 1.24.0 ให้ — มาจาก archive.ubuntu.com นี่คือสิ่งที่จะได้ถ้าติดตั้งตอนนี้',
-        en: 'Ubuntu offers nginx version 1.24.0 from archive.ubuntu.com — this is what you get if you install now'
+        th: 'Ubuntu มี nginx เวอร์ชัน 1.24.0 ให้, มาจาก archive.ubuntu.com นี่คือสิ่งที่จะได้ถ้าติดตั้งตอนนี้',
+        en: 'Ubuntu offers nginx version 1.24.0 from archive.ubuntu.com, this is what you get if you install now'
       }
     },
     {
@@ -61,8 +31,8 @@ const RepoTrustVisualizer = () => {
       title: { th: 'ขั้นที่ 2: ดาวน์โหลด Signing Key ของ nginx.org', en: 'Step 2: Download nginx.org Signing Key' },
       output: `$ ls -l /usr/share/keyrings/nginx-archive-keyring.gpg\n-rw-r--r-- 1 root root 8538 Aug 19 14:05 /usr/share/keyrings/nginx-archive-keyring.gpg`,
       explain: {
-        th: 'Key นี้คือ "ตราประทับ" ของ nginx.org — apt จะตรวจสอบทุก package ว่าถูก sign ด้วย key นี้ก่อน ถ้าไม่ตรงก็จะปฏิเสธทันที',
-        en: 'This key is the "digital stamp" of nginx.org — apt verifies every package is signed by this key before installation. Unverified packages are refused.'
+        th: 'Key นี้คือ "ตราประทับ" ของ nginx.org, apt จะตรวจสอบทุก package ว่าถูก sign ด้วย key นี้ก่อน ถ้าไม่ตรงก็จะปฏิเสธทันที',
+        en: 'This key is the "digital stamp" of nginx.org, apt verifies every package is signed by this key before installation. Unverified packages are refused.'
       }
     },
     {
@@ -70,8 +40,8 @@ const RepoTrustVisualizer = () => {
       title: { th: 'ขั้นที่ 3: เพิ่ม Repository ของ nginx.org', en: 'Step 3: Add nginx.org Repository' },
       output: `deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu noble nginx`,
       explain: {
-        th: 'signed-by= ผูก key หนึ่งตัวกับ repository นี้เท่านั้น — ถ้าไม่ใส่ key จะ trust ทุก repo ในเครื่อง ซึ่งอันตรายมาก',
-        en: 'signed-by= binds ONE key to THIS ONE repository only. Without it, the key would be trusted for EVERY repo on the machine — a major security risk.'
+        th: 'signed-by= ผูก key หนึ่งตัวกับ repository นี้เท่านั้น, ถ้าไม่ใส่ key จะ trust ทุก repo ในเครื่อง ซึ่งอันตรายมาก',
+        en: 'signed-by= binds ONE key to THIS ONE repository only. Without it, the key would be trusted for EVERY repo on the machine, a major security risk.'
       }
     },
     {
@@ -89,7 +59,7 @@ const RepoTrustVisualizer = () => {
       output: `$ dpkg-query -W -f='\${Status} \${Version}\\n' nginx\ninstall ok installed 1.30.4-1~noble\n\n$ nginx -v\nnginx version: nginx/1.30.4`,
       explain: {
         th: 'ติดตั้งสำเร็จ! ได้ nginx 1.30.4 จาก nginx.org ซึ่งจะใช้ /etc/nginx/conf.d/ เป็น layout หลัก (ต่างจาก Ubuntu ที่ใช้ sites-enabled/)',
-        en: 'Successfully installed nginx 1.30.4 from nginx.org! This uses /etc/nginx/conf.d/ as the config layout — different from Ubuntu which uses sites-enabled/.'
+        en: 'Successfully installed nginx 1.30.4 from nginx.org! This uses /etc/nginx/conf.d/ as the config layout, different from Ubuntu which uses sites-enabled/.'
       }
     },
   ];
@@ -99,7 +69,7 @@ const RepoTrustVisualizer = () => {
       <div className="repo-trust-topbar">
         <div className="rt-title">
           <Package style={{ color: 'var(--orange)', width: 18, height: 18 }} />
-          <span>{lang === 'en' ? 'Install nginx from nginx.org — Step by Step' : 'ติดตั้ง nginx จาก nginx.org — ทีละขั้นตอน'}</span>
+          <span>{lang === 'en' ? 'Install nginx from nginx.org, Step by Step' : 'ติดตั้ง nginx จาก nginx.org, ทีละขั้นตอน'}</span>
         </div>
         <button className="rt-diff-btn" onClick={() => setShowDiff(!showDiff)}>
           <Layers style={{ width: 14, height: 14 }} />
@@ -255,8 +225,8 @@ const ReachabilityChecker = () => {
         border: 'rgba(239,68,68,0.3)',
         title: lang === 'en' ? 'Connection Refused' : 'Connection Refused',
         detail: lang === 'en'
-          ? 'curl: (7) Failed to connect — no process is listening on port 80. Fix Layer 1 first.'
-          : 'curl: (7) Failed to connect — ไม่มี process ที่ listen อยู่บน port 80 แก้ Layer 1 ก่อน'
+          ? 'curl: (7) Failed to connect, no process is listening on port 80. Fix Layer 1 first.'
+          : 'curl: (7) Failed to connect, ไม่มี process ที่ listen อยู่บน port 80 แก้ Layer 1 ก่อน'
       };
     }
     if (testResult.type === 'timeout') {
@@ -266,8 +236,8 @@ const ReachabilityChecker = () => {
         border: 'rgba(245,158,11,0.3)',
         title: lang === 'en' ? 'Request Timed Out (Silence)' : 'Request Timed Out (ไม่ตอบ)',
         detail: lang === 'en'
-          ? 'curl: (28) Operation timed out — packet dropped by firewall. Refusal and silence are DIFFERENT failure modes.'
-          : 'curl: (28) Operation timed out — packet ถูก firewall ดรอป การ refused กับ silence คือความล้มเหลวคนละแบบ!'
+          ? 'curl: (28) Operation timed out, packet dropped by firewall. Refusal and silence are DIFFERENT failure modes.'
+          : 'curl: (28) Operation timed out, packet ถูก firewall ดรอป การ refused กับ silence คือความล้มเหลวคนละแบบ!'
       };
     }
     return {
@@ -275,12 +245,12 @@ const ReachabilityChecker = () => {
       color: 'rgba(16,185,129,0.12)',
       border: 'rgba(16,185,129,0.3)',
       title: testMode === 'local'
-        ? (lang === 'en' ? '✓ curl localhost — Works!' : '✓ curl localhost — ทำงานได้!')
+        ? (lang === 'en' ? '✓ curl localhost, Works!' : '✓ curl localhost, ทำงานได้!')
         : (lang === 'en' ? '✓ Visitor can reach your site!' : '✓ คนภายนอกเข้าถึงเว็บได้แล้ว!'),
       detail: testMode === 'local'
         ? (lang === 'en'
             ? 'The server is running and listening. But this only proves Layer 1 & 2. It says NOTHING about external access (Layer 3)!'
-            : 'server รันและ listening — แต่นี่พิสูจน์แค่ Layer 1 & 2 เท่านั้น! ไม่ได้บอกว่าคนข้างนอกเข้าได้')
+            : 'server รันและ listening, แต่นี่พิสูจน์แค่ Layer 1 & 2 เท่านั้น! ไม่ได้บอกว่าคนข้างนอกเข้าได้')
         : (lang === 'en'
             ? 'All 3 layers passed. Your site is publicly accessible!'
             : 'ผ่านทั้ง 3 Layer แล้ว เว็บไซต์ของคุณเข้าถึงได้จากภายนอกแล้ว!')
@@ -362,8 +332,8 @@ const ReachabilityChecker = () => {
         <AlertTriangle style={{ width: 14, height: 14, color: '#f59e0b', flexShrink: 0 }} />
         <span>
           {lang === 'en'
-            ? 'curl localhost answers questions 1 & 2 — nothing more. It tells you NOTHING about the firewall. Connection refused ≠ request timeout.'
-            : 'curl localhost ตอบคำถามข้อ 1 & 2 เท่านั้น — มันไม่ได้บอกอะไรเกี่ยวกับ firewall เลย! "Connection refused" ≠ "Request timed out" คือคนละปัญหากัน'}
+            ? 'curl localhost answers questions 1 & 2, nothing more. It tells you NOTHING about the firewall. Connection refused ≠ request timeout.'
+            : 'curl localhost ตอบคำถามข้อ 1 & 2 เท่านั้น, มันไม่ได้บอกอะไรเกี่ยวกับ firewall เลย! "Connection refused" ≠ "Request timed out" คือคนละปัญหากัน'}
         </span>
       </div>
     </div>
@@ -417,7 +387,7 @@ const ServerBlockSim = () => {
     const duplicateDefault = blocks.filter(b => b.isDefault).length > 1;
     const noRoot = blocks.some(b => !b.root);
     if (duplicateDefault) {
-      setConfigCheck({ ok: false, msg: lang === 'en' ? '[emerg] duplicate default server — only ONE block per port can declare default_server' : '[emerg] duplicate default server — มีแค่ block เดียวต่อ port ที่จะ default_server ได้' });
+      setConfigCheck({ ok: false, msg: lang === 'en' ? '[emerg] duplicate default server, only ONE block per port can declare default_server' : '[emerg] duplicate default server, มีแค่ block เดียวต่อ port ที่จะ default_server ได้' });
     } else {
       setConfigCheck({ ok: true, msg: 'nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful' });
     }
@@ -526,7 +496,7 @@ const ServerBlockSim = () => {
       <div className="sbs-rules">
         <div className="sbs-rule-title">{lang === 'en' ? 'nginx Selection Algorithm:' : 'กฎการเลือก Server Block:'}</div>
         <ol className="sbs-rule-list">
-          <li>{lang === 'en' ? 'Match Host: header against server_name — exact match wins first' : 'เปรียบ Host: header กับ server_name — ถ้าตรงพอดีชนะเลย'}</li>
+          <li>{lang === 'en' ? 'Match Host: header against server_name, exact match wins first' : 'เปรียบ Host: header กับ server_name, ถ้าตรงพอดีชนะเลย'}</li>
           <li>{lang === 'en' ? 'No match? → Use the block with default_server keyword' : 'ไม่มีที่ตรง → ใช้ block ที่มี keyword default_server'}</li>
           <li>{lang === 'en' ? 'No default_server? → Use the FIRST block by filename sort order' : 'ไม่มี default_server → ใช้ block แรกตามลำดับ alphabet ของชื่อไฟล์'}</li>
           <li style={{ color: '#f59e0b' }}>{lang === 'en' ? 'Two blocks with default_server on same port = CONFIG ERROR' : 'สอง block ใช้ default_server บน port เดียวกัน = CONFIG ERROR'}</li>
@@ -587,34 +557,20 @@ const Class3 = React.memo(() => {
 
       {/* ── HERO ── */}
       <div className="hero">
-        <span className="eyebrow-badge">Class 3 · Deploy Static Web</span>
         <h1>
           {lang === 'en'
             ? 'nginx: From Install to Actually Reachable'
             : 'nginx: จากการติดตั้งสู่การ "เข้าถึงได้จริง"'}
         </h1>
-        <p className="lede">
-          {lang === 'en'
-            ? 'Today you put something on the internet that other people can actually load. Almost everything that can go wrong today will go wrong the same way in every class after this.'
-            : 'วันนี้คุณจะเอาของบางอย่างขึ้นอินเทอร์เน็ตให้คนอื่นเปิดได้จริงๆ — ทุกอย่างที่ผิดพลาดได้วันนี้จะผิดพลาดแบบเดิมในทุกคลาสหลังจากนี้ด้วย'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#repos"><Package style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'Repositories' : 'Repositories'}</a>
-          <a className="hero-chip" href="#service"><Server style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'Service Processes' : 'Service Processes'}</a>
-          <a className="hero-chip" href="#reachable"><Globe style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'Reachability' : 'เข้าถึงได้จริง'}</a>
-          <a className="hero-chip" href="#blocks"><FileCode style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'Server Blocks' : 'Server Blocks'}</a>
-          <a className="hero-chip" href="#quiz"><CheckCircle style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'Self-Test' : 'ทดสอบตัวเอง'}</a>
-        </div>
       </div>
 
       {/* ── SECTION 0: COURSE MAP ── */}
       <section className="lesson" id="intro">
-        <div className="section-kicker"><span className="num">00</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Where Are We?' : 'เราอยู่ตรงไหนในวิชานี้?'}</h2>
         <p>
           {lang === 'en'
-            ? 'The same application runs all three weeks — and again in containers from Class 6. You are deploying software you did not write. That is the normal case, and it is the skill.'
-            : 'แอปพลิเคชันเดิมถูกใช้ตลอด 3 สัปดาห์ — แล้วยังกลับมาอีกครั้งในรูปแบบ container จาก Class 6 คุณกำลัง deploy ซอฟต์แวร์ที่คุณไม่ได้เขียนเอง นั่นคือทักษะจริงๆ'}
+            ? 'The same application runs all three weeks, and again in containers from Class 6. You are deploying software you did not write. That is the normal case, and it is the skill.'
+            : 'แอปพลิเคชันเดิมถูกใช้ตลอด 3 สัปดาห์, แล้วยังกลับมาอีกครั้งในรูปแบบ container จาก Class 6 คุณกำลัง deploy ซอฟต์แวร์ที่คุณไม่ได้เขียนเอง นั่นคือทักษะจริงๆ'}
         </p>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(5,1fr)' }}>
           {[
@@ -637,21 +593,20 @@ const Class3 = React.memo(() => {
         <div className="callout">
           <strong>{lang === 'en' ? 'What you put on the internet today:' : 'สิ่งที่คุณเอาขึ้นอินเทอร์เน็ตวันนี้:'}</strong>
           {lang === 'en'
-            ? ' A static front-end website. The app has a form — fill it in and press submit — and the server WILL refuse. That is intentional. Next week you will understand exactly why, and add the backend that handles it.'
-            : ' เว็บไซต์ front-end แบบ static แอปมีฟอร์มให้กรอก — กดส่งแล้ว server จะปฏิเสธ นั่นเป็นเรื่องตั้งใจ สัปดาห์หน้าคุณจะเข้าใจว่าทำไม และเพิ่ม backend ที่จัดการกับมัน'}
+            ? ' A static front-end website. The app has a form, fill it in and press submit, and the server WILL refuse. That is intentional. Next week you will understand exactly why, and add the backend that handles it.'
+            : ' เว็บไซต์ front-end แบบ static แอปมีฟอร์มให้กรอก, กดส่งแล้ว server จะปฏิเสธ นั่นเป็นเรื่องตั้งใจ สัปดาห์หน้าคุณจะเข้าใจว่าทำไม และเพิ่ม backend ที่จัดการกับมัน'}
         </div>
       </section>
 
       {/* ── SECTION 1: REPOSITORIES ── */}
       <section className="lesson" id="repos">
-        <div className="section-kicker"><span className="num">01</span><span className="line"></span></div>
         <h2 className="section-title">
           {lang === 'en' ? 'There Is More Than One nginx' : 'มี nginx มากกว่าหนึ่งตัว'}
         </h2>
         <p>
           {lang === 'en'
             ? <>"<span className="term" data-def="Advanced Package Tool: เครื่องมือติดตั้งและจัดการ software ใน Ubuntu/Debian">apt install</span> nginx" does not install nginx. It installs whichever nginx this machine has been told about. And there are two completely different builds.</>
-            : <>"<span className="term" data-def="Advanced Package Tool: เครื่องมือติดตั้งและจัดการ software ใน Ubuntu/Debian">apt install</span> nginx" ไม่ได้ติดตั้ง nginx — มันติดตั้ง nginx ตัวที่เครื่องนี้ถูกบอกให้รู้จัก และมีสอง build ที่แตกต่างกันโดยสิ้นเชิง</>}
+            : <>"<span className="term" data-def="Advanced Package Tool: เครื่องมือติดตั้งและจัดการ software ใน Ubuntu/Debian">apt install</span> nginx" ไม่ได้ติดตั้ง nginx, มันติดตั้ง nginx ตัวที่เครื่องนี้ถูกบอกให้รู้จัก และมีสอง build ที่แตกต่างกันโดยสิ้นเชิง</>}
         </p>
 
         <div className="callout warn">
@@ -707,9 +662,8 @@ const Class3 = React.memo(() => {
 
       {/* ── SECTION 2: SERVICE ── */}
       <section className="lesson" id="service">
-        <div className="section-kicker"><span className="num">02</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'Installed ≠ Running — Two Independent States' : 'ติดตั้งแล้ว ≠ รันอยู่ — สองสถานะอิสระ'}
+          {lang === 'en' ? 'Installed ≠ Running, Two Independent States' : 'ติดตั้งแล้ว ≠ รันอยู่, สองสถานะอิสระ'}
         </h2>
         <p>
           {lang === 'en'
@@ -739,7 +693,7 @@ const Class3 = React.memo(() => {
               </tr>
               <tr>
                 <td><code>systemctl enable --now nginx</code></td>
-                <td>{lang === 'en' ? 'Both at once — enable AND start immediately' : 'ทั้งสองพร้อมกัน — enable และ start ทันที'}</td>
+                <td>{lang === 'en' ? 'Both at once, enable AND start immediately' : 'ทั้งสองพร้อมกัน, enable และ start ทันที'}</td>
               </tr>
               <tr>
                 <td><code>systemctl status nginx</code></td>
@@ -753,17 +707,17 @@ const Class3 = React.memo(() => {
           </table>
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'One Service, Two Users — The Master/Worker Model' : 'Service เดียว สองผู้ใช้ — Model Master/Worker'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'One Service, Two Users, The Master/Worker Model' : 'Service เดียว สองผู้ใช้, Model Master/Worker'}</h3>
         <p>
           {lang === 'en'
-            ? 'nginx deliberately runs with a split user model. This is not a bug — it is a security design.'
-            : 'nginx ตั้งใจรันด้วย user สองคน — นี่ไม่ใช่บัค แต่เป็นการออกแบบด้านความปลอดภัย'}
+            ? 'nginx deliberately runs with a split user model. This is not a bug, it is a security design.'
+            : 'nginx ตั้งใจรันด้วย user สองคน, นี่ไม่ใช่บัค แต่เป็นการออกแบบด้านความปลอดภัย'}
         </p>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.4)' }}>
             <h4 style={{ color: '#f87171' }}><Server style={{ width: 14, height: 14, display: 'inline', marginRight: 4 }} /> {lang === 'en' ? 'Master Process (root)' : 'Master Process (root)'}</h4>
             <ul>
-              <li>{lang === 'en' ? 'Binds port 80 (needs root — ports < 1024 need privilege)' : <>Bind port 80 ต้องการ <span className="term" data-def="ผู้ดูแลระบบสูงสุดใน Linux (Superuser)">root</span> เพราะ port {'<'} 1024 ต้องมีสิทธิ์</>}</li>
+              <li>{lang === 'en' ? 'Binds port 80 (needs root, ports < 1024 need privilege)' : <>Bind port 80 ต้องการ <span className="term" data-def="ผู้ดูแลระบบสูงสุดใน Linux (Superuser)">root</span> เพราะ port {'<'} 1024 ต้องมีสิทธิ์</>}</li>
               <li>{lang === 'en' ? 'Reads and validates nginx.conf' : 'อ่านและตรวจสอบ nginx.conf'}</li>
               <li>{lang === 'en' ? 'Spawns worker processes' : 'สร้าง worker processes'}</li>
               <li>{lang === 'en' ? 'Does NOT handle actual web requests' : 'ไม่ได้จัดการ web request จริงๆ'}</li>
@@ -775,7 +729,7 @@ const Class3 = React.memo(() => {
               <li>{lang === 'en' ? 'Handle all actual HTTP requests' : 'จัดการ HTTP request จริงทั้งหมด'}</li>
               <li>{lang === 'en' ? 'Read your HTML/CSS/JS files from disk' : 'อ่านไฟล์ HTML/CSS/JS จาก disk'}</li>
               <li>{lang === 'en' ? 'Talk directly to visitors (strangers on the internet)' : 'คุยกับ visitors โดยตรง (คนแปลกหน้าบนอินเทอร์เน็ต)'}</li>
-              <li>{lang === 'en' ? 'Run as low-privilege "nginx" user — cannot escape root' : 'รันเป็น user "nginx" ที่มีสิทธิ์ต่ำ'}</li>
+              <li>{lang === 'en' ? 'Run as low-privilege "nginx" user, cannot escape root' : 'รันเป็น user "nginx" ที่มีสิทธิ์ต่ำ'}</li>
             </ul>
           </div>
         </div>
@@ -792,20 +746,19 @@ const Class3 = React.memo(() => {
         <div className="callout">
           {lang === 'en'
             ? 'When a file of yours is unreadable in Class 4, this is why. Your files may be owned by you (sysadmin), but the nginx worker process reads them as the "nginx" user. Check permissions!'
-            : 'ถ้าใน Class 4 แล้วเกิดปัญหาอ่านไฟล์ไม่ได้ — นี่คือเหตุผล ไฟล์ของคุณอาจเป็นเจ้าของโดย sysadmin แต่ nginx worker อ่านในฐานะ user "nginx" ตรวจ permissions ด้วย!'}
+            : 'ถ้าใน Class 4 แล้วเกิดปัญหาอ่านไฟล์ไม่ได้, นี่คือเหตุผล ไฟล์ของคุณอาจเป็นเจ้าของโดย sysadmin แต่ nginx worker อ่านในฐานะ user "nginx" ตรวจ permissions ด้วย!'}
         </div>
       </section>
 
       {/* ── SECTION 3: REACHABILITY ── */}
       <section className="lesson" id="reachable">
-        <div className="section-kicker"><span className="num">03</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'Listening ≠ Reachable — 3 Things That Can Block You' : '"Listening" ≠ "เข้าถึงได้" — 3 สิ่งที่กั้นคุณอยู่'}
+          {lang === 'en' ? 'Listening ≠ Reachable, 3 Things That Can Block You' : '"Listening" ≠ "เข้าถึงได้", 3 สิ่งที่กั้นคุณอยู่'}
         </h2>
         <p>
           {lang === 'en'
             ? 'This is the part that matters most. Every remaining class deploys something on a port, and this failure looks identical every time.'
-            : 'นี่คือส่วนที่สำคัญที่สุด ทุกคลาสที่เหลือจะ deploy บางอย่างบน port — และความล้มเหลวนี้หน้าตาเหมือนกันทุกครั้ง'}
+            : 'นี่คือส่วนที่สำคัญที่สุด ทุกคลาสที่เหลือจะ deploy บางอย่างบน port, และความล้มเหลวนี้หน้าตาเหมือนกันทุกครั้ง'}
         </p>
 
         <div className="callout warn">
@@ -813,7 +766,7 @@ const Class3 = React.memo(() => {
           <strong>
             {lang === 'en'
               ? 'curl localhost only answers questions 1 & 2. It tells you NOTHING about whether external visitors can reach your server.'
-              : 'curl localhost ตอบคำถามแค่ข้อ 1 & 2 เท่านั้น — ไม่ได้บอกเลยว่า visitor ข้างนอกเข้าถึงได้หรือไม่'}
+              : 'curl localhost ตอบคำถามแค่ข้อ 1 & 2 เท่านั้น, ไม่ได้บอกเลยว่า visitor ข้างนอกเข้าถึงได้หรือไม่'}
           </strong>
         </div>
 
@@ -864,8 +817,8 @@ const Class3 = React.memo(() => {
 
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
           {[
-            { icon: <XCircle style={{ width: 18, height: 18, color: '#ef4444' }} />, label: lang === 'en' ? 'Connection Refused' : 'Connection Refused', desc: lang === 'en' ? 'Machine says "not here". Port closed or process down.' : 'เครื่องตอบว่า "ไม่มี" — port ปิดหรือ process ไม่รัน' },
-            { icon: <AlertCircle style={{ width: 18, height: 18, color: '#f59e0b' }} />, label: lang === 'en' ? 'Request Timed Out' : 'Request Timed Out', desc: lang === 'en' ? 'Silence. Packet dropped by firewall — machine says nothing.' : 'เงียบสนิท Packet ถูก firewall ดรอป — เครื่องไม่พูดอะไร' },
+            { icon: <XCircle style={{ width: 18, height: 18, color: '#ef4444' }} />, label: lang === 'en' ? 'Connection Refused' : 'Connection Refused', desc: lang === 'en' ? 'Machine says "not here". Port closed or process down.' : 'เครื่องตอบว่า "ไม่มี", port ปิดหรือ process ไม่รัน' },
+            { icon: <AlertCircle style={{ width: 18, height: 18, color: '#f59e0b' }} />, label: lang === 'en' ? 'Request Timed Out' : 'Request Timed Out', desc: lang === 'en' ? 'Silence. Packet dropped by firewall, machine says nothing.' : 'เงียบสนิท Packet ถูก firewall ดรอป, เครื่องไม่พูดอะไร' },
             { icon: <CheckCircle style={{ width: 18, height: 18, color: '#10b981' }} />, label: lang === 'en' ? 'Page Loads' : 'Page Loads', desc: lang === 'en' ? 'All 3 layers passed. Machine says yes.' : 'ผ่านทั้ง 3 layer เครื่องตอบว่า "ใช่"' },
           ].map((item, i) => (
             <div key={i} className="compare-card">
@@ -878,9 +831,8 @@ const Class3 = React.memo(() => {
 
       {/* ── SECTION 4: SERVER BLOCKS ── */}
       <section className="lesson" id="blocks">
-        <div className="section-kicker"><span className="num">04</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'Server Blocks — Which Block Answers Which Request?' : 'Server Blocks — ใคร Block ไหนตอบ Request ไหน?'}
+          {lang === 'en' ? 'Server Blocks, Which Block Answers Which Request?' : 'Server Blocks, ใคร Block ไหนตอบ Request ไหน?'}
         </h2>
         <p>
           {lang === 'en'
@@ -901,8 +853,8 @@ const Class3 = React.memo(() => {
         <div className="callout warn">
           <AlertTriangle style={{ width: 16, height: 16 }} />
           {lang === 'en'
-            ? 'Only files ending .conf are read — renaming is the cheapest possible on/off switch! And files are read in ALPHABETICAL order, not creation order.'
-            : 'อ่านเฉพาะไฟล์ที่ลงท้ายด้วย .conf เท่านั้น — การเปลี่ยนชื่อไฟล์คือวิธี on/off ที่ง่ายที่สุด! และไฟล์ถูกอ่านตาม ลำดับ ALPHABET ไม่ใช่ลำดับที่สร้าง'}
+            ? 'Only files ending .conf are read, renaming is the cheapest possible on/off switch! And files are read in ALPHABETICAL order, not creation order.'
+            : 'อ่านเฉพาะไฟล์ที่ลงท้ายด้วย .conf เท่านั้น, การเปลี่ยนชื่อไฟล์คือวิธี on/off ที่ง่ายที่สุด! และไฟล์ถูกอ่านตาม ลำดับ ALPHABET ไม่ใช่ลำดับที่สร้าง'}
         </div>
 
         <h3 className="sub-title">{lang === 'en' ? 'Interactive: Server Block Simulator' : 'Interactive: จำลองการเลือก Server Block'}</h3>
@@ -956,14 +908,13 @@ const Class3 = React.memo(() => {
 
       {/* ── SECTION 5: WHAT A STATIC SERVER CANNOT DO ── */}
       <section className="lesson" id="limits">
-        <div className="section-kicker"><span className="num">05</span><span className="line"></span></div>
         <h2 className="section-title">
           {lang === 'en' ? 'What a Static Web Server Cannot Do' : 'สิ่งที่ Static Web Server ทำไม่ได้'}
         </h2>
         <p>
           {lang === 'en'
-            ? 'The app has a form. Fill it in, press the button — and the server will refuse. Nothing is broken.'
-            : 'แอปมีฟอร์มให้กรอก กดส่ง — แล้ว server จะปฏิเสธ ไม่มีอะไรพังนะ'}
+            ? 'The app has a form. Fill it in, press the button, and the server will refuse. Nothing is broken.'
+            : 'แอปมีฟอร์มให้กรอก กดส่ง, แล้ว server จะปฏิเสธ ไม่มีอะไรพังนะ'}
         </p>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card">
@@ -985,8 +936,8 @@ const Class3 = React.memo(() => {
         </div>
         <div className="callout">
           {lang === 'en'
-            ? 'It tells you so with HTTP 405 Method Not Allowed. Read it. Remember it — because it is the argument for next week\'s backend.'
-            : 'Server ตอบกลับด้วย HTTP 405 Method Not Allowed อ่านมัน จำมันไว้ — เพราะมันคือเหตุผลของ backend สัปดาห์หน้า'}
+            ? 'It tells you so with HTTP 405 Method Not Allowed. Read it. Remember it, because it is the argument for next week\'s backend.'
+            : 'Server ตอบกลับด้วย HTTP 405 Method Not Allowed อ่านมัน จำมันไว้, เพราะมันคือเหตุผลของ backend สัปดาห์หน้า'}
         </div>
         <Terminal title="sysadmin@lvm68001">
           <span className="ln"><span className="t-user">[~]$</span> <span className="t-cmd">curl -I http://localhost/</span></span>
@@ -1000,14 +951,12 @@ const Class3 = React.memo(() => {
 
       {/* ── SECTION 6: QUIZ ── */}
       <section className="lesson" id="quiz">
-        <div className="section-kicker"><span className="num">06</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}</h2>
         <div id="quizContainer3"></div>
       </section>
 
       {/* ── SECTION 7: CHEATSHEET ── */}
       <section className="lesson" id="cheatsheet">
-        <div className="section-kicker"><span className="num">07</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Class 3 Cheat Sheet' : 'Cheat Sheet Class 3'}</h2>
         <div className="cheat-grid">
           <div className="cheat-card">

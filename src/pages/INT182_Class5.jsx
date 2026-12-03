@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
-import { Network, Search, Crosshair, RefreshCw, BarChart2, Hash, Maximize2 } from 'lucide-react';
+
 import InteractiveKMeans from '../components/InteractiveKMeans';
 import Quiz from '../components/Quiz_INT182_Class5';
 
@@ -58,15 +58,7 @@ export default function INT182_Class5() {
 
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">
-          {currentLang === 'en' ? 'INT182 · Data Science' : 'INT182 · วิทยาการข้อมูล'}
-        </span>
         <h1>{currentLang === 'en' ? 'K-Means Clustering Basics' : 'พื้นฐาน K-Means Clustering'}</h1>
-        <p className="lede">
-          {currentLang === 'en' 
-            ? "How do we group similar things together when we don't know the categories beforehand? Let's explore Unsupervised Learning."
-            : "เราจะจัดกลุ่มข้อมูลที่คล้ายกันได้อย่างไร ในเมื่อเราไม่รู้ว่ามีกลุ่มอะไรบ้าง? มาทำความรู้จักกับ Unsupervised Learning กัน!"}
-        </p>
       </div>
 
       <div className="toc-container">
@@ -85,9 +77,6 @@ export default function INT182_Class5() {
 
       {/* INTRO */}
       <section className="lesson" id="intro">
-        <div className="section-kicker">
-          <span className="num">01</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'What is K-Means Clustering?' : 'K-Means Clustering คืออะไร?'}
         </h2>
@@ -102,8 +91,8 @@ export default function INT182_Class5() {
 
         <div className="compare-grid" style={{ marginTop: '24px' }}>
           <div className="compare-card">
-            <h4 style={{ color: 'var(--orange-dark)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Hash size={18} /> The "K" in K-Means
+            <h4>
+              The "K" in K-Means
             </h4>
             <p>
               {currentLang === 'en' 
@@ -112,8 +101,8 @@ export default function INT182_Class5() {
             </p>
           </div>
           <div className="compare-card">
-            <h4 style={{ color: 'var(--orange-dark)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <RefreshCw size={18} /> Non-Deterministic
+            <h4>
+              Non-Deterministic
             </h4>
             <p>
               {currentLang === 'en' 
@@ -126,9 +115,6 @@ export default function INT182_Class5() {
 
       {/* HOW IT WORKS */}
       <section className="lesson" id="howitworks">
-        <div className="section-kicker">
-          <span className="num">02</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'How K-Means Works' : 'ขั้นตอนการทำงานของ K-Means'}
         </h2>
@@ -141,7 +127,7 @@ export default function INT182_Class5() {
             ? '. It uses the Hartigan and Wong (1979) method. Here are the 5 simple steps:' : ' น้อยที่สุด (Hartigan and Wong) โดยมี 5 ขั้นตอนง่ายๆ ดังนี้:'}
         </p>
 
-        <div className="callout" style={{ borderLeftColor: 'var(--orange)' }}>
+        <div className="callout">
           <ol style={{ margin: 0, paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <li>{currentLang === 'en' ? 'Select K random points as initial centroids.' : 'สุ่มเลือกจุดศูนย์กลาง (Centroids) จำนวน K จุด'}</li>
             <li>{currentLang === 'en' ? 'Assign each data point to its closest centroid (using Euclidean distance).' : 'ให้ข้อมูลแต่ละตัว (Data point) ไปอยู่กับกลุ่มของ Centroid ที่ใกล้ที่สุด'}</li>
@@ -154,9 +140,6 @@ export default function INT182_Class5() {
 
       {/* INTERACTIVE */}
       <section className="lesson" id="interactive">
-        <div className="section-kicker">
-          <span className="num">03</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Interactive K-Means' : 'ทดลองเล่น K-Means'}
         </h2>
@@ -172,9 +155,6 @@ export default function INT182_Class5() {
 
       {/* WCSS AND ELBOW METHOD */}
       <section className="lesson" id="elbow">
-        <div className="section-kicker">
-          <span className="num">04</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'WCSS & The Elbow Method' : 'WCSS และ Elbow Method'}
         </h2>
@@ -198,7 +178,7 @@ export default function INT182_Class5() {
             </p>
           </div>
           <div className="compare-card">
-            <h4 style={{ color: 'var(--pink)' }}>The Solution: Elbow Method</h4>
+            <h4>The Solution: Elbow Method</h4>
             <p>
               {currentLang === 'en' 
                 ? 'We plot WCSS for K=1, 2, 3, 4, etc. The curve will drop sharply at first, then level off. The point where it stops dropping rapidly (the "elbow") is the optimal K.' 
@@ -210,9 +190,6 @@ export default function INT182_Class5() {
 
       {/* K-PROTOTYPES */}
       <section className="lesson" id="kprototypes">
-        <div className="section-kicker">
-          <span className="num">05</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Categorical Data & Data Scaling' : 'ข้อมูลหมวดหมู่และการสเกลข้อมูล'}
         </h2>
@@ -257,9 +234,6 @@ export default function INT182_Class5() {
 
       {/* QUIZ SECTION */}
       <section className="lesson" id="quiz">
-        <div className="section-kicker">
-          <span className="num">06</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}
         </h2>

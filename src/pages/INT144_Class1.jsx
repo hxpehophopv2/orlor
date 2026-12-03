@@ -1,10 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { IncrementTower, FixedVsVariable, RelayVsRugby, LoopDiagram, EffortChart } from '../components/INT144Visuals';
-import {
-  Layers, Heart, Users, Handshake, FileText, RefreshCw, Clock, Eye, Search, SlidersHorizontal,
-  Star, Quote, ShieldAlert, Package, Zap, Gem, Cpu, TrendingUp, Shield,
-} from 'lucide-react';
+import { Heart, Users, Handshake, FileText, RefreshCw, Eye, Search, SlidersHorizontal, Quote, ShieldAlert, Package, TrendingUp } from 'lucide-react';
 
 const iconRow = { display: 'flex', alignItems: 'center', gap: '8px' };
 
@@ -191,28 +188,11 @@ export default function INT144_Class1() {
     <main ref={mainRef} className="int144-theme">
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">INT144 · Agile Software Development</span>
         <h1>{en ? 'Agile Review, Principles & Scrum Concepts' : 'Agile Review, Principles และแนวคิด Scrum'}</h1>
-        <p className="lede">
-          {en
-            ? 'Why we build in short loops, what the Manifesto and the 12 principles say, and where Scrum comes from.'
-            : 'ทำไมเราพัฒนาเป็นรอบสั้นๆ Manifesto และหลักการ 12 ข้อพูดว่าอะไร และ Scrum มาจากไหน'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#iterative">Iterative & Incremental</a>
-          <a className="hero-chip" href="#manifesto">Agile Manifesto</a>
-          <a className="hero-chip" href="#policies">Policies & DSDM</a>
-          <a className="hero-chip" href="#principles">12 Principles</a>
-          <a className="hero-chip" href="#heart">Heart of Agile</a>
-          <a className="hero-chip" href="#methods">Lightweight Methods</a>
-          <a className="hero-chip" href="#scrum">What is Scrum</a>
-          <a className="hero-chip" href="#pillars">Three Pillars</a>
-        </div>
       </div>
 
       {/* 01 ITERATIVE */}
       <section className="lesson" id="iterative">
-        <div className="section-kicker"><span className="num">01</span><span className="line"></span></div>
         <h2 className="section-title">Iterative & Incremental Development</h2>
         <p>
           {en
@@ -267,7 +247,6 @@ export default function INT144_Class1() {
 
       {/* 02 MANIFESTO */}
       <section className="lesson" id="manifesto">
-        <div className="section-kicker"><span className="num">02</span><span className="line"></span></div>
         <h2 className="section-title">Agile Manifesto</h2>
         <p>
           {en
@@ -283,7 +262,7 @@ export default function INT144_Class1() {
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
           {manifesto.map(({ icon: Icon, win, lose, ...d }) => (
             <div className="compare-card" key={win}>
-              <h4 style={iconRow}><Icon size={18} /> {win}</h4>
+              <h4>{win}</h4>
               <p style={{ fontWeight: 600, color: 'var(--ink)' }}>
                 {en ? 'over' : 'มากกว่า'} <s style={{ color: 'var(--ink-soft)', fontWeight: 400 }}>{lose}</s>
               </p>
@@ -301,15 +280,14 @@ export default function INT144_Class1() {
 
       {/* 03 POLICIES + DSDM */}
       <section className="lesson" id="policies">
-        <div className="section-kicker"><span className="num">03</span><span className="line"></span></div>
         <h2 className="section-title">Common Policies & DSDM</h2>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
           <div className="compare-card">
-            <h4 style={iconRow}><Clock size={18} /> Short iterations</h4>
+            <h4>Short iterations</h4>
             <p>{en ? '1 to 4 weeks, usually 2 or 1.' : '1 ถึง 4 สัปดาห์ ส่วนใหญ่ 2 หรือ 1 สัปดาห์'}</p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Clock size={18} /> Timeboxing</h4>
+            <h4>Timeboxing</h4>
             <p>
               <Term en="A hard deadline that cannot move. When the time is up you stop, so you have to pick the most important work first."
                     th="เส้นตายที่ขยับไม่ได้ พอหมดเวลาก็ต้องหยุด จึงต้องเลือกงานที่สำคัญที่สุดมาทำก่อน">
@@ -319,7 +297,7 @@ export default function INT144_Class1() {
             </p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Zap size={18} /> Just-in-time</h4>
+            <h4>Just-in-time</h4>
             <p>
               <Term en="Gather and work out the detail of requirements only when you are about to build them."
                     th="เก็บและลงรายละเอียด requirements เมื่อใกล้จะเริ่มทำจริงเท่านั้น">
@@ -331,7 +309,7 @@ export default function INT144_Class1() {
             </p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Users size={18} /> Close communication</h4>
+            <h4>Close communication</h4>
             <p>{en ? 'Same room or next room. Messages cause misunderstandings, face to face shows if the other person follows.' : 'ห้องเดียวกันหรือติดกัน ข้อความทำให้เข้าใจผิดได้ การเจอหน้ากันเห็นว่าอีกฝ่ายเข้าใจไหม'}</p>
           </div>
         </div>
@@ -388,7 +366,6 @@ export default function INT144_Class1() {
 
       {/* 04 PRINCIPLES */}
       <section className="lesson" id="principles">
-        <div className="section-kicker"><span className="num">04</span><span className="line"></span></div>
         <h2 className="section-title">12 Principles behind the Manifesto</h2>
         <p>
           {en
@@ -427,7 +404,6 @@ export default function INT144_Class1() {
 
       {/* 05 HEART OF AGILE */}
       <section className="lesson" id="heart">
-        <div className="section-kicker"><span className="num">05</span><span className="line"></span></div>
         <h2 className="section-title">Technical Excellence & Heart of Agile</h2>
         <div className="callout warn">
           <span className="tag" style={iconRow}><ShieldAlert size={14} /> Mike Beedle</span>
@@ -447,13 +423,12 @@ export default function INT144_Class1() {
 
       {/* 06 METHODS */}
       <section className="lesson" id="methods">
-        <div className="section-kicker"><span className="num">06</span><span className="line"></span></div>
         <h2 className="section-title">Lightweight Methods</h2>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
           {methods.map(({ name, focus, ...d }) => (
             <div className="compare-card" key={name} style={focus ? { borderColor: 'var(--orange)', boxShadow: '0 0 0 1px var(--orange)' } : undefined}>
-              <h4 style={iconRow}>
-                {focus ? <Star size={18} /> : <Layers size={18} />} {name}
+              <h4>
+                {name}
               </h4>
               {focus && (
                 <p style={{ color: 'var(--orange-dark)', fontWeight: 700, marginBottom: '6px' }}>
@@ -468,7 +443,6 @@ export default function INT144_Class1() {
 
       {/* 07 SCRUM */}
       <section className="lesson" id="scrum">
-        <div className="section-kicker"><span className="num">07</span><span className="line"></span></div>
         <h2 className="section-title">What is Scrum</h2>
 
         <h3 className="sub-title">The New New Product Development Game</h3>
@@ -512,9 +486,9 @@ export default function INT144_Class1() {
               : ' ได้ พร้อมส่งมอบผลิตภัณฑ์ที่มีคุณค่าสูงสุดอย่างมีประสิทธิผลและสร้างสรรค์'}
         </div>
         <div className="compare-grid">
-          <div className="compare-card"><h4 style={iconRow}><Gem size={18} /> Lightweight</h4><p>{en ? 'No heavy rules.' : 'ไม่มีกฎหนัก'}</p></div>
-          <div className="compare-card"><h4 style={iconRow}><Cpu size={18} /> Simple to understand</h4><p>{en ? 'Easy to grasp.' : 'เข้าใจได้ง่าย'}</p></div>
-          <div className="compare-card"><h4 style={iconRow}><Shield size={18} /> Difficult to master</h4><p>{en ? 'Hard to do at a master level. Hence ScrumMaster.' : 'ทำให้ชำนาญได้ยาก ชื่อ ScrumMaster มาจากตรงนี้'}</p></div>
+          <div className="compare-card"><h4>Lightweight</h4><p>{en ? 'No heavy rules.' : 'ไม่มีกฎหนัก'}</p></div>
+          <div className="compare-card"><h4>Simple to understand</h4><p>{en ? 'Easy to grasp.' : 'เข้าใจได้ง่าย'}</p></div>
+          <div className="compare-card"><h4>Difficult to master</h4><p>{en ? 'Hard to do at a master level. Hence ScrumMaster.' : 'ทำให้ชำนาญได้ยาก ชื่อ ScrumMaster มาจากตรงนี้'}</p></div>
         </div>
 
         <h3 className="sub-title">Key concepts</h3>
@@ -535,7 +509,6 @@ export default function INT144_Class1() {
 
       {/* 08 PILLARS */}
       <section className="lesson" id="pillars">
-        <div className="section-kicker"><span className="num">08</span><span className="line"></span></div>
         <h2 className="section-title">The Three Pillars of Scrum</h2>
         <p>
           {en
@@ -546,7 +519,7 @@ export default function INT144_Class1() {
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
           {pillars.map(({ icon: Icon, name, points, ...d }) => (
             <div className="compare-card" key={name}>
-              <h4 style={iconRow}><Icon size={18} /> {name}</h4>
+              <h4>{name}</h4>
               <p>{en ? d.en : d.th}</p>
               <ul style={{ margin: '10px 0 0', paddingLeft: '18px', fontSize: '.87rem', color: 'var(--ink-soft)' }}>
                 {points.map(([e, t]) => <li key={e}>{en ? e : t}</li>)}

@@ -15,14 +15,8 @@ export default function INT191_Class6() {
   const { currentLang } = useI18n();
   const en = currentLang === 'en';
   const t = (a, b) => rich(en ? a : b, en);
-  const { title, lede, sections } = INT191[6];
-  const num = (i) => String(i + 1).padStart(2, '0');
-  const head = (i) => (
-    <>
-      <div className="section-kicker"><span className="num">{num(i)}</span><span className="line"></span></div>
-      <h2 className="section-title">{sections[i][1]}</h2>
-    </>
-  );
+  const { title, sections } = INT191[6];
+  const head = (i) => <h2 className="section-title">{sections[i][1]}</h2>;
 
   const goals = [
     [Target, 'Preserve all information', 'ข้อมูลต้องครบ', 'Nothing from the ER diagram may get lost in the tables.', 'ไม่มีอะไรจาก ER diagram หายไปในตาราง'],
@@ -62,12 +56,7 @@ export default function INT191_Class6() {
   return (
     <main className="int191-theme">
       <div className="hero">
-        <span className="eyebrow-badge">INT191 · Relational Database Concepts and Design</span>
         <h1>{title}</h1>
-        <p className="lede">{en ? lede[0] : lede[1]}</p>
-        <div className="hero-chips">
-          {sections.map(([id, label]) => <a key={id} className="hero-chip" href={`#${id}`}>{label}</a>)}
-        </div>
       </div>
 
       {/* 01 RECAP */}
@@ -88,7 +77,6 @@ export default function INT191_Class6() {
         </div>
         <MultiplicityReader en={en} />
         <div className="callout tip">
-          <span className="tag" style={iconRow}><Lightbulb size={14} /> {t('Lecturer tip', 'เคล็ดลับจากอาจารย์')}</span>
           {t('To say what a branch needs, read the number at the far end, the Staff side. The mandatory side becomes the child, and the child gets the FK.', 'จะบอกว่า branch ต้องการอะไร ให้อ่านเลขที่ฝั่งไกล คือฝั่ง Staff ฝั่ง mandatory จะเป็น child และ child ได้ FK')}
         </div>
         <div className="callout">
@@ -104,7 +92,7 @@ export default function INT191_Class6() {
         <div className="compare-grid" style={grid(220)}>
           {goals.map(([Icon, name, , en1, th1]) => (
             <div className="compare-card" key={name}>
-              <h4 style={iconRow}><Icon size={16} /> {name}</h4>
+              <h4>{name}</h4>
               <p>{t(en1, th1)}</p>
             </div>
           ))}

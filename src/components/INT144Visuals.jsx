@@ -177,7 +177,7 @@ export function LoopDiagram({ nodes, center, en }) {
   };
   return (
     <div className="vis">
-      <svg viewBox="0 0 360 260" role="group" aria-label={tx(en, 'A loop of steps. Select a step to read it.', 'วงจรของขั้นตอน เลือกขั้นเพื่ออ่าน')} style={{ width: '100%', maxWidth: '460px', height: 'auto', display: 'block', margin: '0 auto' }}>
+      <svg viewBox="0 0 360 260" role="group" aria-label={tx(en, 'A loop of steps. Select a step to read it.', 'วงจรของขั้นตอน เลือกขั้นเพื่ออ่าน')} style={{ width: '100%', maxWidth: '400px', height: 'auto', display: 'block', margin: '0 auto' }}>
         <defs>
           <marker id={id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 0 L10 5 L0 10 z" fill="var(--orange-dark)" />
@@ -994,7 +994,7 @@ export function LineChart({ x, series, yLabel, note }) {
   const tones = ['var(--orange-dark)', 'var(--fail)'];
   return (
     <div>
-      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${yLabel}: ${series.map(s => `${s.name} ${s.pts.join(', ')}`).join('; ')}`} style={{ width: '100%', height: 'auto' }}>
+      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${yLabel}: ${series.map(s => `${s.name} ${s.pts.join(', ')}`).join('; ')}`} style={{ width: '100%', maxWidth: '520px', height: 'auto', display: 'block', margin: '0 auto' }}>
         {[0, 50, 100].map(g => (
           <g key={g}><line x1={padL} x2={w - 10} y1={py(g)} y2={py(g)} stroke="var(--line)" /><text x={padL - 4} y={py(g) + 3} textAnchor="end" fontSize="11" style={{ fill: 'var(--ink-soft)' }}>{g}</text></g>
         ))}
@@ -1068,7 +1068,7 @@ export function AskTellQuadrant({ items, en }) {
   const cur = items[sel];
   return (
     <div className="vis">
-      <svg viewBox="0 0 320 250" role="group" aria-label={tx(en, 'Ask against tell. Select a style.', 'ask เทียบกับ tell เลือกสไตล์')} style={{ width: '100%', maxWidth: '480px', height: 'auto', display: 'block', margin: '0 auto' }}>
+      <svg viewBox="0 0 320 250" role="group" aria-label={tx(en, 'Ask against tell. Select a style.', 'ask เทียบกับ tell เลือกสไตล์')} style={{ width: '100%', maxWidth: '400px', height: 'auto', display: 'block', margin: '0 auto' }}>
         <line x1="30" y1="220" x2="310" y2="220" stroke="var(--ink-soft)" /><line x1="30" y1="10" x2="30" y2="220" stroke="var(--ink-soft)" />
         <line x1="170" y1="14" x2="170" y2="220" stroke="var(--line)" strokeDasharray="4 3" /><line x1="34" y1="130" x2="306" y2="130" stroke="var(--line)" strokeDasharray="4 3" />
         <text x="170" y="242" textAnchor="middle" fontSize="11">Tell ({tx(en, 'low to high', 'น้อยไปมาก')})</text>

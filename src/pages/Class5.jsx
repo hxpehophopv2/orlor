@@ -1,31 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import {
-  Globe,
-  Server,
-  Database,
-  Shield,
-  Lock,
-  Unlock,
-  CheckCircle,
-  XCircle,
-  AlertTriangle,
-  ArrowRight,
-  ArrowDown,
-  RefreshCw,
-  Eye,
-  EyeOff,
-  Zap,
-  Play,
-  ChevronRight,
-  Code,
-  Network,
-  Layers,
-  GitMerge,
-  Shuffle,
-  Link,
-  Info,
-  CheckCircle2,
-} from 'lucide-react';
+import { Globe, Server, Lock, CheckCircle, XCircle, AlertTriangle, Eye, Zap, Code, Network, CheckCircle2 } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import Terminal from '../components/Terminal';
 import Quiz5 from '../components/Quiz5';
@@ -43,8 +17,8 @@ const CorsVisualizer = () => {
     {
       labelEn: 'Browser fetches the page',
       labelTh: 'Browser โหลดหน้าเว็บ',
-      descEn: 'You visit http://vm:8035 — nginx serves you index.html, app.js, style.css. Normal page load.',
-      descTh: 'คุณเปิด http://vm:8035 — nginx ส่ง index.html, app.js, style.css มาให้ ปกติดี',
+      descEn: 'You visit http://vm:8035, nginx serves you index.html, app.js, style.css. Normal page load.',
+      descTh: 'คุณเปิด http://vm:8035, nginx ส่ง index.html, app.js, style.css มาให้ ปกติดี',
     },
     {
       labelEn: 'Script runs, tries to fetch API',
@@ -73,10 +47,10 @@ const CorsVisualizer = () => {
       labelTh: hasCorsHeader ? 'Script อ่านข้อมูลได้ ✓' : 'CORS error ใน console ✗',
       descEn: hasCorsHeader
         ? 'The fetch() promise resolves with the JSON data. Everything works!'
-        : 'Console: "Access to fetch...has been blocked by CORS policy: No \'Access-Control-Allow-Origin\' header is present." Note: the server log shows 200 OK — nothing went wrong there.',
+        : 'Console: "Access to fetch...has been blocked by CORS policy: No \'Access-Control-Allow-Origin\' header is present." Note: the server log shows 200 OK, nothing went wrong there.',
       descTh: hasCorsHeader
         ? 'fetch() promise resolve พร้อมข้อมูล JSON ทุกอย่างทำงาน!'
-        : 'Console: "Access to fetch...has been blocked by CORS policy: No \'Access-Control-Allow-Origin\' header..." หมายเหตุ: server log แสดง 200 OK — ไม่มีอะไรผิดพลาดที่ server',
+        : 'Console: "Access to fetch...has been blocked by CORS policy: No \'Access-Control-Allow-Origin\' header..." หมายเหตุ: server log แสดง 200 OK, ไม่มีอะไรผิดพลาดที่ server',
     },
   ];
 
@@ -140,7 +114,7 @@ const CorsVisualizer = () => {
       {/* Step description */}
       <div style={{
         background: 'rgba(0,0,0,0.25)', borderRadius: 10, padding: '16px 20px',
-        borderLeft: `3px solid ${step === 4 ? (hasCorsHeader ? '#10b981' : '#ef4444') : 'var(--accent)'}`,
+        border: `1px solid ${step === 4 ? (hasCorsHeader ? '#10b981' : '#ef4444') : 'var(--accent)'}`,
       }}>
         <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.6)', marginBottom: 6 }}>
           {lang === 'en' ? `Step ${step + 1} of ${steps.length}` : `ขั้นตอน ${step + 1} จาก ${steps.length}`}
@@ -240,8 +214,8 @@ const OriginChecker = () => {
         color: sameOrigin ? '#10b981' : '#ef4444',
       }}>
         {sameOrigin
-          ? (lang === 'en' ? '✓ Same Origin — no CORS needed' : '✓ Same Origin — ไม่ต้อง CORS')
-          : (lang === 'en' ? '✗ Cross-Origin — browser enforces CORS' : '✗ Cross-Origin — browser บังคับใช้ CORS')}
+          ? (lang === 'en' ? '✓ Same Origin, no CORS needed' : '✓ Same Origin, ไม่ต้อง CORS')
+          : (lang === 'en' ? '✗ Cross-Origin, browser enforces CORS' : '✗ Cross-Origin, browser บังคับใช้ CORS')}
       </div>
     </div>
   );
@@ -282,7 +256,7 @@ const ProxyDiagram = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {[
               { from: 'Browser', to: `nginx :8035`, via: 'page HTML/CSS/JS', color: '#e95420' },
-              { from: 'Browser', to: `API :3035`, via: 'fetch() — CORS problem!', color: '#ef4444', warn: true },
+              { from: 'Browser', to: `API :3035`, via: 'fetch(), CORS problem!', color: '#ef4444', warn: true },
             ].map((r, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
                 <div style={{ padding: '8px 16px', borderRadius: 8, background: 'rgba(167,139,250,0.1)', border: '1px solid rgba(167,139,250,0.3)', color: '#a78bfa', fontSize: '0.8rem', fontWeight: 600, minWidth: 80, textAlign: 'center' }}>{r.from}</div>
@@ -304,8 +278,8 @@ const ProxyDiagram = () => {
         <div>
           <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.8)', marginBottom: 16 }}>
             {lang === 'en'
-              ? 'With a reverse proxy, everything arrives on port 80. nginx looks at the URL path to decide what to do — serve files or forward to the API. The browser only ever talks to one origin.'
-              : 'ด้วย reverse proxy ทุกอย่างมาที่พอร์ต 80 nginx ดูที่ URL path เพื่อตัดสินใจว่าจะทำอะไร — serve ไฟล์หรือ forward ไปยัง API browser คุยกับ origin เดียวเสมอ'}
+              ? 'With a reverse proxy, everything arrives on port 80. nginx looks at the URL path to decide what to do, serve files or forward to the API. The browser only ever talks to one origin.'
+              : 'ด้วย reverse proxy ทุกอย่างมาที่พอร์ต 80 nginx ดูที่ URL path เพื่อตัดสินใจว่าจะทำอะไร, serve ไฟล์หรือ forward ไปยัง API browser คุยกับ origin เดียวเสมอ'}
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {[
@@ -322,7 +296,7 @@ const ProxyDiagram = () => {
               </div>
             ))}
           </div>
-          <div className="callout" style={{ marginTop: 16, borderLeft: '3px solid #10b981' }}>
+          <div className="callout tip" style={{ marginTop: 16 }}>
             <CheckCircle style={{ width: 16, height: 16, color: '#10b981' }} />
             {lang === 'en'
               ? 'One port (80), one origin, no CORS. Port 3035 can be closed to the outside world.'
@@ -470,8 +444,8 @@ const LocationMatcher = () => {
         <div style={{ marginTop: 14, padding: '10px 16px', borderRadius: 10, background: `${winner.color}18`, border: `1px solid ${winner.color}44`, fontSize: '0.82rem' }}>
           <span style={{ color: winner.color, fontWeight: 700 }}>{lang === 'en' ? 'Result: ' : 'ผลลัพธ์: '}</span>
           {lang === 'en'
-            ? `nginx picks location "${winner.pattern}" — the longest matching prefix (${winner.pattern.length} chars).`
-            : `nginx เลือก location "${winner.pattern}" — prefix ที่ยาวที่สุดที่ match (${winner.pattern.length} ตัวอักษร)`}
+            ? `nginx picks location "${winner.pattern}", the longest matching prefix (${winner.pattern.length} chars).`
+            : `nginx เลือก location "${winner.pattern}", prefix ที่ยาวที่สุดที่ match (${winner.pattern.length} ตัวอักษร)`}
         </div>
       )}
     </div>
@@ -489,12 +463,11 @@ export default function Class5() {
     <main className="content">
       {/* ── SECTION 0: INTRO ── */}
       <section className="lesson" id="intro">
-        <div className="section-kicker"><span className="num">00</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Where Are We?' : 'เราอยู่ตรงไหนในวิชานี้?'}</h2>
         <p>
           {lang === 'en'
-            ? 'Class 4 got you a backend that saves student data and a database behind it. But the frontend and backend were on different ports — and browsers refused to let the page talk to them. Class 5 explains why, and shows you two ways to fix it. The right fix is the reverse proxy.'
-            : 'Class 4 ทำให้คุณมี backend ที่บันทึกข้อมูลนักศึกษาและ database อยู่เบื้องหลัง แต่ frontend กับ backend อยู่บนพอร์ตต่างกัน — และ browser ปฏิเสธที่จะให้หน้าเว็บคุยกับพวกมัน Class 5 อธิบายว่าทำไม และแสดงให้คุณเห็นสองวิธีแก้ไข วิธีที่ถูกต้องคือ reverse proxy'}
+            ? 'Class 4 got you a backend that saves student data and a database behind it. But the frontend and backend were on different ports, and browsers refused to let the page talk to them. Class 5 explains why, and shows you two ways to fix it. The right fix is the reverse proxy.'
+            : 'Class 4 ทำให้คุณมี backend ที่บันทึกข้อมูลนักศึกษาและ database อยู่เบื้องหลัง แต่ frontend กับ backend อยู่บนพอร์ตต่างกัน, และ browser ปฏิเสธที่จะให้หน้าเว็บคุยกับพวกมัน Class 5 อธิบายว่าทำไม และแสดงให้คุณเห็นสองวิธีแก้ไข วิธีที่ถูกต้องคือ reverse proxy'}
         </p>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(5,1fr)' }}>
           {[
@@ -525,14 +498,13 @@ export default function Class5() {
 
       {/* ── SECTION 1: THE CORS PROBLEM ── */}
       <section className="lesson" id="cors">
-        <div className="section-kicker"><span className="num">01</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'The CORS Problem — What Happens and Why' : 'ปัญหา CORS — เกิดอะไรขึ้นและทำไม'}
+          {lang === 'en' ? 'The CORS Problem, What Happens and Why' : 'ปัญหา CORS, เกิดอะไรขึ้นและทำไม'}
         </h2>
         <p>
           {lang === 'en'
-            ? 'CORS stands for Cross-Origin Resource Sharing. "Cross-origin" just means "from a different place". The browser uses a strict rule: a script running inside a page can only read data from the same origin the page came from — unless the server explicitly gives permission.'
-            : 'CORS ย่อมาจาก Cross-Origin Resource Sharing "Cross-origin" แปลว่า "มาจากที่อื่น" Browser ใช้กฎที่เข้มงวด: script ที่รันอยู่ในหน้าเว็บสามารถอ่านข้อมูลได้จาก origin เดียวกับที่หน้าเว็บมาจากเท่านั้น — ยกเว้น server จะให้อนุญาตอย่างชัดเจน'}
+            ? 'CORS stands for Cross-Origin Resource Sharing. "Cross-origin" just means "from a different place". The browser uses a strict rule: a script running inside a page can only read data from the same origin the page came from, unless the server explicitly gives permission.'
+            : 'CORS ย่อมาจาก Cross-Origin Resource Sharing "Cross-origin" แปลว่า "มาจากที่อื่น" Browser ใช้กฎที่เข้มงวด: script ที่รันอยู่ในหน้าเว็บสามารถอ่านข้อมูลได้จาก origin เดียวกับที่หน้าเว็บมาจากเท่านั้น, ยกเว้น server จะให้อนุญาตอย่างชัดเจน'}
         </p>
 
         <h3 className="sub-title">{lang === 'en' ? 'What is an "Origin"?' : '"Origin" คืออะไร?'}</h3>
@@ -545,7 +517,7 @@ export default function Class5() {
           {[
             { icon: <Lock style={{ width: 20, height: 20 }} />, title: 'Scheme', exEn: 'http:// or https://', exTh: 'http:// หรือ https://', noteEn: 'http ≠ https', noteTh: 'http ≠ https', color: '#a78bfa' },
             { icon: <Globe style={{ width: 20, height: 20 }} />, title: 'Host', exEn: 'vm.sit.kmutt.ac.th', exTh: 'vm.sit.kmutt.ac.th', noteEn: 'hostname must match exactly', noteTh: 'hostname ต้องตรงกันเป๊ะ', color: '#e95420' },
-            { icon: <Network style={{ width: 20, height: 20 }} />, title: 'Port', exEn: ':80 or :8035 or :3035', exTh: ':80 หรือ :8035 หรือ :3035', noteEn: '8035 ≠ 3035 — even same host!', noteTh: '8035 ≠ 3035 — แม้ host เดียวกัน!', color: '#10b981' },
+            { icon: <Network style={{ width: 20, height: 20 }} />, title: 'Port', exEn: ':80 or :8035 or :3035', exTh: ':80 หรือ :8035 หรือ :3035', noteEn: '8035 ≠ 3035, even same host!', noteTh: '8035 ≠ 3035, แม้ host เดียวกัน!', color: '#10b981' },
           ].map(c => (
             <div key={c.title} className="compare-card" style={{ textAlign: 'center', borderColor: c.color + '44' }}>
               <div style={{ color: c.color, marginBottom: 8 }}>{c.icon}</div>
@@ -573,9 +545,8 @@ export default function Class5() {
 
       {/* ── SECTION 2: DIAGNOSING ── */}
       <section className="lesson" id="diagnose">
-        <div className="section-kicker"><span className="num">02</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'Diagnosing CORS — The Four Tools' : 'วิเคราะห์ CORS — สี่เครื่องมือ'}
+          {lang === 'en' ? 'Diagnosing CORS, The Four Tools' : 'วิเคราะห์ CORS, สี่เครื่องมือ'}
         </h2>
         <p>
           {lang === 'en'
@@ -599,18 +570,18 @@ export default function Class5() {
               <tr>
                 <td><code>curl -i {'<url>'}</code></td>
                 <td>{lang === 'en' ? 'The full response with all headers, no browser involved' : 'response เต็มพร้อม header ทั้งหมด ไม่มี browser เกี่ยวข้อง'}</td>
-                <td>{lang === 'en' ? 'Proves the API works — curl has no CORS rules' : 'พิสูจน์ว่า API ทำงาน — curl ไม่มีกฎ CORS'}</td>
+                <td>{lang === 'en' ? 'Proves the API works, curl has no CORS rules' : 'พิสูจน์ว่า API ทำงาน, curl ไม่มีกฎ CORS'}</td>
               </tr>
               <tr>
                 <td><strong>{lang === 'en' ? 'Browser address bar' : 'Address bar ของ browser'}</strong></td>
                 <td>{lang === 'en' ? 'The response, fetched as a top-level document' : 'response ที่ fetch มาเป็น top-level document'}</td>
-                <td>{lang === 'en' ? 'Also bypasses CORS — proves it is not the network' : 'ก็ bypass CORS เช่นกัน — พิสูจน์ว่าไม่ใช่ปัญหาเครือข่าย'}</td>
+                <td>{lang === 'en' ? 'Also bypasses CORS, proves it is not the network' : 'ก็ bypass CORS เช่นกัน, พิสูจน์ว่าไม่ใช่ปัญหาเครือข่าย'}</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'The CORS Error Message — Read Every Word' : 'ข้อความ CORS Error — อ่านทุกคำ'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'The CORS Error Message, Read Every Word' : 'ข้อความ CORS Error, อ่านทุกคำ'}</h3>
         <Terminal title="Browser Console">
           <span className="ln t-out" style={{ color: '#f87171' }}>Access to fetch at</span>
           <span className="ln t-out" style={{ color: '#f87171' }}>&nbsp;&nbsp;'http://vm.sit.kmutt.ac.th:3035/api/students'</span>
@@ -636,7 +607,7 @@ export default function Class5() {
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
           {[
             { icon: <Code style={{ width: 20, height: 20 }} />, titleEn: 'fetch() in a page', titleTh: 'fetch() ในหน้าเว็บ', descEn: 'Asking ON BEHALF of a page from another origin. Browser enforces CORS. Data blocked.', descTh: 'ขอข้อมูลในนามของหน้าเว็บจาก origin อื่น Browser บังคับ CORS ข้อมูลถูก block', color: '#ef4444' },
-            { icon: <Globe style={{ width: 20, height: 20 }} />, titleEn: 'Browser address bar', titleTh: 'Address bar ของ browser', descEn: 'Fetching a document directly — not on behalf of any page. CORS does not apply. Works fine.', descTh: 'Fetch document โดยตรง — ไม่ใช่ในนามของหน้าเว็บใดๆ CORS ไม่บังคับใช้ ทำงานได้', color: '#10b981' },
+            { icon: <Globe style={{ width: 20, height: 20 }} />, titleEn: 'Browser address bar', titleTh: 'Address bar ของ browser', descEn: 'Fetching a document directly, not on behalf of any page. CORS does not apply. Works fine.', descTh: 'Fetch document โดยตรง, ไม่ใช่ในนามของหน้าเว็บใดๆ CORS ไม่บังคับใช้ ทำงานได้', color: '#10b981' },
             { icon: <Server style={{ width: 20, height: 20 }} />, titleEn: 'curl', titleTh: 'curl', descEn: 'A command-line tool with no concept of "origin". CORS is a browser rule only. Always works.', descTh: 'เครื่องมือ command-line ที่ไม่มีแนวคิดเรื่อง "origin" CORS เป็นกฎของ browser เท่านั้น ทำงานได้เสมอ', color: '#10b981' },
           ].map(c => (
             <div key={c.titleEn} className="compare-card" style={{ borderColor: c.color + '44', textAlign: 'center' }}>
@@ -650,17 +621,16 @@ export default function Class5() {
 
       {/* ── SECTION 3: FIX IN APP (CORS_ORIGIN) ── */}
       <section className="lesson" id="fix-app">
-        <div className="section-kicker"><span className="num">03</span><span className="line"></span></div>
         <h2 className="section-title">
           {lang === 'en' ? 'Part 3: Fixing It in the Application (CORS_ORIGIN)' : 'Part 3: แก้ใน Application (CORS_ORIGIN)'}
         </h2>
         <p>
           {lang === 'en'
-            ? 'The first fix: tell the API which frontend origin is allowed to read its responses. The API will then add the `Access-Control-Allow-Origin` header to every response. This works — but it is fragile.'
-            : 'วิธีแก้แรก: บอก API ว่า frontend origin ไหนได้รับอนุญาตให้อ่าน response API จะเพิ่ม header `Access-Control-Allow-Origin` ไปยังทุก response วิธีนี้ทำงานได้ — แต่เปราะบาง'}
+            ? 'The first fix: tell the API which frontend origin is allowed to read its responses. The API will then add the `Access-Control-Allow-Origin` header to every response. This works, but it is fragile.'
+            : 'วิธีแก้แรก: บอก API ว่า frontend origin ไหนได้รับอนุญาตให้อ่าน response API จะเพิ่ม header `Access-Control-Allow-Origin` ไปยังทุก response วิธีนี้ทำงานได้, แต่เปราะบาง'}
         </p>
 
-        <h3 className="sub-title">{lang === 'en' ? 'Step 1 — Set CORS_ORIGIN in .env' : 'ขั้นตอน 1 — ตั้ง CORS_ORIGIN ใน .env'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'Step 1, Set CORS_ORIGIN in .env' : 'ขั้นตอน 1, ตั้ง CORS_ORIGIN ใน .env'}</h3>
         <Terminal title="sysadmin@lvm68001">
           <span className="ln"><span className="t-user">[~]$</span> <span className="t-cmd">nano /srv/school/backend/.env</span></span>
           <span className="ln t-out" style={{ color: '#f59e0b' }}>CORS_ORIGIN="http://vm.sit.kmutt.ac.th:8035"</span>
@@ -675,7 +645,7 @@ export default function Class5() {
             : ' มี trailing slash (http://vm:8035/ ≠ http://vm:8035), ขาด port, หมายเลข port ผิด สิ่งนี้ถูกเปรียบเทียบเป็น string แน่นอน ใกล้เคียง = พัง'}
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'Step 2 — Restart (not reload) the service' : 'ขั้นตอน 2 — Restart (ไม่ใช่ reload) service'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'Step 2, Restart (not reload) the service' : 'ขั้นตอน 2, Restart (ไม่ใช่ reload) service'}</h3>
         <Terminal title="sysadmin@lvm68001">
           <span className="ln"><span className="t-user">[~]$</span> <span className="t-cmd">sudo systemctl restart school-api</span></span>
           <span className="ln"><span className="t-user">[~]$</span> <span className="t-cmd">journalctl -u school-api -n 5</span></span>
@@ -690,7 +660,7 @@ export default function Class5() {
             : ' ไฟล์ `.env` ถูกอ่าน ครั้งเดียว เมื่อ process เริ่มต้น การ `reload` จะทำให้ process ที่รันอยู่มีชีวิตต่อไปพร้อม environment เก่า เฉพาะ `restart` เต็มรูปแบบเท่านั้นที่สร้าง process ใหม่ที่อ่าน `.env` ที่อัปเดตแล้ว'}
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'After the fix — what the API response looks like' : 'หลังแก้ไข — response ของ API หน้าตาเป็นยังไง'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'After the fix, what the API response looks like' : 'หลังแก้ไข, response ของ API หน้าตาเป็นยังไง'}</h3>
         <Terminal title="curl -i http://vm:3035/api/students">
           <span className="ln t-out">HTTP/1.1 200 OK</span>
           <span className="ln t-out">Content-Type: application/json; charset=utf-8</span>
@@ -725,24 +695,23 @@ export default function Class5() {
 
       {/* ── SECTION 4: REVERSE PROXY CONCEPT ── */}
       <section className="lesson" id="reverseproxy">
-        <div className="section-kicker"><span className="num">04</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'Reverse Proxy — The Real Fix' : 'Reverse Proxy — วิธีแก้ที่แท้จริง'}
+          {lang === 'en' ? 'Reverse Proxy, The Real Fix' : 'Reverse Proxy, วิธีแก้ที่แท้จริง'}
         </h2>
         <p>
           {lang === 'en'
-            ? 'A reverse proxy sits in front of everything. The browser only ever talks to ONE address — port 80. nginx looks at the URL path and decides: is this a request for a file? Serve it. Is this an API call? Forward it internally to Node.js. From the browser\'s perspective, everything comes from the same place.'
-            : 'Reverse proxy อยู่ข้างหน้าทุกอย่าง browser คุยกับที่อยู่เดียวเสมอ — port 80 nginx ดูที่ URL path และตัดสินใจ: นี่คือ request สำหรับไฟล์ไหม? Serve เลย นี่คือ API call ไหม? Forward ภายในไปยัง Node.js จากมุมมองของ browser ทุกอย่างมาจากที่เดียวกัน'}
+            ? 'A reverse proxy sits in front of everything. The browser only ever talks to ONE address, port 80. nginx looks at the URL path and decides: is this a request for a file? Serve it. Is this an API call? Forward it internally to Node.js. From the browser\'s perspective, everything comes from the same place.'
+            : 'Reverse proxy อยู่ข้างหน้าทุกอย่าง browser คุยกับที่อยู่เดียวเสมอ, port 80 nginx ดูที่ URL path และตัดสินใจ: นี่คือ request สำหรับไฟล์ไหม? Serve เลย นี่คือ API call ไหม? Forward ภายในไปยัง Node.js จากมุมมองของ browser ทุกอย่างมาจากที่เดียวกัน'}
         </p>
 
         <h3 className="sub-title">{lang === 'en' ? 'Interactive: Before vs After Reverse Proxy' : 'Interactive: ก่อน vs หลัง Reverse Proxy'}</h3>
         <ProxyDiagram />
 
-        <h3 className="sub-title">{lang === 'en' ? 'nginx location blocks — How nginx decides what to do' : 'nginx location blocks — nginx ตัดสินใจอย่างไร'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'nginx location blocks, How nginx decides what to do' : 'nginx location blocks, nginx ตัดสินใจอย่างไร'}</h3>
         <p>
           {lang === 'en'
-            ? 'A `location` block in nginx says "if the URL path starts with THIS, do THAT". nginx always picks the LONGEST matching prefix — not the first one in the file.'
-            : '`location` block ใน nginx บอกว่า "ถ้า URL path ขึ้นต้นด้วยสิ่งนี้ ให้ทำแบบนั้น" nginx เลือก prefix ที่ยาวที่สุดที่ match เสมอ — ไม่ใช่อันแรกในไฟล์'}
+            ? 'A `location` block in nginx says "if the URL path starts with THIS, do THAT". nginx always picks the LONGEST matching prefix, not the first one in the file.'
+            : '`location` block ใน nginx บอกว่า "ถ้า URL path ขึ้นต้นด้วยสิ่งนี้ ให้ทำแบบนั้น" nginx เลือก prefix ที่ยาวที่สุดที่ match เสมอ, ไม่ใช่อันแรกในไฟล์'}
         </p>
         <Terminal title="/etc/nginx/conf.d/http-default.conf">
           <span className="ln t-comment"># Static files — serve from disk</span>
@@ -766,7 +735,7 @@ export default function Class5() {
         <h3 className="sub-title">{lang === 'en' ? 'Interactive: See which location block nginx would pick' : 'Interactive: ดูว่า nginx จะเลือก location block ไหน'}</h3>
         <LocationMatcher />
 
-        <h3 className="sub-title">{lang === 'en' ? 'The proxy_set_header directives — Why they matter' : 'proxy_set_header directives — ทำไมมันสำคัญ'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'The proxy_set_header directives, Why they matter' : 'proxy_set_header directives, ทำไมมันสำคัญ'}</h3>
         <p>
           {lang === 'en'
             ? 'When nginx creates a new request to forward to Node.js, it loses all information about the real client. The four `proxy_set_header` lines give it back.'
@@ -774,7 +743,7 @@ export default function Class5() {
         </p>
         <ProxyHeadersDemo />
 
-        <h3 className="sub-title">{lang === 'en' ? 'The trailing slash on proxy_pass — One character, big difference' : 'trailing slash บน proxy_pass — หนึ่งตัวอักษร ความแตกต่างใหญ่'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'The trailing slash on proxy_pass, One character, big difference' : 'trailing slash บน proxy_pass, หนึ่งตัวอักษร ความแตกต่างใหญ่'}</h3>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
             <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />No trailing slash</h4>
@@ -796,14 +765,13 @@ export default function Class5() {
 
       {/* ── SECTION 5: RSYNC ── */}
       <section className="lesson" id="rsync">
-        <div className="section-kicker"><span className="num">05</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'rsync — Deploying Files Correctly' : 'rsync — Deploy ไฟล์ให้ถูกต้อง'}
+          {lang === 'en' ? 'rsync, Deploying Files Correctly' : 'rsync, Deploy ไฟล์ให้ถูกต้อง'}
         </h2>
         <p>
           {lang === 'en'
-            ? 'rsync is how you copy your site files to the web server\'s document root. This command has specific options that matter — you cannot just copy files without thinking about modes and what to exclude.'
-            : 'rsync คือวิธีที่คุณ copy ไฟล์ site ไปยัง document root ของ web server คำสั่งนี้มี option เฉพาะที่สำคัญ — คุณไม่สามารถ copy ไฟล์โดยไม่คิดเรื่อง mode และสิ่งที่ต้อง exclude'}
+            ? 'rsync is how you copy your site files to the web server\'s document root. This command has specific options that matter, you cannot just copy files without thinking about modes and what to exclude.'
+            : 'rsync คือวิธีที่คุณ copy ไฟล์ site ไปยัง document root ของ web server คำสั่งนี้มี option เฉพาะที่สำคัญ, คุณไม่สามารถ copy ไฟล์โดยไม่คิดเรื่อง mode และสิ่งที่ต้อง exclude'}
         </p>
         <Terminal title="sysadmin@lvm68001">
           <span className="ln"><span className="t-user">[~]$</span> <span className="t-cmd">rsync -a --chmod=D755,F644 --delete --exclude config.js /srv/school/frontend/ /var/www/school/</span></span>
@@ -814,7 +782,7 @@ export default function Class5() {
               <tr><th>{lang === 'en' ? 'Flag' : 'Flag'}</th><th>{lang === 'en' ? 'What it does' : 'ทำอะไร'}</th><th>{lang === 'en' ? 'Why you need it' : 'ทำไมถึงต้องใช้'}</th></tr>
               <tr>
                 <td><code>-a</code></td>
-                <td>{lang === 'en' ? 'Archive — preserves everything from source' : 'Archive — รักษาทุกอย่างจาก source'}</td>
+                <td>{lang === 'en' ? 'Archive, preserves everything from source' : 'Archive, รักษาทุกอย่างจาก source'}</td>
                 <td>{lang === 'en' ? 'Includes timestamps, symlinks, etc.' : 'รวม timestamp, symlink ฯลฯ'}</td>
               </tr>
               <tr>
@@ -825,12 +793,12 @@ export default function Class5() {
               <tr>
                 <td><code>--delete</code></td>
                 <td>{lang === 'en' ? 'Remove destination files not in source' : 'ลบไฟล์ใน destination ที่ไม่มีใน source'}</td>
-                <td>{lang === 'en' ? 'Keeps the copy clean — deleted source files go too' : 'ทำให้ copy สะอาด — ไฟล์ที่ลบจาก source ก็หายตาม'}</td>
+                <td>{lang === 'en' ? 'Keeps the copy clean, deleted source files go too' : 'ทำให้ copy สะอาด, ไฟล์ที่ลบจาก source ก็หายตาม'}</td>
               </tr>
               <tr>
                 <td><code>--exclude config.js</code></td>
                 <td>{lang === 'en' ? 'Never overwrite config.js in destination' : 'ไม่ overwrite config.js ใน destination'}</td>
-                <td>{lang === 'en' ? 'config.js has your VM-specific URL — source has a generic placeholder. Never deploy over it.' : 'config.js มี URL เฉพาะ VM ของคุณ — source มีแค่ placeholder generic ห้าม deploy ทับมัน'}</td>
+                <td>{lang === 'en' ? 'config.js has your VM-specific URL, source has a generic placeholder. Never deploy over it.' : 'config.js มี URL เฉพาะ VM ของคุณ, source มีแค่ placeholder generic ห้าม deploy ทับมัน'}</td>
               </tr>
             </tbody>
           </table>
@@ -848,11 +816,11 @@ export default function Class5() {
         <p style={{ marginTop: 8, marginBottom: 16 }} dangerouslySetInnerHTML={{ __html: t("c5_srv_p2") }}></p>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
-            <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />{lang === 'en' ? '/srv/school — NEVER use as root' : '/srv/school — ห้ามใช้เป็น root'}</h4>
-            <p style={{ fontSize: '0.8rem' }}>{lang === 'en' ? 'Contains backend/, db/ — and backend/.env has your database password. Point nginx at this and you have published your credentials to the world.' : 'ประกอบด้วย backend/, db/ — และ backend/.env มี password ฐานข้อมูลของคุณ ชี้ nginx ไปที่นี้แล้วคุณเผยแพร่ credential สู่โลก'}</p>
+            <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />{lang === 'en' ? '/srv/school, NEVER use as root' : '/srv/school, ห้ามใช้เป็น root'}</h4>
+            <p style={{ fontSize: '0.8rem' }}>{lang === 'en' ? 'Contains backend/, db/, and backend/.env has your database password. Point nginx at this and you have published your credentials to the world.' : 'ประกอบด้วย backend/, db/, และ backend/.env มี password ฐานข้อมูลของคุณ ชี้ nginx ไปที่นี้แล้วคุณเผยแพร่ credential สู่โลก'}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'rgba(16,185,129,0.35)' }}>
-            <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />{lang === 'en' ? '/var/www/school — the document root' : '/var/www/school — document root'}</h4>
+            <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />{lang === 'en' ? '/var/www/school, the document root' : '/var/www/school, document root'}</h4>
             <p style={{ fontSize: '0.8rem' }}>{lang === 'en' ? 'Only contains what was copied from /srv/school/frontend/. Just HTML, CSS, JS, config.js. Nothing secret. nginx serves exactly these files and nothing else.' : 'ประกอบด้วยเฉพาะสิ่งที่ copy มาจาก /srv/school/frontend/ แค่ HTML, CSS, JS, config.js ไม่มีอะไรลับ nginx serve ไฟล์เหล่านี้เท่านั้น'}</p>
           </div>
         </div>
@@ -860,7 +828,6 @@ export default function Class5() {
 
       {/* ── SECTION 6: QUIZ ── */}
       <section className="lesson" id="quiz">
-        <div className="section-kicker"><span className="num">06</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}</h2>
         <div id="quizContainer5">
           <Quiz5 />
@@ -869,7 +836,6 @@ export default function Class5() {
 
       {/* ── SECTION 7: CHEAT SHEET ── */}
       <section className="lesson" id="cheatsheet">
-        <div className="section-kicker"><span className="num">07</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Class 5 Cheat Sheet' : 'Cheat Sheet Class 5'}</h2>
 
         <h3 className="sub-title">{lang === 'en' ? 'Key Concepts' : 'แนวคิดหลัก'}</h3>
@@ -877,12 +843,12 @@ export default function Class5() {
           <table>
             <tbody>
               <tr><th>{lang === 'en' ? 'Concept' : 'แนวคิด'}</th><th>{lang === 'en' ? 'One-line explanation' : 'อธิบายสั้นๆ'}</th></tr>
-              <tr><td>{lang === 'en' ? 'Origin' : 'Origin'}</td><td>{lang === 'en' ? 'scheme + host + port — all three must match for "same-origin"' : 'scheme + host + port — ทั้งสามต้องตรงกันสำหรับ "same-origin"'}</td></tr>
-              <tr><td>CORS</td><td>{lang === 'en' ? 'Browser rule — script can only read responses from same origin, unless server permits' : 'กฎของ browser — script อ่าน response ได้เฉพาะจาก origin เดียวกัน ยกเว้น server อนุญาต'}</td></tr>
+              <tr><td>{lang === 'en' ? 'Origin' : 'Origin'}</td><td>{lang === 'en' ? 'scheme + host + port, all three must match for "same-origin"' : 'scheme + host + port, ทั้งสามต้องตรงกันสำหรับ "same-origin"'}</td></tr>
+              <tr><td>CORS</td><td>{lang === 'en' ? 'Browser rule, script can only read responses from same origin, unless server permits' : 'กฎของ browser, script อ่าน response ได้เฉพาะจาก origin เดียวกัน ยกเว้น server อนุญาต'}</td></tr>
               <tr><td><code>Access-Control-Allow-Origin</code></td><td>{lang === 'en' ? 'Response header the server adds to grant permission for a specific origin' : 'Response header ที่ server เพิ่มเพื่อให้อนุญาต origin เฉพาะ'}</td></tr>
-              <tr><td>{lang === 'en' ? 'Reverse proxy' : 'Reverse proxy'}</td><td>{lang === 'en' ? 'nginx receives all requests on :80, routes them by URL path — eliminates cross-origin entirely' : 'nginx รับ request ทั้งหมดที่ :80 กำหนดเส้นทางตาม URL path — ขจัด cross-origin โดยสิ้นเชิง'}</td></tr>
+              <tr><td>{lang === 'en' ? 'Reverse proxy' : 'Reverse proxy'}</td><td>{lang === 'en' ? 'nginx receives all requests on :80, routes them by URL path, eliminates cross-origin entirely' : 'nginx รับ request ทั้งหมดที่ :80 กำหนดเส้นทางตาม URL path, ขจัด cross-origin โดยสิ้นเชิง'}</td></tr>
               <tr><td><code>proxy_pass</code></td><td>{lang === 'en' ? 'Forwards request to another server internally. Trailing slash on proxy_pass strips the matched prefix.' : 'Forward request ไปยัง server อื่นภายใน Trailing slash บน proxy_pass ตัด prefix ที่ match ออก'}</td></tr>
-              <tr><td>{lang === 'en' ? 'Longest prefix wins' : 'Longest prefix wins'}</td><td>{lang === 'en' ? 'nginx location matching — /school/api/ beats /school/ for a request to /school/api/students' : 'nginx location matching — /school/api/ ชนะ /school/ สำหรับ request ไปยัง /school/api/students'}</td></tr>
+              <tr><td>{lang === 'en' ? 'Longest prefix wins' : 'Longest prefix wins'}</td><td>{lang === 'en' ? 'nginx location matching, /school/api/ beats /school/ for a request to /school/api/students' : 'nginx location matching, /school/api/ ชนะ /school/ สำหรับ request ไปยัง /school/api/students'}</td></tr>
               <tr><td><code>proxy_set_header</code></td><td>{lang === 'en' ? 'Tells the backend the real client IP and hostname — without it, everything looks like 127.0.0.1' : 'บอก backend ว่า IP และ hostname ของ client จริงคืออะไร — ถ้าไม่มี ทุกอย่างดูเหมือน 127.0.0.1'}</td></tr>
             </tbody>
           </table>
@@ -895,7 +861,7 @@ export default function Class5() {
               <tr><th>{lang === 'en' ? 'Step' : 'ขั้น'}</th><th>{lang === 'en' ? 'Question' : 'คำถาม'}</th><th>{lang === 'en' ? 'Answer' : 'คำตอบ'}</th></tr>
               <tr><td>T3</td><td>{lang === 'en' ? 'What shows where register should be?' : 'แสดงอะไรแทนที่ register?'}</td><td style={{ color: '#10b981' }}>{lang === 'en' ? 'Could not load the register: Failed to fetch' : 'Could not load the register: Failed to fetch'}</td></tr>
               <tr><td>T4</td><td>{lang === 'en' ? 'What does browser console say?' : 'Console ของ browser บอกอะไร?'}</td><td style={{ color: '#10b981', fontFamily: 'Ubuntu Mono, monospace', fontSize: '0.75rem' }}>Access to fetch at '...3035...' from origin '...8035...' has been blocked by CORS policy: No 'Access-Control-Allow-Origin'...</td></tr>
-              <tr><td>T5</td><td>{lang === 'en' ? 'curl and address bar — do they work?' : 'curl กับ address bar ทำงานไหม?'}</td><td style={{ color: '#10b981' }}>yes</td></tr>
+              <tr><td>T5</td><td>{lang === 'en' ? 'curl and address bar, do they work?' : 'curl กับ address bar ทำงานไหม?'}</td><td style={{ color: '#10b981' }}>yes</td></tr>
               <tr><td>T6</td><td>{lang === 'en' ? 'Differs / same between two addresses?' : 'ต่าง / เหมือน ระหว่างสอง address?'}</td><td style={{ color: '#10b981' }}>{lang === 'en' ? 'differs: port   same: protocol, host' : 'differs: port   same: protocol, host'}</td></tr>
               <tr><td>T7</td><td>{lang === 'en' ? 'Which header was browser looking for?' : 'Browser มองหา header อะไร?'}</td><td style={{ color: '#10b981' }}>Access-Control-Allow-Origin</td></tr>
               <tr><td>T10</td><td>{lang === 'en' ? 'After reload, does register appear?' : 'หลัง reload register ปรากฏไหม?'}</td><td style={{ color: '#10b981' }}>yes</td></tr>
@@ -904,7 +870,7 @@ export default function Class5() {
           </table>
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'The config.js URL — Two Stages' : 'URL ใน config.js — สองช่วง'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'The config.js URL, Two Stages' : 'URL ใน config.js, สองช่วง'}</h3>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
             <h4>{lang === 'en' ? 'Part 2 & 3 (before proxy)' : 'Part 2 & 3 (ก่อน proxy)'}</h4>

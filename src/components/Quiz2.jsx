@@ -22,22 +22,22 @@ const quizData = [
       },
     ],
     explain: {
-      th: "ps เฉยๆ จะแสดงเฉพาะโพรเซสที่ผูกกับ terminal ของตัวเอง เช่น bash กับ ps เอง — บนเครื่องที่มี 100+ โพรเซสคุณจะเห็นแค่ 2 ตัว! ถ้าอยากเห็นทั้งหมดต้องใช้ ps aux หรือ ps -ef",
+      th: "ps เฉยๆ จะแสดงเฉพาะโพรเซสที่ผูกกับ terminal ของตัวเอง เช่น bash กับ ps เอง, บนเครื่องที่มี 100+ โพรเซสคุณจะเห็นแค่ 2 ตัว! ถ้าอยากเห็นทั้งหมดต้องใช้ ps aux หรือ ps -ef",
       en: "Just running 'ps' only shows processes tied to your current terminal (like bash and ps itself). On a system with 100+ processes, you'll only see 2! Use 'ps aux' or 'ps -ef' to view all processes."
     }
   },
   {
     q: {
-      th: "2. รัน ./myapp & แล้ว exit ออก session — app ยังรันอยู่ไหม? (ค่า default ของ bash ทั่วไป)",
-      en: "2. Running './myapp &' and exiting the session — is app still running? (default bash behavior)"
+      th: "2. รัน ./myapp & แล้ว exit ออก session, app ยังรันอยู่ไหม? (ค่า default ของ bash ทั่วไป)",
+      en: "2. Running './myapp &' and exiting the session, is app still running? (default bash behavior)"
     },
     options: [
       {
-        t: { th: "ไม่รัน — เพราะ shell ปิด SIGHUP จะถูกส่งไปยัง child ที่เป็น background job", en: "No — when shell closes, SIGHUP is sent to background child jobs" },
+        t: { th: "ไม่รัน, เพราะ shell ปิด SIGHUP จะถูกส่งไปยัง child ที่เป็น background job", en: "No, when shell closes, SIGHUP is sent to background child jobs" },
         correct: true
       },
       {
-        t: { th: "ยังรันอยู่ — เพราะ & ทำให้เป็น background ซึ่งรอดจาก logout", en: "Yes — because & makes it background which survives logout" },
+        t: { th: "ยังรันอยู่, เพราะ & ทำให้เป็น background ซึ่งรอดจาก logout", en: "Yes, because & makes it background which survives logout" },
         correct: false
       },
       {
@@ -57,15 +57,15 @@ const quizData = [
     },
     options: [
       {
-        t: { th: "SIGKILL (9) — หยุดทันทีบังคับโดย kernel", en: "SIGKILL (9) — Instant forced kill by kernel" },
+        t: { th: "SIGKILL (9), หยุดทันทีบังคับโดย kernel", en: "SIGKILL (9), Instant forced kill by kernel" },
         correct: false
       },
       {
-        t: { th: "SIGTERM (15) — ขอให้ปิดตัวเองอย่างสุภาพ", en: "SIGTERM (15) — Politely request process termination" },
+        t: { th: "SIGTERM (15), ขอให้ปิดตัวเองอย่างสุภาพ", en: "SIGTERM (15), Politely request process termination" },
         correct: true
       },
       {
-        t: { th: "SIGHUP (1) — แจ้งว่า terminal หายไปแล้ว", en: "SIGHUP (1) — Inform that terminal is hung up" },
+        t: { th: "SIGHUP (1), แจ้งว่า terminal หายไปแล้ว", en: "SIGHUP (1), Inform that terminal is hung up" },
         correct: false
       },
     ],
@@ -97,13 +97,13 @@ const quizData = [
     options: [
       { t: { th: "เพราะ systemd มีบัค", en: "Because systemd has a bug" }, correct: false },
       {
-        t: { th: "เพราะส่ง SIGTERM ก่อน — รอให้โปรแกรมปิดตัวเองอย่างถูกต้อง แล้วค่อย SIGKILL ถ้าไม่ยอม", en: "Because it sends SIGTERM first — waiting for graceful exit before sending SIGKILL" },
+        t: { th: "เพราะส่ง SIGTERM ก่อน, รอให้โปรแกรมปิดตัวเองอย่างถูกต้อง แล้วค่อย SIGKILL ถ้าไม่ยอม", en: "Because it sends SIGTERM first, waiting for graceful exit before sending SIGKILL" },
         correct: true
       },
       { t: { th: "เพราะ server มีคนเชื่อมต่ออยู่", en: "Because external clients are still connected to the server" }, correct: false },
     ],
     explain: {
-      th: "systemd ส่ง SIGTERM ก่อน แล้วรอ 90 วินาทีเพื่อให้เซอร์วิสมีเวลาปิดตัวเองอย่างถูกต้อง (เซฟ file, ปิด connection) ถ้ายังไม่ยอม จึงใช้ SIGKILL บังคับ — นี่คือพฤติกรรมที่ถูกต้อง ไม่ใช่บัค!",
+      th: "systemd ส่ง SIGTERM ก่อน แล้วรอ 90 วินาทีเพื่อให้เซอร์วิสมีเวลาปิดตัวเองอย่างถูกต้อง (เซฟ file, ปิด connection) ถ้ายังไม่ยอม จึงใช้ SIGKILL บังคับ, นี่คือพฤติกรรมที่ถูกต้อง ไม่ใช่บัค!",
       en: "systemd sends SIGTERM first and waits up to 90 seconds for graceful cleanup (flushing files, ending active connections). If it refuses to stop, systemd falls back to SIGKILL. This is intended behavior, not a bug!"
     }
   },
@@ -124,23 +124,23 @@ const quizData = [
       { t: { th: "ทั้งสองอย่างทำสิ่งเดียวกัน", en: "Both commands perform the exact same action" }, correct: false },
     ],
     explain: {
-      th: "enable สร้าง symlink ใน multi-user.target.wants/ เพื่อบอก systemd ว่า 'บูตครั้งหน้าให้เปิดตัวนี้ด้วย' แต่ไม่ได้เปิดตอนนี้! start เปิดทำงานทันทีแต่ไม่ได้ทำให้ persistent หลัง reboot — ต้องใช้ enable --now เพื่อทำทั้งสองอย่างพร้อมกัน",
+      th: "enable สร้าง symlink ใน multi-user.target.wants/ เพื่อบอก systemd ว่า 'บูตครั้งหน้าให้เปิดตัวนี้ด้วย' แต่ไม่ได้เปิดตอนนี้! start เปิดทำงานทันทีแต่ไม่ได้ทำให้ persistent หลัง reboot, ต้องใช้ enable --now เพื่อทำทั้งสองอย่างพร้อมกัน",
       en: "enable creates a symlink in multi-user.target.wants/ telling systemd to start the service on next boot (it doesn't start it immediately). start launches it now, but isn't persistent across reboots. Use 'enable --now' for both!"
     }
   },
   {
     q: {
-      th: "7. kill process ที่ systemd ดูแลอยู่ — Main PID จะเปลี่ยนไปไหม?",
+      th: "7. kill process ที่ systemd ดูแลอยู่, Main PID จะเปลี่ยนไปไหม?",
       en: "7. If you kill a process managed by systemd, will the Main PID change?"
     },
     options: [
-      { t: { th: "ไม่เปลี่ยน — PID เดิมถูก restart", en: "No — the original PID is restarted" }, correct: false },
-      { t: { th: "เปลี่ยน — เพราะ systemd spawn process ใหม่ (PID ใหม่)", en: "Yes — because systemd spawns a NEW process with a new PID" }, correct: true },
+      { t: { th: "ไม่เปลี่ยน, PID เดิมถูก restart", en: "No, the original PID is restarted" }, correct: false },
+      { t: { th: "เปลี่ยน, เพราะ systemd spawn process ใหม่ (PID ใหม่)", en: "Yes, because systemd spawns a NEW process with a new PID" }, correct: true },
       { t: { th: "service จะหยุดทำงานเพราะ process ตาย", en: "The service stops because its process died" }, correct: false },
     ],
     explain: {
-      th: "เมื่อ process ตาย systemd จะ spawn process ใหม่ทดแทน (Restart=always) ซึ่งจะได้ PID ใหม่! นี่คือประเด็นสำคัญ: 'The service is NOT the process' — service ยังคง active แม้ process จะถูก kill",
-      en: "When the process dies, systemd spawns a new replacement process (Restart=always) with a new PID! Key takeaway: 'The service is NOT the process' — the service remains Active even if its process is killed."
+      th: "เมื่อ process ตาย systemd จะ spawn process ใหม่ทดแทน (Restart=always) ซึ่งจะได้ PID ใหม่! นี่คือประเด็นสำคัญ: 'The service is NOT the process', service ยังคง active แม้ process จะถูก kill",
+      en: "When the process dies, systemd spawns a new replacement process (Restart=always) with a new PID! Key takeaway: 'The service is NOT the process', the service remains Active even if its process is killed."
     }
   },
   {
@@ -157,7 +157,7 @@ const quizData = [
       { t: { th: "ทำให้รัน foreground โดยไม่มี SIGHUP", en: "Runs in foreground without SIGHUP" }, correct: false },
     ],
     explain: {
-      th: "nohup ทำสองอย่างแยกกัน: (1) ตั้ง SIGHUP ให้ถูก ignore — process รอดจาก logout และ (2) redirect stdout ไปที่ไฟล์ nohup.out เพราะ terminal ที่จะรับ output ไม่มีอีกแล้ว",
+      th: "nohup ทำสองอย่างแยกกัน: (1) ตั้ง SIGHUP ให้ถูก ignore, process รอดจาก logout และ (2) redirect stdout ไปที่ไฟล์ nohup.out เพราะ terminal ที่จะรับ output ไม่มีอีกแล้ว",
       en: "nohup performs two separate actions: (1) configures SIGHUP to be ignored so the process survives logout, and (2) redirects stdout output to nohup.out since the terminal target will disappear."
     }
   },

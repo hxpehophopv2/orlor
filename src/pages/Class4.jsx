@@ -1,38 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
-import {
-  Database,
-  Server,
-  Globe,
-  Shield,
-  Lock,
-  Unlock,
-  CheckCircle,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  AlertCircle,
-  Terminal as TerminalIcon,
-  Package,
-  Key,
-  FileText,
-  Zap,
-  RefreshCw,
-  Play,
-  ChevronRight,
-  ArrowRight,
-  ArrowDown,
-  Settings,
-  Eye,
-  EyeOff,
-  Link,
-  Layers,
-  Code,
-  Info,
-  Network,
-  Cpu,
-} from 'lucide-react';
+import { Database, Server, Globe, Shield, Lock, CheckCircle, CheckCircle2, XCircle, AlertTriangle, Package, Key, Zap, Play, Link, Layers, Code, Info } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import Terminal from '../components/Terminal';
 import Quiz4 from '../components/Quiz4';
@@ -54,8 +23,8 @@ const ThreeServerDiagram = () => {
       port: ':80',
       nameEn: 'Web Server (nginx)',
       nameTh: 'Web Server (nginx)',
-      descEn: 'Serves your HTML/CSS/JS files to the browser. Listens on 0.0.0.0:80 — the whole world.',
-      descTh: 'ส่งไฟล์ HTML/CSS/JS ให้ browser. Listens บน 0.0.0.0:80 — ทุกคนเข้าถึงได้',
+      descEn: 'Serves your HTML/CSS/JS files to the browser. Listens on 0.0.0.0:80, the whole world.',
+      descTh: 'ส่งไฟล์ HTML/CSS/JS ให้ browser. Listens บน 0.0.0.0:80, ทุกคนเข้าถึงได้',
       color: '#e95420',
       bg: 'rgba(233,84,32,0.12)',
       border: 'rgba(233,84,32,0.35)',
@@ -67,8 +36,8 @@ const ThreeServerDiagram = () => {
       port: ':3xxx',
       nameEn: 'Backend API (Node.js)',
       nameTh: 'Backend API (Node.js)',
-      descEn: 'Accepts student data, talks to MySQL. Listens on 0.0.0.0:3xxx — your own port number.',
-      descTh: 'รับข้อมูลนักศึกษา คุยกับ MySQL. Listens บน 0.0.0.0:3xxx — หมายเลขพอร์ตของคุณเอง',
+      descEn: 'Accepts student data, talks to MySQL. Listens on 0.0.0.0:3xxx, your own port number.',
+      descTh: 'รับข้อมูลนักศึกษา คุยกับ MySQL. Listens บน 0.0.0.0:3xxx, หมายเลขพอร์ตของคุณเอง',
       color: '#8FD3F4',
       bg: 'rgba(143,211,244,0.10)',
       border: 'rgba(143,211,244,0.3)',
@@ -80,8 +49,8 @@ const ThreeServerDiagram = () => {
       port: ':3306',
       nameEn: 'MySQL Database',
       nameTh: 'MySQL Database',
-      descEn: 'Stores data permanently. Listens on 127.0.0.1:3306 — this machine ONLY. Cannot be reached from outside.',
-      descTh: 'เก็บข้อมูลถาวร. Listens บน 127.0.0.1:3306 — เครื่องนี้เท่านั้น คนข้างนอกเข้าไม่ได้',
+      descEn: 'Stores data permanently. Listens on 127.0.0.1:3306, this machine ONLY. Cannot be reached from outside.',
+      descTh: 'เก็บข้อมูลถาวร. Listens บน 127.0.0.1:3306, เครื่องนี้เท่านั้น คนข้างนอกเข้าไม่ได้',
       color: '#10b981',
       bg: 'rgba(16,185,129,0.10)',
       border: 'rgba(16,185,129,0.3)',
@@ -158,7 +127,7 @@ const ThreeServerDiagram = () => {
                     <div className="tsdl-port" style={{ color: layer.color }}>{layer.port}</div>
                     {status !== 'ok' && (
                       <div style={{ color: sColor, fontSize: '0.7rem', fontWeight: 700, marginLeft: 'auto' }}>
-                        {status === 'down' ? '✗ DOWN' : status === 'broken' ? '⚠ BROKEN' : '⚠ PARTIAL'}
+                        {status === 'down' ? '✗ DOWN' : status === 'broken' ? 'BROKEN' : 'PARTIAL'}
                       </div>
                     )}
                   </div>
@@ -191,8 +160,8 @@ const ThreeServerDiagram = () => {
         {failedLayer && failedLayer !== 'none' && (() => {
           const msgs = {
             browser: {
-              en: 'nginx is down → visitors cannot load ANY page. The API and MySQL are still running perfectly — but nobody can reach them. First question: which of the 3 failed?',
-              th: 'nginx ดับ → visitor ไม่สามารถโหลดหน้าใดได้เลย API และ MySQL ยังทำงานปกติ — แต่ไม่มีใครเข้าถึงได้ คำถามแรก: server ไหนที่เสีย?',
+              en: 'nginx is down → visitors cannot load ANY page. The API and MySQL are still running perfectly, but nobody can reach them. First question: which of the 3 failed?',
+              th: 'nginx ดับ → visitor ไม่สามารถโหลดหน้าใดได้เลย API และ MySQL ยังทำงานปกติ, แต่ไม่มีใครเข้าถึงได้ คำถามแรก: server ไหนที่เสีย?',
             },
             api: {
               en: 'Node.js API is down → the form cannot submit, new students cannot register. nginx still serves the static page (Class 3). MySQL still holds all data. systemctl status + journalctl -u school-api.',
@@ -275,15 +244,15 @@ const LeastPrivilegeSandbox = () => {
       cmdTh: 'CREATE DATABASE hacked',
       access: { root: true, school: false, sysadmin: false },
       resultEn: { root: 'Database created ✓', school: 'ERROR 1044: Access denied for school@localhost to database hacked', sysadmin: 'ERROR 1045: Access denied' },
-      resultTh: { root: 'สร้าง Database สำเร็จ ✓', school: 'ERROR 1044: Access denied — school@localhost เข้า hacked ไม่ได้', sysadmin: 'ERROR 1045: Access denied' },
+      resultTh: { root: 'สร้าง Database สำเร็จ ✓', school: 'ERROR 1044: Access denied, school@localhost เข้า hacked ไม่ได้', sysadmin: 'ERROR 1045: Access denied' },
     },
     {
       id: 'drop_mysql',
       cmdEn: 'DROP DATABASE mysql',
       cmdTh: 'DROP DATABASE mysql',
       access: { root: true, school: false, sysadmin: false },
-      resultEn: { root: `⚠ Dropped! Server's own accounts database deleted. Total destruction.`, school: 'ERROR 1044: Access denied — cannot touch mysql database', sysadmin: 'ERROR 1045: Access denied' },
-      resultTh: { root: '⚠ ลบแล้ว! Database บัญชีของ Server ถูกลบ ความเสียหายทั้งหมด', school: 'ERROR 1044: Access denied — แตะ mysql database ไม่ได้', sysadmin: 'ERROR 1045: Access denied' },
+      resultEn: { root: `Dropped! Server's own accounts database deleted. Total destruction.`, school: 'ERROR 1044: Access denied, cannot touch mysql database', sysadmin: 'ERROR 1045: Access denied' },
+      resultTh: { root: 'ลบแล้ว! Database บัญชีของ Server ถูกลบ ความเสียหายทั้งหมด', school: 'ERROR 1044: Access denied, แตะ mysql database ไม่ได้', sysadmin: 'ERROR 1045: Access denied' },
     },
     {
       id: 'show_grants',
@@ -373,7 +342,7 @@ const LeastPrivilegeSandbox = () => {
                   <AlertTriangle style={{ width: 14, height: 14 }} />
                   {lang === 'en'
                     ? 'This is why the application user must NEVER be root. A break-in as root hands over every database on the server.'
-                    : 'นี่คือเหตุผลที่ application user ห้ามเป็น root — การบุกรุกในฐานะ root ทำให้ทุก database ในเครื่องตกเป็นของคนร้าย'}
+                    : 'นี่คือเหตุผลที่ application user ห้ามเป็น root, การบุกรุกในฐานะ root ทำให้ทุก database ในเครื่องตกเป็นของคนร้าย'}
                 </div>
               )}
             </div>
@@ -410,8 +379,8 @@ const PercentEncodingLab = () => {
   const presets = ['p@ss:w/rd', 'abc%xyz123', 'hello@world/test', 'safe123password'];
 
   const specialChars = [
-    { char: '/', effectEn: 'Ends the address. DB name becomes wrong.', effectTh: 'ตัดจบ address — database name ผิด', encoded: '%2F', danger: true },
-    { char: '%', effectEn: 'Starts an escape. Silently decodes wrong. You get Access denied with no URL error.', effectTh: 'เริ่ม escape — decode ผิดเงียบๆ ได้ Access denied โดยไม่มี URL error', encoded: '%25', danger: true },
+    { char: '/', effectEn: 'Ends the address. DB name becomes wrong.', effectTh: 'ตัดจบ address, database name ผิด', encoded: '%2F', danger: true },
+    { char: '%', effectEn: 'Starts an escape. Silently decodes wrong. You get Access denied with no URL error.', effectTh: 'เริ่ม escape, decode ผิดเงียบๆ ได้ Access denied โดยไม่มี URL error', encoded: '%25', danger: true },
     { char: '@', effectEn: 'Ends the password (usually safe in this library, but risky with others).', effectTh: 'ตัดจบ password (อาจปลอดภัยใน library นี้ แต่เสี่ยงกับ library อื่น)', encoded: '%40', danger: false },
     { char: ':', effectEn: 'Ends the username (usually safe in this library, splits at first : in password).', effectTh: 'ตัดจบ username (อาจปลอดภัยใน library นี้)', encoded: '%3A', danger: false },
   ];
@@ -492,8 +461,8 @@ const PercentEncodingLab = () => {
               <div className="pel-warning">
                 <AlertTriangle style={{ width: 14, height: 14, flexShrink: 0, color: '#f59e0b' }} />
                 <span>{lang === 'en'
-                  ? 'Encode ONCE. If you encode an already-encoded password, %40 becomes %2540 — a wrong password, no error message that says so.'
-                  : 'Encode แค่ครั้งเดียว! ถ้า encode ซ้ำ %40 จะกลายเป็น %2540 — password ผิด แต่ไม่มี error บอก ได้แค่ Access denied'}</span>
+                  ? 'Encode ONCE. If you encode an already-encoded password, %40 becomes %2540, a wrong password, no error message that says so.'
+                  : 'Encode แค่ครั้งเดียว! ถ้า encode ซ้ำ %40 จะกลายเป็น %2540, password ผิด แต่ไม่มี error บอก ได้แค่ Access denied'}</span>
               </div>
             </div>
           )}
@@ -554,35 +523,20 @@ const Class4 = React.memo(() => {
 
       {/* ── HERO ── */}
       <div className="hero">
-        <span className="eyebrow-badge">Class 4 · Deploy Backend and DBMS</span>
         <h1>
           {lang === 'en'
-            ? 'A Database Is a Server — Not a File Your App Opens'
-            : 'Database คือ Server — ไม่ใช่ไฟล์ที่ app เปิด'}
+            ? 'A Database Is a Server, Not a File Your App Opens'
+            : 'Database คือ Server, ไม่ใช่ไฟล์ที่ app เปิด'}
         </h1>
-        <p className="lede">
-          {lang === 'en'
-            ? 'Today you add memory. Class 3 gave you a web page. This class gives it the ability to remember. And what gets remembered outlives the program that accepted it.'
-            : 'วันนี้คุณเพิ่ม "ความทรงจำ" ให้กับระบบ Class 3 ให้เว็บเพจ Class นี้ให้ความสามารถในการจดจำ และสิ่งที่ถูกจดจำจะอยู่ยาวนานกว่าโปรแกรมที่รับมัน'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#architecture"><Layers style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'Architecture' : 'Architecture'}</a>
-          <a className="hero-chip" href="#database"><Database style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'MySQL Setup' : 'ติดตั้ง MySQL'}</a>
-          <a className="hero-chip" href="#privilege"><Shield style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'Least Privilege' : 'Least Privilege'}</a>
-          <a className="hero-chip" href="#app"><Server style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'Node.js App' : 'Node.js App'}</a>
-          <a className="hero-chip" href="#service"><Settings style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'systemd Service' : 'systemd Service'}</a>
-          <a className="hero-chip" href="#quiz"><CheckCircle style={{ width: 14, height: 14 }} /> {lang === 'en' ? 'Self-Test' : 'ทดสอบตัวเอง'}</a>
-        </div>
       </div>
 
       {/* ── SECTION 0: COURSE MAP ── */}
       <section className="lesson" id="intro">
-        <div className="section-kicker"><span className="num">00</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Where Are We?' : 'เราอยู่ตรงไหนในวิชานี้?'}</h2>
         <p>
           {lang === 'en'
-            ? 'Class 3 gave you a web server that hands out files. Today you add the program that accepts input, and the database that stores it permanently. Nothing today is a new idea — it is Class 1\'s packages and Class 2\'s services, pointed at something real.'
-            : 'Class 3 ให้เว็บเซิร์ฟเวอร์ที่ส่งไฟล์ วันนี้คุณเพิ่มโปรแกรมที่รับ input และ database ที่เก็บข้อมูลถาวร ไม่มีอะไรที่เป็นแนวคิดใหม่ — มันคือ Package ของ Class 1 และ Service ของ Class 2 แต่ใช้กับสิ่งที่จริงจัง'}
+            ? 'Class 3 gave you a web server that hands out files. Today you add the program that accepts input, and the database that stores it permanently. Nothing today is a new idea, it is Class 1\'s packages and Class 2\'s services, pointed at something real.'
+            : 'Class 3 ให้เว็บเซิร์ฟเวอร์ที่ส่งไฟล์ วันนี้คุณเพิ่มโปรแกรมที่รับ input และ database ที่เก็บข้อมูลถาวร ไม่มีอะไรที่เป็นแนวคิดใหม่, มันคือ Package ของ Class 1 และ Service ของ Class 2 แต่ใช้กับสิ่งที่จริงจัง'}
         </p>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(5,1fr)' }}>
           {[
@@ -606,7 +560,6 @@ const Class4 = React.memo(() => {
 
       {/* ── SECTION 1: ARCHITECTURE ── */}
       <section className="lesson" id="architecture">
-        <div className="section-kicker"><span className="num">01</span><span className="line"></span></div>
         <h2 className="section-title">
           {lang === 'en' ? 'Three Servers on One Machine' : '3 Server บนเครื่องเดียว'}
         </h2>
@@ -631,7 +584,7 @@ const Class4 = React.memo(() => {
             : ' คำถามแรกในทุกความล้มเหลวคือ: ตัวไหนในสาม?'}
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'The Address Column — Who Can Reach What' : 'คอลัมน์ Address — ใครเข้าถึงอะไรได้'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'The Address Column, Who Can Reach What' : 'คอลัมน์ Address, ใครเข้าถึงอะไรได้'}</h3>
         <p>
           {lang === 'en'
             ? 'Run `ss -tln` and you see two kinds of addresses. This one column decides everything about who can connect.'
@@ -649,27 +602,26 @@ const Class4 = React.memo(() => {
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card">
             <h4><Globe style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#e95420' }} />0.0.0.0</h4>
-            <p>{lang === 'en' ? 'Every network address this machine has — including the one the internet reaches. Needs a firewall rule to let traffic in.' : <>ทุก network address ที่เครื่องนี้มี — รวมถึง address ที่อินเทอร์เน็ตเข้าถึงได้ ต้องมี <span className="term" data-def="กฎของ Firewall ที่กำหนดว่าอนุญาตหรือปฏิเสธ traffic แบบใด (เช่น เปิดพอร์ต 80)">firewall rule</span></>}</p>
+            <p>{lang === 'en' ? 'Every network address this machine has, including the one the internet reaches. Needs a firewall rule to let traffic in.' : <>ทุก network address ที่เครื่องนี้มี, รวมถึง address ที่อินเทอร์เน็ตเข้าถึงได้ ต้องมี <span className="term" data-def="กฎของ Firewall ที่กำหนดว่าอนุญาตหรือปฏิเสธ traffic แบบใด (เช่น เปิดพอร์ต 80)">firewall rule</span></>}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'rgba(16,185,129,0.35)' }}>
             <h4><Lock style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />127.0.0.1</h4>
-            <p>{lang === 'en' ? 'Loopback only — this machine and nothing else. Packets NEVER touch a network card. No firewall rule needed. MySQL is here by default for security.' : <><span className="term" data-def="127.0.0.1 หรือ localhost เครือข่ายจำลองที่ใช้สื่อสารกันเองภายในเครื่อง">Loopback</span> เท่านั้น — เครื่องนี้และไม่มีอะไรอื่น Packet ไม่แตะ <span className="term" data-def="อุปกรณ์ที่ใช้เชื่อมต่อคอมพิวเตอร์เข้ากับเครือข่ายภายนอก">network card</span> เลย ไม่ต้องมี firewall rule MySQL อยู่ที่นี่ by default เพื่อความปลอดภัย</>}</p>
+            <p>{lang === 'en' ? 'Loopback only, this machine and nothing else. Packets NEVER touch a network card. No firewall rule needed. MySQL is here by default for security.' : <><span className="term" data-def="127.0.0.1 หรือ localhost เครือข่ายจำลองที่ใช้สื่อสารกันเองภายในเครื่อง">Loopback</span> เท่านั้น, เครื่องนี้และไม่มีอะไรอื่น Packet ไม่แตะ <span className="term" data-def="อุปกรณ์ที่ใช้เชื่อมต่อคอมพิวเตอร์เข้ากับเครือข่ายภายนอก">network card</span> เลย ไม่ต้องมี firewall rule MySQL อยู่ที่นี่ by default เพื่อความปลอดภัย</>}</p>
           </div>
         </div>
 
-        <div className="callout" style={{ borderLeft: '4px solid #ef4444' }}>
+        <div className="callout warn">
           <strong><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 6, color: '#ef4444' }} />{lang === 'en' ? 'Never open port 3306 in UFW.' : 'ห้ามเปิด port 3306 ใน UFW เด็ดขาด'}</strong>
           {lang === 'en'
-            ? ' MySQL binds to 127.0.0.1 — by design. If you need MySQL Workbench access from your laptop, connect via an SSH tunnel, not by punching a hole in the firewall. A senior student once opened port 3306 to use Workbench during their final project demo. The professor asked why. There was no good answer.'
-            : ' MySQL bind กับ 127.0.0.1 — โดยตั้งใจ ถ้าคุณต้องการใช้ MySQL Workbench จากแล็ปท็อป ให้เชื่อมต่อผ่าน SSH tunnel ไม่ใช่เจาะรู firewall นักศึกษารุ่นพี่เคยเปิด port 3306 เพื่อใช้ Workbench ตอนสาธิตโปรเจกต์จบ อาจารย์ถามว่าเปิดไว้ทำไม ไม่มีคำตอบที่ดี'}
+            ? ' MySQL binds to 127.0.0.1, by design. If you need MySQL Workbench access from your laptop, connect via an SSH tunnel, not by punching a hole in the firewall. A senior student once opened port 3306 to use Workbench during their final project demo. The professor asked why. There was no good answer.'
+            : ' MySQL bind กับ 127.0.0.1, โดยตั้งใจ ถ้าคุณต้องการใช้ MySQL Workbench จากแล็ปท็อป ให้เชื่อมต่อผ่าน SSH tunnel ไม่ใช่เจาะรู firewall นักศึกษารุ่นพี่เคยเปิด port 3306 เพื่อใช้ Workbench ตอนสาธิตโปรเจกต์จบ อาจารย์ถามว่าเปิดไว้ทำไม ไม่มีคำตอบที่ดี'}
         </div>
       </section>
 
       {/* ── SECTION 2: DATABASE SETUP ── */}
       <section className="lesson" id="database">
-        <div className="section-kicker"><span className="num">02</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'MySQL — Installing a Separate Server' : 'MySQL — ติดตั้ง Server แยกต่างหาก'}
+          {lang === 'en' ? 'MySQL, Installing a Separate Server' : 'MySQL, ติดตั้ง Server แยกต่างหาก'}
         </h2>
         <p>
           {lang === 'en'
@@ -705,25 +657,24 @@ const Class4 = React.memo(() => {
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card">
             <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />sudo mysql</h4>
-            <p>{lang === 'en' ? 'Works with no password. You\'re root on Linux, MySQL trusts that. This is the unix_socket auth plugin — OS identity IS the credential.' : <>ทำงานได้โดยไม่ต้องใช้ password เพราะคุณเป็น root บน Linux MySQL เชื่อถือนั้น นี่คือ <span className="term" data-def="ปลั๊กอินตรวจสอบสิทธิ์ของ MySQL ที่ใช้ตัวตนระดับ OS แทนรหัสผ่าน">unix_socket auth plugin</span> — ตัวตนของ OS คือ credential</>}</p>
+            <p>{lang === 'en' ? 'Works with no password. You\'re root on Linux, MySQL trusts that. This is the unix_socket auth plugin, OS identity IS the credential.' : <>ทำงานได้โดยไม่ต้องใช้ password เพราะคุณเป็น root บน Linux MySQL เชื่อถือนั้น นี่คือ <span className="term" data-def="ปลั๊กอินตรวจสอบสิทธิ์ของ MySQL ที่ใช้ตัวตนระดับ OS แทนรหัสผ่าน">unix_socket auth plugin</span>, ตัวตนของ OS คือ credential</>}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
             <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />mysql (no sudo)</h4>
-            <p>{lang === 'en' ? 'ERROR 1045 — "sysadmin" is not a MySQL user. This is WHY your app needs its own MySQL user with a real password.' : 'ERROR 1045 — "sysadmin" ไม่ใช่ MySQL user นั่นคือเหตุผลที่ app ของคุณต้องมี MySQL user ของตัวเองพร้อม password จริงๆ'}</p>
+            <p>{lang === 'en' ? 'ERROR 1045, "sysadmin" is not a MySQL user. This is WHY your app needs its own MySQL user with a real password.' : 'ERROR 1045, "sysadmin" ไม่ใช่ MySQL user นั่นคือเหตุผลที่ app ของคุณต้องมี MySQL user ของตัวเองพร้อม password จริงๆ'}</p>
           </div>
         </div>
       </section>
 
       {/* ── SECTION 3: LEAST PRIVILEGE ── */}
       <section className="lesson" id="privilege">
-        <div className="section-kicker"><span className="num">03</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'One User, One Database — Least Privilege' : 'หนึ่ง User หนึ่ง Database — Least Privilege'}
+          {lang === 'en' ? 'One User, One Database, Least Privilege' : 'หนึ่ง User หนึ่ง Database, Least Privilege'}
         </h2>
         <p>
           {lang === 'en'
-            ? 'This is not politeness. An application that can only touch its own data cannot destroy anything else when it is wrong — or when somebody else is driving it.'
-            : 'นี่ไม่ใช่แค่ความสุภาพ Application ที่สัมผัสได้เฉพาะข้อมูลของตัวเองไม่สามารถทำลายสิ่งอื่นได้ แม้จะมีข้อผิดพลาด — หรือเมื่อมีคนอื่นควบคุมมัน'}
+            ? 'This is not politeness. An application that can only touch its own data cannot destroy anything else when it is wrong, or when somebody else is driving it.'
+            : 'นี่ไม่ใช่แค่ความสุภาพ Application ที่สัมผัสได้เฉพาะข้อมูลของตัวเองไม่สามารถทำลายสิ่งอื่นได้ แม้จะมีข้อผิดพลาด, หรือเมื่อมีคนอื่นควบคุมมัน'}
         </p>
 
         <div className="callout tip">
@@ -762,8 +713,8 @@ const Class4 = React.memo(() => {
         <h3 className="sub-title">{lang === 'en' ? 'Storing the Credential Safely' : 'เก็บ Credential อย่างปลอดภัย'}</h3>
         <p>
           {lang === 'en'
-            ? 'The generated password goes into exactly one file. Mode 600 BEFORE you write the password — not after.'
-            : 'Password ที่ generate ออกมาไปอยู่ในไฟล์เดียวเท่านั้น ตั้ง mode 600 ก่อนเขียน password — ไม่ใช่หลัง'}
+            ? 'The generated password goes into exactly one file. Mode 600 BEFORE you write the password, not after.'
+            : 'Password ที่ generate ออกมาไปอยู่ในไฟล์เดียวเท่านั้น ตั้ง mode 600 ก่อนเขียน password, ไม่ใช่หลัง'}
         </p>
         <Terminal title="sysadmin@lvm68001">
           <span className="ln"><span className="t-user">[~]$</span> <span className="t-cmd">install -m 600 /dev/null /srv/school/db/school.env</span></span>
@@ -781,8 +732,8 @@ const Class4 = React.memo(() => {
         <div className="callout warn">
           <AlertTriangle style={{ width: 16, height: 16 }} />
           {lang === 'en'
-            ? 'Two files because they are two different jobs. schema.sql = the SHAPE (table structure). seed.sql = the CONTENTS (initial rows). seed.sql starts with a DELETE — safe now, dangerous on a live database.'
-            : 'สองไฟล์เพราะคนละหน้าที่ schema.sql = รูปแบบ (โครงสร้างตาราง). seed.sql = เนื้อหา (แถวเริ่มต้น). seed.sql เริ่มด้วย DELETE — ปลอดภัยตอนนี้ อันตรายบน database จริง'}
+            ? 'Two files because they are two different jobs. schema.sql = the SHAPE (table structure). seed.sql = the CONTENTS (initial rows). seed.sql starts with a DELETE, safe now, dangerous on a live database.'
+            : 'สองไฟล์เพราะคนละหน้าที่ schema.sql = รูปแบบ (โครงสร้างตาราง). seed.sql = เนื้อหา (แถวเริ่มต้น). seed.sql เริ่มด้วย DELETE, ปลอดภัยตอนนี้ อันตรายบน database จริง'}
         </div>
         <Terminal title="sysadmin@lvm68001">
           <span className="ln"><span className="t-user">[~]$</span> <span className="t-cmd">set -a; . /srv/school/db/school.env; set +a</span></span>
@@ -800,21 +751,20 @@ const Class4 = React.memo(() => {
 
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)', marginTop: 16 }}>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
-            <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />{lang === 'en' ? 'schema.sql — NOT idempotent' : 'schema.sql — ไม่ใช่ idempotent'}</h4>
-            <p>{lang === 'en' ? 'Run it twice and it errors: "Table students already exists." It creates structure — it cannot create what already exists. If you need to re-run it, you must DROP the table first.' : 'รันซ้ำแล้วจะ error: "Table students already exists." มันสร้างโครงสร้าง — สร้างสิ่งที่มีอยู่แล้วไม่ได้ ถ้าจะรันซ้ำต้อง DROP table ก่อน'}</p>
+            <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />{lang === 'en' ? 'schema.sql, NOT idempotent' : 'schema.sql, ไม่ใช่ idempotent'}</h4>
+            <p>{lang === 'en' ? 'Run it twice and it errors: "Table students already exists." It creates structure, it cannot create what already exists. If you need to re-run it, you must DROP the table first.' : 'รันซ้ำแล้วจะ error: "Table students already exists." มันสร้างโครงสร้าง, สร้างสิ่งที่มีอยู่แล้วไม่ได้ ถ้าจะรันซ้ำต้อง DROP table ก่อน'}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'rgba(16,185,129,0.35)' }}>
-            <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />{lang === 'en' ? 'seed.sql — idempotent' : 'seed.sql — เป็น idempotent'}</h4>
-            <p>{lang === 'en' ? 'Starts with DELETE FROM students — wipes and re-inserts every time. Run it 10 times, you always end up with the same known state. Safe to re-run; dangerous on a real production database that has real data.' : 'เริ่มต้นด้วย DELETE FROM students — ล้างและแทรกใหม่ทุกครั้ง รัน 10 รอบก็ได้ state เดิมเสมอ รันซ้ำได้ปลอดภัย แต่อันตรายบน database จริงที่มีข้อมูลจริง'}</p>
+            <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />{lang === 'en' ? 'seed.sql, idempotent' : 'seed.sql, เป็น idempotent'}</h4>
+            <p>{lang === 'en' ? 'Starts with DELETE FROM students, wipes and re-inserts every time. Run it 10 times, you always end up with the same known state. Safe to re-run; dangerous on a real production database that has real data.' : 'เริ่มต้นด้วย DELETE FROM students, ล้างและแทรกใหม่ทุกครั้ง รัน 10 รอบก็ได้ state เดิมเสมอ รันซ้ำได้ปลอดภัย แต่อันตรายบน database จริงที่มีข้อมูลจริง'}</p>
           </div>
         </div>
       </section>
 
       {/* ── SECTION 4: APPLICATION SETUP ── */}
       <section className="lesson" id="app">
-        <div className="section-kicker"><span className="num">04</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'The Application — Dependencies, Config, and Schema Check' : 'Application — Dependencies, Config, และการตรวจสอบ Schema'}
+          {lang === 'en' ? 'The Application, Dependencies, Config, and Schema Check' : 'Application, Dependencies, Config, และการตรวจสอบ Schema'}
         </h2>
         <p>
           {lang === 'en'
@@ -825,13 +775,13 @@ const Class4 = React.memo(() => {
         <div className="callout">
           <strong>{lang === 'en' ? 'The /health endpoint pattern:' : 'Pattern ของ /health endpoint:'}</strong>
           {lang === 'en'
-            ? ' How do you know your server is alive? Add one endpoint — GET /health — that requires no database. If it responds, the process is running. If it times out, the process is dead. This is the one endpoint you can always call, even when the database is down. Every other endpoint that touches the DB will return 500 (Internal Server Error) until the database comes back.'
-            : ' คุณรู้ได้ยังไงว่า server ยังมีชีวิตอยู่? เพิ่มหนึ่ง endpoint — GET /health — ที่ไม่ต้องใช้ database ถ้ามันตอบ แปลว่า process ยังรันอยู่ ถ้า timeout แปลว่า process ตายแล้ว นี่คือ endpoint เดียวที่เรียกได้เสมอ แม้ database จะล่ม ส่วน endpoint อื่นที่แตะ DB จะคืน 500 (Internal Server Error) จนกว่า database จะกลับมา'}
+            ? ' How do you know your server is alive? Add one endpoint, GET /health, that requires no database. If it responds, the process is running. If it times out, the process is dead. This is the one endpoint you can always call, even when the database is down. Every other endpoint that touches the DB will return 500 (Internal Server Error) until the database comes back.'
+            : ' คุณรู้ได้ยังไงว่า server ยังมีชีวิตอยู่? เพิ่มหนึ่ง endpoint, GET /health, ที่ไม่ต้องใช้ database ถ้ามันตอบ แปลว่า process ยังรันอยู่ ถ้า timeout แปลว่า process ตายแล้ว นี่คือ endpoint เดียวที่เรียกได้เสมอ แม้ database จะล่ม ส่วน endpoint อื่นที่แตะ DB จะคืน 500 (Internal Server Error) จนกว่า database จะกลับมา'}
         </div>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(3,1fr)', marginBottom: 24 }}>
           {[{ code: '200', label: lang === 'en' ? 'GET /health' : 'GET /health', desc: lang === 'en' ? 'Process alive, no DB needed' : 'Process มีชีวิต ไม่ต้องใช้ DB', color: '#10b981' },
-            { code: '500', label: lang === 'en' ? 'GET /students' : 'GET /students', desc: lang === 'en' ? 'DB is down — internal error' : 'DB ล่ม — internal error', color: '#ef4444' },
-            { code: '503', label: lang === 'en' ? 'GET /students' : 'GET /students', desc: lang === 'en' ? 'DB overloaded — bad gateway' : 'DB รับไม่ไหว — bad gateway', color: '#f59e0b' },
+            { code: '500', label: lang === 'en' ? 'GET /students' : 'GET /students', desc: lang === 'en' ? 'DB is down, internal error' : 'DB ล่ม, internal error', color: '#ef4444' },
+            { code: '503', label: lang === 'en' ? 'GET /students' : 'GET /students', desc: lang === 'en' ? 'DB overloaded, bad gateway' : 'DB รับไม่ไหว, bad gateway', color: '#f59e0b' },
           ].map(item => (
             <div key={item.code + item.label} className="compare-card" style={{ borderColor: `${item.color}55`, textAlign: 'center' }}>
               <div style={{ fontSize: '1.6rem', fontWeight: 700, color: item.color, fontFamily: 'Ubuntu Mono, monospace' }}>{item.code}</div>
@@ -841,7 +791,7 @@ const Class4 = React.memo(() => {
           ))}
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'npm ci vs npm install — A Critical Difference' : 'npm ci vs npm install — ความแตกต่างที่สำคัญมาก'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'npm ci vs npm install, A Critical Difference' : 'npm ci vs npm install, ความแตกต่างที่สำคัญมาก'}</h3>
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
             <h4><Package style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />{<span className="term" data-def="ติดตั้ง packages ตาม package.json (อาจได้เวอร์ชันใหม่กว่าที่เคยใช้ตอนทดสอบ)">npm install</span>}</h4>
@@ -863,11 +813,11 @@ const Class4 = React.memo(() => {
           <span className="ln t-comment"> ↑ This is why package-lock.json is committed alongside the code</span>
         </Terminal>
 
-        <h3 className="sub-title">{lang === 'en' ? 'The .env File — One Nasty Trap' : 'ไฟล์ .env — กับดักที่แสบที่สุด'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'The .env File, One Nasty Trap' : 'ไฟล์ .env, กับดักที่แสบที่สุด'}</h3>
         <p>
           {lang === 'en'
-            ? 'Two programs read this file and they do NOT agree about variable expansion. This is one of the nastiest bugs in deployment — it works every way you test it, and fails the one way the app is actually run.'
-            : 'สองโปรแกรมอ่านไฟล์นี้และ ไม่เห็นด้วยกัน เรื่อง variable expansion นี่คือ bug ที่แสบที่สุดใน deployment — ทำงานได้ทุกวิธีที่คุณทดสอบ และล้มเหลวในวิธีเดียวที่ app รันจริงๆ'}
+            ? 'Two programs read this file and they do NOT agree about variable expansion. This is one of the nastiest bugs in deployment, it works every way you test it, and fails the one way the app is actually run.'
+            : 'สองโปรแกรมอ่านไฟล์นี้และ ไม่เห็นด้วยกัน เรื่อง variable expansion นี่คือ bug ที่แสบที่สุดใน deployment, ทำงานได้ทุกวิธีที่คุณทดสอบ และล้มเหลวในวิธีเดียวที่ app รันจริงๆ'}
         </p>
         <div className="tbl-wrap">
           <table>
@@ -875,11 +825,11 @@ const Class4 = React.memo(() => {
               <tr><th>{lang === 'en' ? 'Who reads .env' : 'ใครอ่าน .env'}</th><th>{lang === 'en' ? 'Expands ${VAR}?' : 'Expand ${VAR} ไหม?'}</th></tr>
               <tr>
                 <td>Prisma CLI (<code>npx prisma ...</code>)</td>
-                <td style={{ color: '#10b981' }}>{lang === 'en' ? 'YES — expands ${SCHOOL_PASSWORD}' : 'ใช่ — expand ${SCHOOL_PASSWORD} ได้'}</td>
+                <td style={{ color: '#10b981' }}>{lang === 'en' ? 'YES, expands ${SCHOOL_PASSWORD}' : 'ใช่, expand ${SCHOOL_PASSWORD} ได้'}</td>
               </tr>
               <tr>
                 <td>systemd (<code>EnvironmentFile=</code>)</td>
-                <td style={{ color: '#ef4444' }}>{lang === 'en' ? 'NO — passes literal "${SCHOOL_PASSWORD}" to the app' : 'ไม่ — ส่งตัวอักษร "${SCHOOL_PASSWORD}" ให้ app ตรงๆ'}</td>
+                <td style={{ color: '#ef4444' }}>{lang === 'en' ? 'NO, passes literal "${SCHOOL_PASSWORD}" to the app' : 'ไม่, ส่งตัวอักษร "${SCHOOL_PASSWORD}" ให้ app ตรงๆ'}</td>
               </tr>
             </tbody>
           </table>
@@ -892,20 +842,20 @@ const Class4 = React.memo(() => {
             : ' DATABASE_URL="mysql://school:${SCHOOL_PASSWORD}@..." → ใช้ได้กับ Prisma CLI แต่ FAIL เมื่อ systemd รัน app'}
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'URL Percent-Encoding — The Character That Breaks 1 in 5' : 'URL Percent-Encoding — ตัวอักษรที่ทำลาย 1 ใน 5'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'URL Percent-Encoding, The Character That Breaks 1 in 5' : 'URL Percent-Encoding, ตัวอักษรที่ทำลาย 1 ใน 5'}</h3>
         <p>
           {lang === 'en'
-            ? 'Your password sits inside a URL. URLs have grammar — some characters end the host, end the password, or start escape sequences. A generated password has a 1-in-5 chance of containing a `/` that silently breaks it.'
-            : 'Password ของคุณอยู่ข้างใน URL และ URL มีไวยากรณ์ — ตัวอักษรบางตัวจบ host จบ password หรือเริ่ม escape sequence password แบบสุ่มมีโอกาส 1 ใน 5 ที่จะมี `/` ที่ทำลายมันเงียบๆ'}
+            ? 'Your password sits inside a URL. URLs have grammar, some characters end the host, end the password, or start escape sequences. A generated password has a 1-in-5 chance of containing a `/` that silently breaks it.'
+            : 'Password ของคุณอยู่ข้างใน URL และ URL มีไวยากรณ์, ตัวอักษรบางตัวจบ host จบ password หรือเริ่ม escape sequence password แบบสุ่มมีโอกาส 1 ใน 5 ที่จะมี `/` ที่ทำลายมันเงียบๆ'}
         </p>
         <PercentEncodingLab />
         <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(2,1fr)', marginTop: 16 }}>
           <div className="compare-card" style={{ borderColor: 'rgba(239,68,68,0.35)' }}>
-            <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />{lang === 'en' ? 'Wrong — always' : 'ผิด — ทุกครั้ง'}</h4>
+            <h4><XCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#ef4444' }} />{lang === 'en' ? 'Wrong, always' : 'ผิด, ทุกครั้ง'}</h4>
             <pre style={{ fontSize: '0.72rem', color: '#f87171', background: 'rgba(0,0,0,0.2)', padding: '6px 10px', borderRadius: 6, margin: 0 }}>DATABASE_URL="mysql://school:p@ss:w/rd@127.0.0.1:3306/school"</pre>
           </div>
           <div className="compare-card" style={{ borderColor: 'rgba(16,185,129,0.35)' }}>
-            <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />{lang === 'en' ? 'Correct — always' : 'ถูก — ทุกครั้ง'}</h4>
+            <h4><CheckCircle style={{ width: 14, height: 14, display: 'inline', marginRight: 4, color: '#10b981' }} />{lang === 'en' ? 'Correct, always' : 'ถูก, ทุกครั้ง'}</h4>
             <pre style={{ fontSize: '0.72rem', color: '#a7f3d0', background: 'rgba(0,0,0,0.2)', padding: '6px 10px', borderRadius: 6, margin: 0 }}>DATABASE_URL="mysql://school:p%40ss%3Aw%2Frd@127.0.0.1:3306/school"</pre>
           </div>
         </div>
@@ -915,8 +865,8 @@ const Class4 = React.memo(() => {
           <AlertTriangle style={{ width: 16, height: 16 }} />
           <strong>{lang === 'en' ? 'DO NOT run `npx prisma migrate dev` in deployment.' : 'อย่ารัน `npx prisma migrate dev` ใน deployment'}</strong>
           {lang === 'en'
-            ? ' That\'s a DEVELOPER\'s command — it tries to create a shadow database, which your least-privilege user cannot do (correctly). Use migrate diff instead.'
-            : ' นั่นคือคำสั่งของ DEVELOPER — มันพยายามสร้าง shadow database ซึ่ง user ที่มีสิทธิ์น้อยของคุณทำไม่ได้ (ถูกต้องแล้ว) ใช้ migrate diff แทน'}
+            ? ' That\'s a DEVELOPER\'s command, it tries to create a shadow database, which your least-privilege user cannot do (correctly). Use migrate diff instead.'
+            : ' นั่นคือคำสั่งของ DEVELOPER, มันพยายามสร้าง shadow database ซึ่ง user ที่มีสิทธิ์น้อยของคุณทำไม่ได้ (ถูกต้องแล้ว) ใช้ migrate diff แทน'}
         </div>
         <Terminal title="sysadmin@lvm68001">
           <span className="ln"><span className="t-user">[~]$</span> <span className="t-cmd">npx prisma migrate dev --name init</span></span>
@@ -940,14 +890,13 @@ const Class4 = React.memo(() => {
 
       {/* ── SECTION 5: SYSTEMD SERVICE ── */}
       <section className="lesson" id="service">
-        <div className="section-kicker"><span className="num">05</span><span className="line"></span></div>
         <h2 className="section-title">
-          {lang === 'en' ? 'Run It as a Service — Same as Class 2' : 'รันเป็น Service — เหมือน Class 2'}
+          {lang === 'en' ? 'Run It as a Service, Same as Class 2' : 'รันเป็น Service, เหมือน Class 2'}
         </h2>
         <p>
           {lang === 'en'
-            ? 'This is Class 2\'s heartbeat service again, except the thing you hand to systemd is a real application with a database. The mechanism does not grow with the program — you write this unit the same way.'
-            : 'นี่คือ heartbeat service ของ Class 2 อีกครั้ง ยกเว้นว่าสิ่งที่คุณส่งให้ systemd คือ application จริงที่มี database อยู่ กลไกไม่ได้ขยายตามโปรแกรม — คุณเขียน unit นี้แบบเดิม'}
+            ? 'This is Class 2\'s heartbeat service again, except the thing you hand to systemd is a real application with a database. The mechanism does not grow with the program, you write this unit the same way.'
+            : 'นี่คือ heartbeat service ของ Class 2 อีกครั้ง ยกเว้นว่าสิ่งที่คุณส่งให้ systemd คือ application จริงที่มี database อยู่ กลไกไม่ได้ขยายตามโปรแกรม, คุณเขียน unit นี้แบบเดิม'}
         </p>
 
         <div className="tbl-wrap">
@@ -1020,7 +969,7 @@ const Class4 = React.memo(() => {
         </Terminal>
 
         <div className="callout">
-          <strong>{lang === 'en' ? 'HTTP status codes — whose problem is it?' : 'HTTP status codes — ปัญหาของใคร?'}</strong>
+          <strong>{lang === 'en' ? 'HTTP status codes, whose problem is it?' : 'HTTP status codes, ปัญหาของใคร?'}</strong>
           <div className="tbl-wrap" style={{ marginTop: 10 }}>
             <table>
               <tbody>
@@ -1033,7 +982,7 @@ const Class4 = React.memo(() => {
           </div>
         </div>
 
-        <h3 className="sub-title">{lang === 'en' ? 'Open the Firewall — Your Port Number' : 'เปิด Firewall — หมายเลขพอร์ตของคุณ'}</h3>
+        <h3 className="sub-title">{lang === 'en' ? 'Open the Firewall, Your Port Number' : 'เปิด Firewall, หมายเลขพอร์ตของคุณ'}</h3>
         <p>
           {lang === 'en'
             ? 'Your API is listening, but nobody outside can reach it yet. Same situation as Class 3 Part 3. Your port = 3 + last 3 digits of your VM name. lvm68042 → port 3042.'
@@ -1051,14 +1000,12 @@ const Class4 = React.memo(() => {
 
       {/* ── SECTION 6: QUIZ ── */}
       <section className="lesson" id="quiz">
-        <div className="section-kicker"><span className="num">06</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}</h2>
         <div id="quizContainer4"></div>
       </section>
 
       {/* ── SECTION 7: CHEATSHEET ── */}
       <section className="lesson" id="cheatsheet">
-        <div className="section-kicker"><span className="num">07</span><span className="line"></span></div>
         <h2 className="section-title">{lang === 'en' ? 'Class 4 Cheat Sheet' : 'Cheat Sheet Class 4'}</h2>
         <div className="cheat-grid">
           <div className="cheat-card">

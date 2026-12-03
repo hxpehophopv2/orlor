@@ -12,13 +12,8 @@ export default function INT191_Class7() {
   const { currentLang } = useI18n();
   const en = currentLang === 'en';
   const t = (a, b) => rich(en ? a : b, en);
-  const { title, lede, sections } = INT191[7];
-  const head = (i) => (
-    <>
-      <div className="section-kicker"><span className="num">{String(i + 1).padStart(2, '0')}</span><span className="line"></span></div>
-      <h2 className="section-title">{sections[i][1]}</h2>
-    </>
-  );
+  const { title, sections } = INT191[7];
+  const head = (i) => <h2 className="section-title">{sections[i][1]}</h2>;
 
   const recap = [
     ['Strong entity', 'A table with its simple attributes.', 'ตารางพร้อม simple attribute', '', ''],
@@ -36,12 +31,7 @@ export default function INT191_Class7() {
   return (
     <main className="int191-theme">
       <div className="hero">
-        <span className="eyebrow-badge">INT191 · Relational Database Concepts and Design</span>
         <h1>{title}</h1>
-        <p className="lede">{en ? lede[0] : lede[1]}</p>
-        <div className="hero-chips">
-          {sections.map(([id, label]) => <a key={id} className="hero-chip" href={`#${id}`}>{label}</a>)}
-        </div>
       </div>
 
       {/* 01 RECAP */}

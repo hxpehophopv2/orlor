@@ -1,10 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { GameTimeline, SprintCalendar, MultilevelPlan, BacklogPull, FeatureTasks } from '../components/INT144Visuals';
-import {
-  Users, Quote, FileText, Flag, Play, CheckCircle2, UserCheck, Hammer, Compass, ClipboardList,
-  ListOrdered, Clock, Eye, MessageSquare, RefreshCw, ShieldAlert, AlertTriangle, Target, Layers,
-} from 'lucide-react';
+import { Quote, FileText, ShieldAlert } from 'lucide-react';
 
 const iconRow = { display: 'flex', alignItems: 'center', gap: '8px' };
 const grid = (min) => ({ gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))` });
@@ -97,27 +94,11 @@ export default function INT144_Class2() {
     <main ref={mainRef} className="int144-theme">
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">INT144 · Agile Software Development</span>
         <h1>Scrum Overview</h1>
-        <p className="lede">
-          {en
-            ? 'The big picture of Scrum: three phases, the team, planning, and the events in a Sprint.'
-            : 'ภาพรวมของ Scrum: สาม phase ทีม การวางแผน และ events ใน Sprint'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#review">Review</a>
-          <a className="hero-chip" href="#phases">Scrum Phases</a>
-          <a className="hero-chip" href="#team">Scrum Team</a>
-          <a className="hero-chip" href="#planning">Planning Principles</a>
-          <a className="hero-chip" href="#backlogs">Backlogs</a>
-          <a className="hero-chip" href="#events">Scrum Events</a>
-          <a className="hero-chip" href="#inspect">Inspect & Adapt</a>
-        </div>
       </div>
 
       {/* 01 REVIEW */}
       <section className="lesson" id="review">
-        <div className="section-kicker"><span className="num">01</span><span className="line"></span></div>
         <h2 className="section-title">Review: Key Concepts of Scrum</h2>
         <div className="callout">
           <span className="tag" style={iconRow}><FileText size={14} /> {en ? 'From Class 1' : 'จากคลาส 1'}</span>
@@ -148,7 +129,6 @@ export default function INT144_Class2() {
 
       {/* 02 PHASES */}
       <section className="lesson" id="phases">
-        <div className="section-kicker"><span className="num">02</span><span className="line"></span></div>
         <h2 className="section-title">Scrum Phases</h2>
         <p>
           {en
@@ -158,7 +138,7 @@ export default function INT144_Class2() {
         <GameTimeline en={en} />
         <div className="compare-grid" style={grid(240)}>
           <div className="compare-card">
-            <h4 style={iconRow}><Flag size={18} /> PRE-GAME</h4>
+            <h4>PRE-GAME</h4>
             <p><strong>Planning & System Architecture</strong></p>
             <p style={{ marginTop: '6px' }}>
               <Term en="A process that is already clear. The knowledge of how to do it is explicit, so there is nothing new to learn along the way."
@@ -168,7 +148,7 @@ export default function INT144_Class2() {
             </p>
           </div>
           <div className="compare-card" style={{ borderColor: 'var(--orange)' }}>
-            <h4 style={iconRow}><Play size={18} /> GAME</h4>
+            <h4>GAME</h4>
             <p><strong>Sprints:</strong> Develop, Wrap, Review, Adjust, repeated</p>
             <p style={{ marginTop: '6px' }}>
               <Term en="Control by experiment. You use what you learned from doing the work in the next round."
@@ -178,7 +158,7 @@ export default function INT144_Class2() {
             </p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><CheckCircle2 size={18} /> POST-GAME</h4>
+            <h4>POST-GAME</h4>
             <p><strong>Closure</strong></p>
             <p style={{ marginTop: '6px' }}>Defined processes</p>
           </div>
@@ -257,7 +237,6 @@ export default function INT144_Class2() {
 
       {/* 03 TEAM */}
       <section className="lesson" id="team">
-        <div className="section-kicker"><span className="num">03</span><span className="line"></span></div>
         <h2 className="section-title">Scrum Team</h2>
         <p>
           {en
@@ -268,11 +247,11 @@ export default function INT144_Class2() {
         <h3 className="sub-title">Responsibility vs Accountability</h3>
         <div className="compare-grid" style={grid(280)}>
           <div className="compare-card">
-            <h4 style={iconRow}><ClipboardList size={18} /> Responsibility</h4>
+            <h4>Responsibility</h4>
             <p>{en ? 'Duty: the task you must do. Used when splitting work among friends.' : 'หน้าที่: task ที่ต้องทำ ใช้ตอนแบ่งงานกับเพื่อน'}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'var(--orange)' }}>
-            <h4 style={iconRow}><UserCheck size={18} /> Accountability</h4>
+            <h4>Accountability</h4>
             <p>{en ? 'Ownership of the outcome, praise or blame. A child crashes the car: the child is at fault, the parent who let them drive is accountable too.' : 'ความเป็นเจ้าของผลลัพธ์ ทั้งคำชมและการตำหนิ เด็กขับรถชน เด็กผิด แต่ผู้ปกครองที่ให้ขับก็ accountable ด้วย'}</p>
           </div>
         </div>
@@ -291,7 +270,7 @@ export default function INT144_Class2() {
         <h3 className="sub-title">{en ? 'Cross-functional and self-managing' : 'Cross-functional และ self-managing'}</h3>
         <div className="compare-grid" style={grid(280)}>
           <div className="compare-card">
-            <h4 style={iconRow}><Layers size={18} /> Cross-functional</h4>
+            <h4>Cross-functional</h4>
             <p>
               {en
                 ? 'Waterfall had separate teams (BA, SA, architect, programmer, tester) and handoffs between them. Scrum puts the skills in one team. '
@@ -305,7 +284,7 @@ export default function INT144_Class2() {
             <p style={{ marginTop: '8px' }}>{en ? 'Share skills so work can be handed off. This is the T-shaped idea.' : 'แชร์ทักษะกันเพื่อส่งต่องานได้ นี่คือแนวคิด T-shaped'}</p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Users size={18} /> Self-managing</h4>
+            <h4>Self-managing</h4>
             <p>
               {en
                 ? 'Called self-organizing in 1986, self-managing since 2020. The team decides who does what, when and how.'
@@ -322,17 +301,17 @@ export default function INT144_Class2() {
         <h3 className="sub-title">{en ? 'Three roles' : 'สามบทบาท'}</h3>
         <div className="compare-grid" style={grid(240)}>
           <div className="compare-card">
-            <h4 style={iconRow}><Target size={18} /> Product Owner</h4>
+            <h4>Product Owner</h4>
             <p>{en ? 'Business side. Accountable for maximizing product value in every increment, and for managing the Product Backlog.' : 'ฝั่งธุรกิจ accountable ต่อ value สูงสุดในทุก increment และการจัดการ Product Backlog'}</p>
             <p>{en ? 'Bug or new feature first? A bug that brings the system down goes first. A rare one with a workaround may lose. That call is the PO\'s.' : 'บั๊กหรือฟีเจอร์ใหม่ก่อน บั๊กที่ทำระบบล่มต้องแก้ก่อน บั๊กที่เกิดน้อยและมีทางเลี่ยงอาจรอ การตัดสินใจเป็นของ PO'}</p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Hammer size={18} /> Developers</h4>
+            <h4>Developers</h4>
             <p>{en ? 'Called Development Team before 2020. Accountable for the Sprint: design, build, test, and plan the work.' : 'ก่อน 2020 เรียก Development Team accountable ต่อ Sprint: ออกแบบ สร้าง ทดสอบ และวางแผนงาน'}</p>
             <p>{en ? 'No titles, no leader, no sub-teams.' : 'ไม่มี title ไม่มี leader ไม่มีทีมย่อย'}</p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Compass size={18} /> ScrumMaster</h4>
+            <h4>ScrumMaster</h4>
             <p>{en ? 'Easy to understand, difficult to master, hence the name. Accountable for promoting and supporting Scrum.' : 'เข้าใจง่ายแต่ชำนาญยาก ชื่อมาจากตรงนี้ accountable ต่อการ promote และ support Scrum'}</p>
             <p>{en ? 'The whistle means coach, not referee. Also a facilitator, and must be a Scrum expert.' : 'นกหวีดสื่อถึงโค้ช ไม่ใช่กรรมการ เป็น facilitator ด้วย และต้องเชี่ยวชาญ Scrum'}</p>
           </div>
@@ -342,7 +321,6 @@ export default function INT144_Class2() {
 
       {/* 04 PLANNING */}
       <section className="lesson" id="planning">
-        <div className="section-kicker"><span className="num">04</span><span className="line"></span></div>
         <h2 className="section-title">Scrum Planning Principles</h2>
         <p>
           {en
@@ -359,7 +337,7 @@ export default function INT144_Class2() {
 
         <div className="compare-grid" style={grid(280)}>
           <div className="compare-card">
-            <h4 style={iconRow}><AlertTriangle size={18} /> {en ? 'Cons of detailed up-front planning' : 'ข้อเสียของ detailed up-front planning'}</h4>
+            <h4>{en ? 'Cons of detailed up-front planning' : 'ข้อเสียของ detailed up-front planning'}</h4>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '.87rem', color: 'var(--ink-soft)' }}>
               <li><strong>Waste</strong>{en ? ': if the destination changes, the effort in the plan is lost.' : ': ปลายทางเปลี่ยน แรงที่ลงในแผนก็เสียเปล่า'}</li>
               <li>{en ? 'Rework on the plan.' : 'ต้องแก้แผนซ้ำ'}</li>
@@ -368,7 +346,7 @@ export default function INT144_Class2() {
             </ul>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Clock size={18} /> {en ? 'Cons of pure just-in-time' : 'ข้อเสียของ just-in-time ล้วนๆ'}</h4>
+            <h4>{en ? 'Cons of pure just-in-time' : 'ข้อเสียของ just-in-time ล้วนๆ'}</h4>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '.87rem', color: 'var(--ink-soft)' }}>
               <li>{en ? 'You grope toward the destination with no big picture. Very risky.' : 'คลำทางไปโดยไม่เห็นภาพใหญ่ ความเสี่ยงสูงมาก'}</li>
               <li>{en ? 'If you cannot see the work you do not start it. Seniors on their capstone only saw the work near the exam and rushed, against a sustainable pace.' : 'ถ้าไม่เห็นงานก็ไม่เริ่มทำ รุ่นพี่โปรเจกต์จบเห็นงานตอนใกล้สอบแล้วเร่งทำ ขัดกับ sustainable pace'}</li>
@@ -416,11 +394,10 @@ export default function INT144_Class2() {
 
       {/* 05 BACKLOGS */}
       <section className="lesson" id="backlogs">
-        <div className="section-kicker"><span className="num">05</span><span className="line"></span></div>
         <h2 className="section-title">Product Backlog & Sprint Backlog</h2>
         <div className="compare-grid" style={grid(280)}>
           <div className="compare-card">
-            <h4 style={iconRow}><ListOrdered size={18} /> Product Backlog</h4>
+            <h4>Product Backlog</h4>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '.87rem', color: 'var(--ink-soft)' }}>
               <li>{en ? 'One source of requirements: features, non-functional requirements, enhancements, fixes.' : 'แหล่งเดียวของ requirements: ฟีเจอร์ non-functional enhancement และ fix'}</li>
               <li>{en ? 'Dynamic. Add what you realize is needed, mark what feedback says is not.' : 'dynamic เพิ่มสิ่งที่เห็นว่าควรมี ระบุว่าไม่ต้องทำถ้าฟีดแบ็กบอกว่าไม่จำเป็น'}</li>
@@ -429,7 +406,7 @@ export default function INT144_Class2() {
             </ul>
           </div>
           <div className="compare-card" style={{ borderColor: 'var(--orange)' }}>
-            <h4 style={iconRow}><ClipboardList size={18} /> Sprint Backlog</h4>
+            <h4>Sprint Backlog</h4>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '.87rem', color: 'var(--ink-soft)' }}>
               <li>{en ? 'Created when you enter the Sprint. Items are picked by importance and value, the PO picks first.' : 'เกิดตอนเข้า Sprint เลือกตามความสำคัญและ value PO เลือกก่อน'}</li>
               <li>{en ? 'Each item is broken into small tasks, so you can tell if you finish in time.' : 'แต่ละรายการแตกเป็นงานย่อย เพื่อดูว่าทำทันไหม'}</li>
@@ -450,7 +427,6 @@ export default function INT144_Class2() {
 
       {/* 06 EVENTS */}
       <section className="lesson" id="events">
-        <div className="section-kicker"><span className="num">06</span><span className="line"></span></div>
         <h2 className="section-title">Scrum Events</h2>
         <p>{en ? 'Scrum is lightweight, so control comes from events. Start with the Sprint.' : 'Scrum เป็น lightweight การควบคุมมาจาก event เริ่มที่ Sprint'}</p>
         <h3 className="sub-title">The Sprint</h3>
@@ -478,7 +454,7 @@ export default function INT144_Class2() {
 
         <div className="compare-grid" style={grid(260)}>
           <div className="compare-card">
-            <h4 style={iconRow}><ClipboardList size={18} /> Sprint Planning</h4>
+            <h4>Sprint Planning</h4>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '.87rem', color: 'var(--ink-soft)' }}>
               <li>
                 {en ? 'Plan the current Sprint, ' : 'วางแผน Sprint ปัจจุบัน '}
@@ -494,7 +470,7 @@ export default function INT144_Class2() {
             </ul>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><RefreshCw size={18} /> Daily Scrum</h4>
+            <h4>Daily Scrum</h4>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '.87rem', color: 'var(--ink-soft)' }}>
               <li>{en ? 'At least once a day, usually in the morning.' : 'อย่างน้อยวันละครั้ง ส่วนใหญ่ตอนเช้า'}</li>
               <li>{en ? 'Inspect progress and sync, so you see who is stuck before the last day.' : 'inspect ความก้าวหน้าและ sync เพื่อเห็นว่าใครติดก่อนวันสุดท้าย'}</li>
@@ -512,7 +488,7 @@ export default function INT144_Class2() {
             </ul>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Eye size={18} /> Sprint Review</h4>
+            <h4>Sprint Review</h4>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '.87rem', color: 'var(--ink-soft)' }}>
               <li>{en ? 'Scrum Team and stakeholders. The point is feedback, not syncing progress.' : 'Scrum Team และ stakeholders จุดประสงค์คือฟีดแบ็ก ไม่ใช่ซิงค์ความก้าวหน้า'}</li>
               <li>{en ? 'Informal, not a status meeting. Do not spend much time preparing.' : 'informal ไม่ใช่ status meeting อย่าใช้เวลาเตรียมมาก'}</li>
@@ -520,7 +496,7 @@ export default function INT144_Class2() {
             </ul>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><MessageSquare size={18} /> Sprint Retrospective</h4>
+            <h4>Sprint Retrospective</h4>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '.87rem', color: 'var(--ink-soft)' }}>
               <li>{en ? 'Inspect the process, not the product. Scrum Team only.' : 'inspect กระบวนการ ไม่ใช่ผลิตภัณฑ์ เฉพาะ Scrum Team'}</li>
               <li>{en ? 'Good, Bad, Try. Vote on the tries and take the winners into the next Sprint.' : 'Good, Bad, Try โหวตเลือก try ไปใช้ใน Sprint ถัดไป'}</li>
@@ -563,7 +539,6 @@ export default function INT144_Class2() {
 
       {/* 07 INSPECT & ADAPT */}
       <section className="lesson" id="inspect">
-        <div className="section-kicker"><span className="num">07</span><span className="line"></span></div>
         <h2 className="section-title">Inspect & Adapt, and Timeboxes</h2>
         <p>{en ? 'What each event inspects and adapts. The lecturer left it as a reference.' : 'แต่ละ event inspect และ adapt อะไร อาจารย์ทิ้งไว้เป็นข้อมูลอ้างอิง'}</p>
         <div className="compare-grid" style={grid(260)}>

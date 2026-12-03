@@ -1,12 +1,13 @@
 {
   "name": "orlor",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "homepage": "https://hxpehophopv2.github.io/orlor",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "pdf": "vite build && node scripts/make-pdfs.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "predeploy": "npm run build",

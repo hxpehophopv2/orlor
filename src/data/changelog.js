@@ -1,0 +1,132 @@
+// Release notes, newest first. The first entry is the version shown in the footer, so keep package.json in step with it.
+// History before v1.0.0 is rebuilt from the gh-pages deploys, which all carry the message "Updates".
+// Each line is [English, Thai].
+export const CHANGELOG = [
+  {
+    version: '1.0.0', date: '2026-12-03',
+    course: 'int182', added: { classes: 5 },
+    headline: ['Five new classes, and ready for the exam', 'ห้าคลาสใหม่ และพร้อมสำหรับสอบ'],
+    summary: ['INT182 Classes 6 to 10, from classification metrics through AI, search and machine learning, plus a cheat sheet that prints on one A4 sheet and a cleaner design across every course.', 'INT182 คลาส 6 ถึง 10 ตั้งแต่ตัวชี้วัด classification ไปจนถึง AI การค้นหา และ machine learning พร้อมหน้าสรุปที่พิมพ์ลง A4 หนึ่งแผ่น และดีไซน์ที่สะอาดขึ้นทุกวิชา'],
+    shot: { alt: ['The Class 9 maze stepper after A* has run: explored cells tinted, the path found in 13 steps.', 'ตัวไล่เขาวงกตในคลาส 9 หลัง A* รันจบ: ช่องที่สำรวจมีสีอ่อน และเส้นทางที่เจอยาว 13 ก้าว'], caption: ['The maze stepper on Class 9, A* finished.', 'ตัวไล่เขาวงกตในคลาส 9 เมื่อ A* รันจบ'] },
+    features: [
+      ['INT182 Class 6, Classification and Metrics, and Class 7, More on Classification Metrics, with interactive examples.', 'INT182 คลาส 6 Classification and Metrics และคลาส 7 More on Classification Metrics พร้อมตัวอย่างที่ลองเล่นได้'],
+      ['INT182 Class 8, Intro to AI: rational agents and PEAS, environment types, agent types, a short history of AI, and where ML, deep learning and LLMs sit.', 'INT182 คลาส 8 บทนำ AI: rational agent และ PEAS, ประเภทของ environment, ประเภทของ agent, ประวัติ AI สั้นๆ และตำแหน่งของ ML, deep learning และ LLM'],
+      ['INT182 Class 9, Search: search problems, the frontier, depth-first and breadth-first search, greedy best-first and A*, minimax and alpha-beta pruning, with a 15-puzzle and step-through widgets.', 'INT182 คลาส 9 Search: ปัญหา search, frontier, depth-first และ breadth-first, greedy best-first และ A*, minimax และ alpha-beta pruning พร้อม 15-puzzle และตัวอย่างที่ไล่ทีละก้าวได้'],
+      ['INT182 Class 10, Intro to Machine Learning: Mitchell\'s definition, supervised, unsupervised and reinforcement learning, data quality, ML against data science, and what ML can and cannot do.', 'INT182 คลาส 10 Intro to Machine Learning: นิยามของ Mitchell, supervised, unsupervised และ reinforcement learning, คุณภาพข้อมูล, ML เทียบกับ data science และสิ่งที่ ML ทำได้และไม่ได้'],
+      ['k-NN in depth with a decision map you can change k on, a scaling demo with Andrew Ng\'s house table, and a demo of the curse of dimensionality.', 'k-NN แบบเจาะลึก พร้อมแผนที่การตัดสินที่ปรับ k ได้ ตัวอย่างการปรับสเกลด้วยตารางบ้านของ Andrew Ng และตัวอย่างของ curse of dimensionality'],
+      ['A printable INT182 exam cheat sheet that fits one A4 sheet, both sides, with the tables from Classes 6 to 10.', 'หน้าสรุปสำหรับสอบ INT182 ที่พิมพ์ลง A4 หนึ่งแผ่น สองหน้า พร้อมตารางจากคลาส 6 ถึง 10'],
+      ['Previous and next links at the bottom of every class page.', 'ลิงก์ไปหน้าก่อนหน้าและถัดไปที่ท้ายทุกหน้า'],
+      ['The site version in the footer, and this changelog.', 'เลขเวอร์ชันของเว็บที่ footer และหน้า changelog นี้'],
+    ],
+    improvements: [
+      ['Class pages open straight on the title. The section list lives in the sidebar only.', 'หน้าคลาสเปิดมาที่ชื่อหน้าเลย รายการหัวข้ออยู่ที่ sidebar ที่เดียว'],
+      ['Section headings are larger, with a rule between sections.', 'หัวข้อใหญ่ขึ้น และมีเส้นคั่นระหว่างหัวข้อ'],
+      ['Tips and warnings are plain tinted boxes.', 'กล่องคำแนะนำและคำเตือนเป็นกล่องสีอ่อนแบบเรียบ'],
+      ['The home page lists the courses in code order, with their class counts.', 'หน้าแรกเรียงวิชาตามรหัส พร้อมจำนวนคลาส'],
+      ['The opening animation of the home page reveals the title and the course rows.', 'หน้าแรกมีแอนิเมชันเปิดตอนแสดงชื่อและรายการวิชา'],
+      ['Older pages lost their emoji and filler wording.', 'หน้าเก่าไม่มีอีโมจิและคำฟุ่มเฟือยแล้ว'],
+    ],
+    fixes: [
+      ['The browser tab showed the same INT134 title on every page. It now shows the course and page.', 'แท็บเบราว์เซอร์แสดงชื่อ INT134 เหมือนกันทุกหน้า ตอนนี้แสดงวิชาและชื่อหน้า'],
+      ['Pages jumped when the opening animation finished.', 'หน้าเว็บกระตุกตอนแอนิเมชันเปิดจบ'],
+    ],
+    other: [
+      ['Sidebar entries for every course now come from one list.', 'รายการใน sidebar ของทุกวิชามาจากรายการเดียวกัน'],
+    ],
+  },
+  {
+    version: '0.7.0', date: '2026-10-22',
+    course: 'int161', added: { classes: 0 },
+    headline: ['Rehearsing the INT161 exam', 'ซ้อมสอบ INT161'],
+    summary: ['A walkthrough of the exam project, a mock exam in the lecturer\'s style, and a PDF of every page.', 'พาทำโปรเจกต์สอบ ข้อสอบจำลองตามแบบอาจารย์ และ PDF ของทุกหน้า'],
+    shot: { alt: ['The INT161 exam walkthrough page, as it looked then.', 'หน้าพาทำโปรเจกต์สอบ INT161 ตามที่เป็นในตอนนั้น'], caption: ['How it looked at the time.', 'หน้าตาในตอนนั้น'] },
+    features: [
+      ['The INT161 exam project walkthrough.', 'พาทำโปรเจกต์สอบ INT161'],
+      ['The INT161 mock exam simulation.', 'ซ้อมสอบ INT161 ตามที่อาจารย์ทำ'],
+      ['Every INT161 page can be downloaded as a PDF in English and Thai.', 'ดาวน์โหลดทุกหน้าของ INT161 เป็น PDF ได้ทั้งภาษาอังกฤษและไทย'],
+    ],
+  },
+  {
+    version: '0.6.0', date: '2026-10-21',
+    course: 'int161', added: { classes: 9 },
+    headline: ['A backend course, all nine classes', 'วิชา backend ครบทั้งเก้าคลาส'],
+    summary: ['INT161 covers HTTP, REST, MySQL, Express, error handling and pagination, and ends with a mock exam.', 'INT161 สอน HTTP, REST, MySQL, Express, การจัดการ error และ pagination แล้วปิดด้วยข้อสอบจำลอง'],
+    shot: { alt: ['INT161 Class 5, Express Framework, as it looked then.', 'INT161 คลาส 5 Express Framework ตามที่เป็นในตอนนั้น'], caption: ['How it looked at the time.', 'หน้าตาในตอนนั้น'] },
+    features: [
+      ['INT161 Basic Backend Development, classes 1 to 9.', 'INT161 Basic Backend Development คลาส 1 ถึง 9'],
+    ],
+    improvements: [
+      ['Glossary tooltips slide sideways to stay on screen.', 'tooltip ของคำศัพท์เลื่อนไปด้านข้างเพื่อไม่ให้หลุดจอ'],
+    ],
+  },
+  {
+    version: '0.5.0', date: '2026-10-18',
+    course: 'int191', added: { classes: 5 },
+    headline: ['Database design from ER to normal forms', 'ออกแบบ database ตั้งแต่ ER ถึง normal form'],
+    summary: ['INT191 covers logical design, enhanced ER diagrams, normalization and common design mistakes in five classes.', 'INT191 สอน logical design, enhanced ER diagram, normalization และข้อผิดพลาดการออกแบบที่พบบ่อย ในห้าคลาส'],
+    shot: { alt: ['INT191 Class 6, Logical Database Design, as it looked then.', 'INT191 คลาส 6 Logical Database Design ตามที่เป็นในตอนนั้น'], caption: ['How it looked at the time.', 'หน้าตาในตอนนั้น'] },
+    features: [
+      ['INT191 Relational Database Concepts and Design, classes 6 to 10.', 'INT191 Relational Database Concepts and Design คลาส 6 ถึง 10'],
+    ],
+  },
+  {
+    version: '0.4.0', date: '2026-10-17',
+    course: 'int144', added: { classes: 5 },
+    headline: ['Agile and Scrum', 'Agile และ Scrum'],
+    summary: ['INT144 walks through Agile, Scrum events and roles, the product backlog, sprints and team values.', 'INT144 พาเรียน Agile, event และบทบาทใน Scrum, product backlog, sprint และคุณค่าของทีม'],
+    shot: { alt: ['INT144 Class 1, Agile and Scrum concepts, as it looked then.', 'INT144 คลาส 1 แนวคิด Agile และ Scrum ตามที่เป็นในตอนนั้น'], caption: ['How it looked at the time.', 'หน้าตาในตอนนั้น'] },
+    features: [
+      ['INT144 Agile Software Development, classes 1 to 5.', 'INT144 Agile Software Development คลาส 1 ถึง 5'],
+    ],
+  },
+  {
+    version: '0.3.0', date: '2026-09-06',
+    course: 'int182', added: { classes: 5 },
+    headline: ['Data science joins in', 'Data science มาร่วมด้วย'],
+    summary: ['INT182 starts with five classes on data science, INT134 gets its practice sets, and the home page lists the courses.', 'INT182 เริ่มด้วยห้าคลาสเรื่อง data science INT134 มีแบบฝึกหัด และหน้าแรกแสดงรายการวิชา'],
+    shot: { alt: ['The first home page: two course cards and a locked one.', 'หน้าแรกแบบแรก: การ์ดวิชาสองใบและใบที่ล็อกอยู่'], caption: ['How it looked at the time.', 'หน้าตาในตอนนั้น'] },
+    features: [
+      ['A home page that lists the courses.', 'หน้าแรกที่แสดงรายการวิชา'],
+      ['INT182 Data Science and AI, classes 1 to 5, with interactive examples and a quiz for each class.', 'INT182 Data Science and AI คลาส 1 ถึง 5 พร้อมตัวอย่างที่ลองเล่นได้และแบบทดสอบทุกคลาส'],
+      ['INT134 practice sets 1 to 4.', 'แบบฝึกหัด INT134 ชุดที่ 1 ถึง 4'],
+    ],
+  },
+  {
+    version: '0.2.0', date: '2026-09-05',
+    course: 'int134', added: { classes: 1 },
+    headline: ['Reverse proxy and CORS', 'Reverse proxy และ CORS'],
+    summary: ['INT134 gets its fifth class.', 'INT134 มีคลาสที่ห้าแล้ว'],
+    shot: { alt: ['INT134 Class 5, reverse proxy and CORS, as it looked then.', 'INT134 คลาส 5 reverse proxy และ CORS ตามที่เป็นในตอนนั้น'], caption: ['How it looked at the time.', 'หน้าตาในตอนนั้น'] },
+    features: [
+      ['INT134 Class 5, reverse proxy and CORS.', 'INT134 คลาส 5 reverse proxy และ CORS'],
+    ],
+  },
+  {
+    version: '0.1.0', date: '2026-09-04',
+    course: 'int134', added: { classes: 4 },
+    headline: ['OrLor goes online', 'OrLor เปิดตัว'],
+    summary: ['Four INT134 classes with terminal simulators, quizzes, and Thai and English on every page.', 'INT134 สี่คลาส พร้อม terminal จำลอง แบบทดสอบ และภาษาไทยกับอังกฤษทุกหน้า'],
+    shot: { alt: ['INT134 Class 1, packages and services, as it looked on day one.', 'INT134 คลาส 1 package และ service ตามที่เป็นในวันแรก'], caption: ['How it looked at the time.', 'หน้าตาในตอนนั้น'] },
+    features: [
+      ['The site goes online at hxpehophopv2.github.io/orlor, and links to any page work directly.', 'เว็บเปิดใช้งานที่ hxpehophopv2.github.io/orlor และเปิดลิงก์ของหน้าไหนก็ได้โดยตรง'],
+      ['INT134 System Deployment, classes 1 to 4: packages and services, processes and signals, static web deploy, and backend with a database.', 'INT134 System Deployment คลาส 1 ถึง 4: package และ service, process และ signal, deploy เว็บแบบ static และ backend กับ database'],
+      ['Terminal simulators and step-by-step server diagrams.', 'terminal จำลองและแผนภาพ server ทีละขั้น'],
+      ['A quiz for each class.', 'แบบทดสอบทุกคลาส'],
+      ['English and Thai on every page.', 'มีทั้งภาษาอังกฤษและไทยทุกหน้า'],
+      ['The sidebar highlights the section you are reading.', 'sidebar ไฮไลต์หัวข้อที่กำลังอ่าน'],
+      ['A scroll progress counter and a back-to-top button.', 'ตัวเลขความคืบหน้าการเลื่อนและปุ่มกลับขึ้นด้านบน'],
+      ['The Tux boot screen.', 'หน้าจอเปิดตัวรูป Tux'],
+    ],
+  },
+];
+
+// Oldest first, with the running totals the growth chart and the intro sentence use.
+export function growth(releases = CHANGELOG) {
+  let classes = 0;
+  const courses = new Set();
+  return [...releases].reverse().map((r) => {
+    classes += r.added.classes;
+    if (r.course !== 'site') courses.add(r.course);
+    return { version: r.version, date: r.date, course: r.course, classes, courses: courses.size };
+  });
+}

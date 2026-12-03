@@ -1,24 +1,14 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useI18n } from '../context/I18nContext';
 import SetQuestion from '../components/SetQuestion';
 
 export default function INT134_Set1() {
   const { currentLang } = useI18n();
 
-  useEffect(() => {
-    document.title = "INT134 Set 1: Service Management | OrLor";
-  }, []);
-
   return (
     <main className="int134-theme page-content">
       <div className="hero">
-        <span className="eyebrow-badge">INT134: Set 1</span>
         <h1>{currentLang === 'en' ? 'Service Management' : 'การจัดการบริการ (Service)'}</h1>
-        <p className="lede">
-          {currentLang === 'en' 
-            ? 'An advanced practice set covering process hierarchies, signal trapping, background resilience, and systemd deployment.' 
-            : 'แบบฝึกทักษะขั้นสูงครอบคลุมเรื่อง Process Hierarchies, Signal Trapping, Background Resilience และการ Deploy ด้วย systemd'}
-        </p>
       </div>
 
       <section className="lesson" id="T1">

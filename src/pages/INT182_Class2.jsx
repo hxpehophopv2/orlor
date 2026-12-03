@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../context/I18nContext';
-import { BarChart3, Binary, BoxSelect, Database, LineChart, Maximize2, Network, PieChart, ScatterChart, Type } from 'lucide-react';
+import { LineChart, Network, ScatterChart, Type } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import Quiz from '../components/Quiz_INT182_Class2';
 import InteractiveBoxPlot from '../components/InteractiveBoxPlot';
@@ -54,29 +54,11 @@ export default function INT182_Class2() {
 
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">
-          {currentLang === 'en' ? 'INT182 · Class 2' : 'INT182 · คลาส 2'}
-        </span>
         <h1>{currentLang === 'en' ? 'EDA & Model Fitting' : 'การสำรวจข้อมูลและสร้างโมเดล'}</h1>
-        <p className="lede">
-          {currentLang === 'en' 
-            ? 'Making sense of raw data before feeding it to algorithms.' 
-            : 'ทำความเข้าใจข้อมูลดิบก่อนจะโยนเข้าไปให้อัลกอริทึมเรียนรู้'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#eda">{currentLang === 'en' ? 'What is EDA?' : 'EDA คืออะไร?'}</a>
-          <a className="hero-chip" href="#datatypes">{currentLang === 'en' ? 'Data Types' : 'ประเภทข้อมูล'}</a>
-          <a className="hero-chip" href="#boxplot">{currentLang === 'en' ? 'Stats & Box Plot' : 'ค่าเฉลี่ยและ Box Plot'}</a>
-          <a className="hero-chip" href="#ml">{currentLang === 'en' ? 'Machine Learning' : 'ประเภทของ ML'}</a>
-          <a className="hero-chip" href="#regression">{currentLang === 'en' ? 'Regression' : 'สมการถดถอย'}</a>
-        </div>
       </div>
 
       {/* EDA */}
       <section className="lesson" id="eda">
-        <div className="section-kicker">
-          <span className="num">01</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Exploratory Data Analysis (EDA)' : 'การสำรวจและวิเคราะห์ข้อมูลเบื้องต้น (EDA)'}
         </h2>
@@ -120,9 +102,6 @@ export default function INT182_Class2() {
 
       {/* DATA TYPES */}
       <section className="lesson" id="datatypes">
-        <div className="section-kicker">
-          <span className="num">02</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Types of Data & Scales' : 'ประเภทข้อมูลและระดับการวัด'}
         </h2>
@@ -135,7 +114,7 @@ export default function INT182_Class2() {
 
         <div className="compare-grid" style={{ marginBottom: '2rem' }}>
           <div className="compare-card">
-            <h4 style={{ color: 'var(--orange)' }}><Type size={18} /> Categorical (Qualitative)</h4>
+            <h4>Categorical (Qualitative)</h4>
             <p style={{ marginBottom: '1rem' }}>
               {currentLang === 'en' ? 'Describes qualities or categories. Not real math numbers.' : 'ข้อมูลเชิงคุณภาพ บอกประเภทหรือกลุ่ม เอาไปบวกลบคูณหารไม่ได้'}
             </p>
@@ -145,7 +124,7 @@ export default function INT182_Class2() {
             </ul>
           </div>
           <div className="compare-card">
-            <h4 style={{ color: 'var(--orange)' }}><Binary size={18} /> Numerical (Quantitative)</h4>
+            <h4>Numerical (Quantitative)</h4>
             <p style={{ marginBottom: '1rem' }}>
               {currentLang === 'en' ? 'Actual measurable numbers.' : 'ข้อมูลเชิงปริมาณ เป็นตัวเลขที่วัดได้จริงทางคณิตศาสตร์'}
             </p>
@@ -186,9 +165,6 @@ export default function INT182_Class2() {
 
       {/* STATS & BOXPLOT */}
       <section className="lesson" id="boxplot">
-        <div className="section-kicker">
-          <span className="num">03</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Statistics & The Box Plot' : 'สถิติเบื้องต้น และ Box Plot'}
         </h2>
@@ -232,7 +208,7 @@ export default function INT182_Class2() {
             : 'Box Plot คือสุดยอดเครื่องมือของ EDA มันโชว์ทั้งการกระจายตัว ตรงกลาง และตัวที่โดดจัดๆ ออกมาในรูปเดียว โดยใช้ตัวเลข 5 ค่า:'}
         </p>
         
-        <div className="callout" style={{ borderLeftColor: 'var(--orange)' }}>
+        <div className="callout">
           <ol style={{ margin: 0, paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <li><strong>Minimum</strong>: {currentLang === 'en' ? 'The lowest normal data point.' : 'ค่าน้อยที่สุด (ที่ไม่ใช่ Outlier)'}</li>
             <li><strong>Q1 (25th Percentile)</strong>: {currentLang === 'en' ? 'The start of the box.' : 'จุดเริ่มต้นของกล่อง (ควอร์ไทล์ที่ 1)'}</li>
@@ -256,9 +232,6 @@ export default function INT182_Class2() {
 
       {/* ML */}
       <section className="lesson" id="ml">
-        <div className="section-kicker">
-          <span className="num">04</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Machine Learning Branches' : 'สาขาของ Machine Learning'}
         </h2>
@@ -281,7 +254,7 @@ export default function INT182_Class2() {
             </ul>
           </div>
           <div className="compare-card">
-            <h4 style={{ color: '#0284c7' }}><Maximize2 size={18} /> Unsupervised Learning</h4>
+            <h4>Unsupervised Learning</h4>
             <p>
               {currentLang === 'en' ? 'The data has NO answer key. You throw raw data at the AI and ask it to find hidden structures itself.' : 'ข้อมูลไม่มีเฉลย เราโยนข้อมูลดิบๆ ให้ AI ไปหาความสัมพันธ์ที่ซ่อนอยู่เอาเอง'}
             </p>
@@ -295,9 +268,6 @@ export default function INT182_Class2() {
 
       {/* REGRESSION */}
       <section className="lesson" id="regression">
-        <div className="section-kicker">
-          <span className="num">05</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Correlation & Regression' : 'ความสัมพันธ์และสมการถดถอย'}
         </h2>
@@ -366,9 +336,6 @@ export default function INT182_Class2() {
 
       {/* QUIZ SECTION */}
       <section className="lesson" id="quiz">
-        <div className="section-kicker">
-          <span className="num">06</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}
         </h2>

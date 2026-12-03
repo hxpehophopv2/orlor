@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../context/I18nContext';
-import { ShoppingCart, Percent, Zap, Info } from 'lucide-react';
+
 import { createPortal } from 'react-dom';
 import Quiz from '../components/Quiz_INT182_Class4';
 import InteractiveAssociationRules from '../components/InteractiveAssociationRules';
@@ -53,28 +53,11 @@ export default function INT182_Class4() {
 
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">
-          {currentLang === 'en' ? 'INT182 · Class 4' : 'INT182 · คลาส 4'}
-        </span>
         <h1>{currentLang === 'en' ? 'Association Rules (MBA)' : 'กฎความสัมพันธ์ (Association Rules)'}</h1>
-        <p className="lede">
-          {currentLang === 'en' 
-            ? 'Discover hidden patterns in how items are grouped together. The engine behind "Customers who bought this also bought..."!' 
-            : 'ค้นหารูปแบบที่ซ่อนอยู่ในข้อมูล! เรียนรู้อัลกอริทึมที่เป็นเบื้องหลังของระบบแนะนำสินค้า "ลูกค้าที่ซื้อสินค้านี้ มักจะซื้อ... ด้วย"'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#mba">{currentLang === 'en' ? 'What is MBA?' : 'MBA คืออะไร?'}</a>
-          <a className="hero-chip" href="#apriori">{currentLang === 'en' ? 'Apriori Property' : 'Apriori Algorithm'}</a>
-          <a className="hero-chip" href="#metrics">{currentLang === 'en' ? 'Support & Confidence' : 'Support & Confidence'}</a>
-          <a className="hero-chip" href="#lift">{currentLang === 'en' ? 'Lift' : 'Lift (ความแรงของกฎ)'}</a>
-        </div>
       </div>
 
       {/* MBA & TRANSACTIONAL DATA */}
       <section className="lesson" id="mba">
-        <div className="section-kicker">
-          <span className="num">01</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Market Basket Analysis (MBA)' : 'Market Basket Analysis คืออะไร?'}
         </h2>
@@ -112,9 +95,6 @@ export default function INT182_Class4() {
 
       {/* APRIORI PROPERTY */}
       <section className="lesson" id="apriori">
-        <div className="section-kicker">
-          <span className="num">02</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'The Apriori Algorithm' : 'อัลกอริทึม Apriori'}
         </h2>
@@ -152,9 +132,6 @@ export default function INT182_Class4() {
 
       {/* SUPPORT & CONFIDENCE */}
       <section className="lesson" id="metrics">
-        <div className="section-kicker">
-          <span className="num">03</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Support & Confidence' : 'Support และ Confidence'}
         </h2>
@@ -166,8 +143,8 @@ export default function INT182_Class4() {
         </p>
 
         <div className="callout">
-          <h4 style={{ color: 'var(--orange)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ShoppingCart size={18} /> Support (ความนิยมโดยรวม)
+          <h4>
+            Support (ความนิยมโดยรวม)
           </h4>
           <p>
             {currentLang === 'en' 
@@ -180,8 +157,8 @@ export default function INT182_Class4() {
         </div>
 
         <div className="callout">
-          <h4 style={{ color: 'var(--pink)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Percent size={18} /> Confidence (ความมั่นใจในกฎ)
+          <h4>
+            Confidence (ความมั่นใจในกฎ)
           </h4>
           <p>
             {currentLang === 'en' 
@@ -196,9 +173,6 @@ export default function INT182_Class4() {
 
       {/* LIFT & INTERACTIVE */}
       <section className="lesson" id="lift">
-        <div className="section-kicker">
-          <span className="num">04</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Lift (Is it just a coincidence?)' : 'Lift (มันแค่บังเอิญหรือเปล่า?)'}
         </h2>
@@ -209,9 +183,9 @@ export default function INT182_Class4() {
             : 'ค่า Confidence อย่างเดียวอาจหลอกเราได้! สมมติว่า "ทุกคนซื้อนมอยู่แล้ว" กฎ "ถ้าซื้อไข่ ➔ จะซื้อนม" อาจมีค่า Confidence สูงถึง 100% แต่มันไม่ได้แปลว่าไข่ทำให้เขาอยากซื้อนม เขาตั้งใจจะซื้อนมอยู่แล้วต่างหาก! นี่คือเหตุผลที่เราต้องมีค่า Lift'}
         </p>
 
-        <div className="callout" style={{ borderLeftColor: '#3b82f6', background: 'rgba(59,130,246,0.05)' }}>
-          <h4 style={{ color: '#3b82f6', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Zap size={18} /> Lift (ความแรงของการดึงดูด)
+        <div className="callout">
+          <h4>
+            Lift (ความแรงของการดึงดูด)
           </h4>
           <p>
             {currentLang === 'en' 
@@ -234,9 +208,6 @@ export default function INT182_Class4() {
 
       {/* 3-ITEMSETS */}
       <section className="lesson" id="3itemsets">
-        <div className="section-kicker">
-          <span className="num">05</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'What about 3-Itemsets?' : 'กฎสำหรับของ 3 อย่าง (3-Itemsets)'}
         </h2>
@@ -285,9 +256,6 @@ export default function INT182_Class4() {
 
       {/* QUIZ SECTION */}
       <section className="lesson" id="quiz">
-        <div className="section-kicker">
-          <span className="num">06</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}
         </h2>

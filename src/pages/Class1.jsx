@@ -71,10 +71,10 @@ const Class1 = React.memo(() => {
 
     // ---------- enabled/active matrix ----------
     const matrixData = {
-      ea: "<b>Enabled + Active</b> — สถานการณ์ปกติของเซอร์วิสที่ควรทำงานตลอด เช่น ssh หรือ cron ในสภาพเริ่มต้น: เปิดใช้ตอนนี้ และตั้งไว้ให้เปิดอัตโนมัติทุกครั้งที่บูตด้วย",
-      ei: "<b>Enabled + Inactive</b> — ตั้งไว้ให้เปิดตอนบูต แต่ตอนนี้ดันไม่ได้ทำงาน! มักเกิดเพราะเซอร์วิส crash หรือมีปัญหาระหว่างทำงานแล้วหยุดไปเอง ต้องไปดู log ว่ามันบ่นอะไร แล้วค่อย start ใหม่",
-      da: "<b>Disabled + Active</b> — เพิ่งสั่ง disable ไป แต่ยังไม่ได้ reboot หรือ stop เอง เซอร์วิสจึงยังรันต่อไปตามปกติ (นี่คือสถานการณ์ในแล็บวันนี้ทันทีหลังพิมพ์ 'sudo systemctl disable cron')",
-      di: "<b>Disabled + Inactive</b> — ปิดสนิททั้งสองมิติ: ไม่ทำงานตอนนี้ และจะไม่เปิดเองตอนบูตครั้งหน้าด้วย (สถานการณ์ที่เจอหลัง reboot เครื่องที่เพิ่ง disable ไปในแล็บวันนี้)"
+      ea: "<b>Enabled + Active</b>, สถานการณ์ปกติของเซอร์วิสที่ควรทำงานตลอด เช่น ssh หรือ cron ในสภาพเริ่มต้น: เปิดใช้ตอนนี้ และตั้งไว้ให้เปิดอัตโนมัติทุกครั้งที่บูตด้วย",
+      ei: "<b>Enabled + Inactive</b>, ตั้งไว้ให้เปิดตอนบูต แต่ตอนนี้ดันไม่ได้ทำงาน! มักเกิดเพราะเซอร์วิส crash หรือมีปัญหาระหว่างทำงานแล้วหยุดไปเอง ต้องไปดู log ว่ามันบ่นอะไร แล้วค่อย start ใหม่",
+      da: "<b>Disabled + Active</b>, เพิ่งสั่ง disable ไป แต่ยังไม่ได้ reboot หรือ stop เอง เซอร์วิสจึงยังรันต่อไปตามปกติ (นี่คือสถานการณ์ในแล็บวันนี้ทันทีหลังพิมพ์ 'sudo systemctl disable cron')",
+      di: "<b>Disabled + Inactive</b>, ปิดสนิททั้งสองมิติ: ไม่ทำงานตอนนี้ และจะไม่เปิดเองตอนบูตครั้งหน้าด้วย (สถานการณ์ที่เจอหลัง reboot เครื่องที่เพิ่ง disable ไปในแล็บวันนี้)"
     };
     const matrixCells = mainRef.current.querySelectorAll('.matrix .cell');
     const matrixDetail = mainRef.current.querySelector('#matrixDetail');
@@ -117,27 +117,11 @@ const Class1 = React.memo(() => {
     <main ref={mainRef}>
       {quizContainer && createPortal(<Quiz />, quizContainer)}
       <div className="hero">
-          <span className="eyebrow-badge" dangerouslySetInnerHTML={{ __html: t("t_21") }}
-             />
           <h1 dangerouslySetInnerHTML={{ __html: t("t_22") }} />
-          <p className="lede" dangerouslySetInnerHTML={{ __html: t("t_23") }} />
-          <div className="hero-chips">
-            <a className="hero-chip" href="#history" dangerouslySetInnerHTML={{ __html: t("t_24") }}
-               />
-            <a className="hero-chip" href="#identity" dangerouslySetInnerHTML={{ __html: t("t_25") }}
-               />
-            <a className="hero-chip" href="#packages" dangerouslySetInnerHTML={{ __html: t("t_26") }}
-               />
-            <a className="hero-chip" href="#services" dangerouslySetInnerHTML={{ __html: t("t_27") }}
-               />
-          </div>
         </div>
 
         {/* ============ INTRO ============ */}
         <section className="lesson" id="intro">
-          <div className="section-kicker">
-            <span className="num">00</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_28") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_29") }} />
           <div className="callout" dangerouslySetInnerHTML={{ __html: t("t_30") }} />
@@ -146,9 +130,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ ANATOMY ============ */}
         <section className="lesson" id="anatomy">
-          <div className="section-kicker">
-            <span className="num">01</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_33") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_34") }} />
           <div className="anatomy">
@@ -165,12 +146,12 @@ const Class1 = React.memo(() => {
               >
               <span
                 className="part arg"
-                data-desc="<b>อาร์กิวเมนต์ (argument)</b> — สิ่งที่คำสั่งจะเอาไปทำงานด้วย ในที่นี้คือไฟล์ต้นทางที่จะคัดลอก"
+                data-desc="<b>อาร์กิวเมนต์ (argument)</b>, สิ่งที่คำสั่งจะเอาไปทำงานด้วย ในที่นี้คือไฟล์ต้นทางที่จะคัดลอก"
                 >file1</span
               >
               <span
                 className="part arg"
-                data-desc="<b>อาร์กิวเมนต์ตัวที่ 2</b> — ปลายทางที่จะคัดลอกไปวาง"
+                data-desc="<b>อาร์กิวเมนต์ตัวที่ 2</b>, ปลายทางที่จะคัดลอกไปวาง"
                 >file2</span
               >
             </div>
@@ -204,9 +185,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ HISTORY ============ */}
         <section className="lesson" id="history">
-          <div className="section-kicker">
-            <span className="num">02</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_48") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_49") }} />
           <div className="tbl-wrap">
@@ -295,9 +273,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ EDITING ============ */}
         <section className="lesson" id="editing">
-          <div className="section-kicker">
-            <span className="num">03</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_78") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_79") }} />
           <div className="tbl-wrap">
@@ -343,9 +318,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ BASHRC ============ */}
         <section className="lesson" id="bashrc">
-          <div className="section-kicker">
-            <span className="num">04</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_97") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_98") }} />
           <h3 className="sub-title" dangerouslySetInnerHTML={{ __html: t("t_99") }} />
@@ -396,9 +368,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ IDENTITY / SUDO ============ */}
         <section className="lesson" id="identity">
-          <div className="section-kicker">
-            <span className="num">05</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_113") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_114") }} />
           <div className="callout warn" dangerouslySetInnerHTML={{ __html: t("t_115") }} />
@@ -462,9 +431,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ OWNERSHIP ============ */}
         <section className="lesson" id="ownership">
-          <div className="section-kicker">
-            <span className="num">06</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_138") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_139") }} />
           <Terminal title="sysadmin@lvm68001">
@@ -514,9 +480,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ USERS & GROUPS ============ */}
         <section className="lesson" id="users">
-          <div className="section-kicker">
-            <span className="num">07</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_151") }} />
           <Terminal title="sysadmin@lvm68001">
               <span className="ln"
@@ -571,9 +534,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ PACKAGES ============ */}
         <section className="lesson" id="packages">
-          <div className="section-kicker">
-            <span className="num">08</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_162") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_163") }} />
           <div className="tbl-wrap">
@@ -678,9 +638,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ SERVICES ============ */}
         <section className="lesson" id="services">
-          <div className="section-kicker">
-            <span className="num">09</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_207") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_208") }} />
           <div className="callout" dangerouslySetInnerHTML={{ __html: t("t_209") }} />
@@ -798,9 +755,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ QUIZ ============ */}
         <section className="lesson" id="quiz">
-          <div className="section-kicker">
-            <span className="num">✓</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_244") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_245") }} />
 
@@ -813,9 +767,6 @@ const Class1 = React.memo(() => {
 
         {/* ============ CHEATSHEET ============ */}
         <section className="lesson" id="cheatsheet">
-          <div className="section-kicker">
-            <span className="num">📋</span><span className="line"></span>
-          </div>
           <h2 className="section-title" dangerouslySetInnerHTML={{ __html: t("t_20") }} />
           <p dangerouslySetInnerHTML={{ __html: t("t_246") }} />
           <div className="cheat-grid">

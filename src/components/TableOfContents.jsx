@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { useI18n } from "../context/I18nContext";
 import { useSetContext } from "../context/SetContext";
 import { INT191, INT191_CLASSES } from "../data/int191";
-import { Circle, CheckCircle2, XCircle } from "lucide-react";
+import { COURSES } from "../data/courses";
+import { INT182, INT182_CLASSES, INT182_CHEATSHEET } from "../data/int182";
+import { INT161, INT161_CLASSES, INT161_WALKTHROUGH, INT161_SIMULATION } from "../data/int161";
+import { Circle, CheckCircle2, XCircle, Download } from "lucide-react";
 
 const toc2_th = [
   { href: "#intro", label: "บทนำ" },
@@ -229,6 +232,18 @@ const TableOfContents = () => {
   const location = useLocation();
   const isINT182 = location.pathname.startsWith("/int182");
   const isINT144 = location.pathname.startsWith("/int144");
+  const isINT161 = location.pathname.startsWith("/int161");
+  const int161Class = INT161_CLASSES.find((n) => location.pathname.includes(`/int161/class${n}`));
+  const standalones = [
+    ["walkthrough", INT161_WALKTHROUGH],
+    ["simulation", INT161_SIMULATION],
+  ];
+  const course = location.pathname.split("/")[1];
+  const pages = COURSES[course] || [];
+  const standaloneSlug = standalones.find(([slug]) => location.pathname === `/int161/${slug}`)?.[0];
+  const standalone = standalones.find(([slug]) => slug === standaloneSlug)?.[1];
+  const pdfSlug = standaloneSlug ?? (int161Class && `class${int161Class}`);
+  const int182Class = INT182_CLASSES.find((n) => location.pathname === `/int182/class${n}`);
   const isINT191 = location.pathname.startsWith("/int191");
   const int191Class = INT191_CLASSES.find((n) => location.pathname.includes(`/int191/class${n}`));
   const isInt144C1 = location.pathname.includes("/int144/class1");
@@ -251,7 +266,6 @@ const TableOfContents = () => {
   const toc4 = currentLang === "en" ? toc4_en : toc4_th;
   const toc5 = currentLang === "en" ? toc5_en : toc5_th;
 
-  const isINT134 = location.pathname.includes("/int134");
 
   const renderNavLinks = () => (
     <div
@@ -263,10 +277,6 @@ const TableOfContents = () => {
         gap: "8px",
       }}
     >
-      <div className="toc-title" style={{ marginTop: 0 }}>
-        Settings & Navigation
-      </div>
-
       <div
         className="lang-switcher"
         style={{
@@ -344,254 +354,34 @@ const TableOfContents = () => {
         }}
       />
 
-      {isINT134 && (
-        <>
+      {pages.map(([slug, en, th]) => {
+        const to = `/${course}/${slug}`;
+        return (
           <Link
-            to="/int134/class1"
-            className={`class-pill ${location.pathname.includes("class1") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-            dangerouslySetInnerHTML={tHtml("t_3")}
-          />
-          <Link
-            to="/int134/class2"
-            className={`class-pill ${location.pathname.includes("class2") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-            dangerouslySetInnerHTML={tHtml("t_4")}
-          />
-          <Link
-            to="/int134/class3"
-            className={`class-pill ${location.pathname.includes("class3") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-            dangerouslySetInnerHTML={tHtml("t_5")}
-          />
-          <Link
-            to="/int134/class4"
-            className={`class-pill ${location.pathname.includes("class4") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-            dangerouslySetInnerHTML={tHtml("t_6")}
-          />
-          <Link
-            to="/int134/class5"
-            className={`class-pill ${location.pathname.includes("class5") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-            dangerouslySetInnerHTML={tHtml("t_7")}
-          />
-          <Link
-            to="/int134/set1"
-            className={`class-pill ${location.pathname.includes("set1") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
+            key={slug}
+            to={to}
+            className={`class-pill ${location.pathname === to ? "active" : ""}`}
+            style={{ textDecoration: "none", width: "100%", boxSizing: "border-box" }}
           >
-            {currentLang === "en" ? "Set 1: Processes" : "แบบฝึก 1: Processes"}
+            {currentLang === "en" ? en : th}
           </Link>
-          <Link
-            to="/int134/set2"
-            className={`class-pill ${location.pathname.includes("set2") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en" ? "Set 2: Frontend" : "แบบฝึก 2: Frontend"}
-          </Link>
-          <Link
-            to="/int134/set3"
-            className={`class-pill ${location.pathname.includes("set3") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en" ? "Set 3: Backend" : "แบบฝึก 3: Backend"}
-          </Link>
-          <Link
-            to="/int134/set4"
-            className={`class-pill ${location.pathname.includes("set4") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en" ? "Set 4: Proxy" : "แบบฝึก 4: Proxy"}
-          </Link>
-        </>
-      )}
-
-      {isINT182 && (
-        <>
-          <Link
-            to="/int182/class1"
-            className={`class-pill ${location.pathname.includes("class1") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en" ? "Class 1: Intro to DS" : "คลาส 1: บทนำ DS"}
-          </Link>
-          <Link
-            to="/int182/class2"
-            className={`class-pill ${location.pathname.includes("class2") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en"
-              ? "Class 2: EDA & Modeling"
-              : "คลาส 2: EDA และสร้างโมเดล"}
-          </Link>
-          <Link
-            to="/int182/class3"
-            className={`class-pill ${location.pathname.includes("class3") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en"
-              ? "Class 3: Decision Trees"
-              : "คลาส 3: Decision Trees"}
-          </Link>
-          <Link
-            to="/int182/class4"
-            className={`class-pill ${location.pathname.includes("class4") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en"
-              ? "Class 4: Association Rules"
-              : "คลาส 4: Association Rules"}
-          </Link>
-          <Link
-            to="/int182/class5"
-            className={`class-pill ${location.pathname.includes("class5") ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en" ? "Class 5: K-Means" : "คลาส 5: K-Means"}
-          </Link>
-        </>
-      )}
-      {isINT191 &&
-        INT191_CLASSES.map((n) => (
-          <Link
-            key={n}
-            to={`/int191/class${n}`}
-            className={`class-pill ${int191Class === n ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en" ? `Class ${n}: ` : `คลาส ${n}: `}
-            {INT191[n].title}
-          </Link>
-        ))}
-      {isINT144 && (
-        <>
-          <Link
-            to="/int144/class1"
-            className={`class-pill ${isInt144C1 ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en"
-              ? "Class 1: Agile & Scrum Concepts"
-              : "คลาส 1: Agile และแนวคิด Scrum"}
-          </Link>
-          <Link
-            to="/int144/class2"
-            className={`class-pill ${isInt144C2 ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en"
-              ? "Class 2: Scrum Overview"
-              : "คลาส 2: Scrum Overview"}
-          </Link>
-          <Link
-            to="/int144/class3"
-            className={`class-pill ${isInt144C3 ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en"
-              ? "Class 3: Product Backlog"
-              : "คลาส 3: Product Backlog"}
-          </Link>
-          <Link
-            to="/int144/class4"
-            className={`class-pill ${isInt144C4 ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en"
-              ? "Class 4: Scrum Sprints"
-              : "คลาส 4: Scrum Sprints"}
-          </Link>
-          <Link
-            to="/int144/class5"
-            className={`class-pill ${isInt144C5 ? "active" : ""}`}
-            style={{
-              textDecoration: "none",
-              width: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {currentLang === "en"
-              ? "Class 5: Scrum Values & Team"
-              : "คลาส 5: Scrum Values & Team"}
-          </Link>
-        </>
+        );
+      })}
+      {isINT161 && pdfSlug && (
+        <div style={{ display: "flex", gap: "8px", width: "100%" }}>
+          {(currentLang === "en" ? ["en", "th"] : ["th", "en"]).map((l) => (
+            <a
+              key={l}
+              className="class-pill"
+              href={`${import.meta.env.BASE_URL}pdf/int161/${pdfSlug}.${l}.pdf`}
+              target="_blank"
+              rel="noreferrer"
+              style={{ textDecoration: "none", flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", boxSizing: "border-box" }}
+            >
+              <Download size={14} /> PDF {l.toUpperCase()}
+            </a>
+          ))}
+        </div>
       )}
     </div>
   );
@@ -599,10 +389,26 @@ const TableOfContents = () => {
   let tocTitle;
   let tocList;
 
-  if (isINT191) {
+  if (isINT161) {
+    if (standalone) {
+      tocTitle = standalone.title;
+      tocList = standalone.sections.map(([id, label]) => (
+        <li key={id}>
+          <a href={`#${id}`}>{label}</a>
+        </li>
+      ));
+    } else if (int161Class) {
+      tocTitle =
+        INT161[int161Class].title;
+      tocList = INT161[int161Class].sections.map(([id, label]) => (
+        <li key={id}>
+          <a href={`#${id}`}>{label}</a>
+        </li>
+      ));
+    }
+  } else if (isINT191) {
     if (int191Class) {
       tocTitle =
-        (currentLang === "en" ? `Class ${int191Class} · ` : `สารบัญคลาส ${int191Class} · `) +
         INT191[int191Class].title;
       tocList = INT191[int191Class].sections.map(([id, label]) => (
         <li key={id}>
@@ -614,8 +420,8 @@ const TableOfContents = () => {
     if (isInt144C1) {
       tocTitle =
         currentLang === "en"
-          ? "Class 1 · Agile & Scrum Concepts"
-          : "สารบัญคลาส 1 · Agile และแนวคิด Scrum";
+          ? "Agile & Scrum Concepts"
+          : "Agile และแนวคิด Scrum";
       tocList = (
         currentLang === "en" ? toc_int144_c1_en : toc_int144_c1_th
       ).map((item) => (
@@ -626,8 +432,8 @@ const TableOfContents = () => {
     } else if (isInt144C5) {
       tocTitle =
         currentLang === "en"
-          ? "Class 5 · Scrum Values & Team"
-          : "สารบัญคลาส 5 · Scrum Values & Team";
+          ? "Scrum Values & Team"
+          : "Scrum Values & Team";
       tocList = (
         currentLang === "en" ? toc_int144_c5_en : toc_int144_c5_th
       ).map((item) => (
@@ -638,8 +444,8 @@ const TableOfContents = () => {
     } else if (isInt144C4) {
       tocTitle =
         currentLang === "en"
-          ? "Class 4 · Scrum Sprints"
-          : "สารบัญคลาส 4 · Scrum Sprints";
+          ? "Scrum Sprints"
+          : "Scrum Sprints";
       tocList = (
         currentLang === "en" ? toc_int144_c4_en : toc_int144_c4_th
       ).map((item) => (
@@ -650,8 +456,8 @@ const TableOfContents = () => {
     } else if (isInt144C3) {
       tocTitle =
         currentLang === "en"
-          ? "Class 3 · Product Backlog"
-          : "สารบัญคลาส 3 · Product Backlog";
+          ? "Product Backlog"
+          : "Product Backlog";
       tocList = (
         currentLang === "en" ? toc_int144_c3_en : toc_int144_c3_th
       ).map((item) => (
@@ -662,8 +468,8 @@ const TableOfContents = () => {
     } else if (isInt144C2) {
       tocTitle =
         currentLang === "en"
-          ? "Class 2 · Scrum Overview"
-          : "สารบัญคลาส 2 · Scrum Overview";
+          ? "Scrum Overview"
+          : "Scrum Overview";
       tocList = (
         currentLang === "en" ? toc_int144_c2_en : toc_int144_c2_th
       ).map((item) => (
@@ -673,11 +479,26 @@ const TableOfContents = () => {
       ));
     }
   } else if (isINT182) {
-    if (location.pathname.includes("class1")) {
+    if (location.pathname === "/int182/cheatsheet") {
+      tocTitle = INT182_CHEATSHEET.title;
+      tocList = INT182_CHEATSHEET.sections.map(([id, label]) => (
+        <li key={id}>
+          <a href={`#${id}`}>{label}</a>
+        </li>
+      ));
+    } else if (int182Class) {
+      tocTitle =
+        INT182[int182Class].title;
+      tocList = INT182[int182Class].sections.map(([id, label]) => (
+        <li key={id}>
+          <a href={`#${id}`}>{label}</a>
+        </li>
+      ));
+    } else if (location.pathname === "/int182/class1") {
       tocTitle =
         currentLang === "en"
-          ? "Class 1 · Intro to DS & AI"
-          : "สารบัญคลาส 1 · บทนำสู่ DS & AI";
+          ? "Intro to DS & AI"
+          : "บทนำสู่ DS & AI";
       tocList = (
         currentLang === "en" ? toc_int182_c1_en : toc_int182_c1_th
       ).map((item) => (
@@ -688,8 +509,8 @@ const TableOfContents = () => {
     } else if (location.pathname.includes("class2")) {
       tocTitle =
         currentLang === "en"
-          ? "Class 2 · EDA & Modeling"
-          : "สารบัญคลาส 2 · การสำรวจข้อมูลและสร้างโมเดล";
+          ? "EDA & Modeling"
+          : "การสำรวจข้อมูลและสร้างโมเดล";
       tocList = (
         currentLang === "en" ? toc_int182_c2_en : toc_int182_c2_th
       ).map((item) => (
@@ -700,8 +521,8 @@ const TableOfContents = () => {
     } else if (location.pathname.includes("class3")) {
       tocTitle =
         currentLang === "en"
-          ? "Class 3 · Decision Trees"
-          : "สารบัญคลาส 3 · Decision Trees";
+          ? "Decision Trees"
+          : "Decision Trees";
       tocList = (
         currentLang === "en" ? toc_int182_c3_en : toc_int182_c3_th
       ).map((item) => (
@@ -712,8 +533,8 @@ const TableOfContents = () => {
     } else if (location.pathname.includes("class4")) {
       tocTitle =
         currentLang === "en"
-          ? "Class 4 · Association Rules"
-          : "สารบัญคลาส 4 · กฎความสัมพันธ์";
+          ? "Association Rules"
+          : "กฎความสัมพันธ์";
       tocList = (
         currentLang === "en" ? toc_int182_c4_en : toc_int182_c4_th
       ).map((item) => (
@@ -724,8 +545,8 @@ const TableOfContents = () => {
     } else if (location.pathname.includes("class5")) {
       tocTitle =
         currentLang === "en"
-          ? "Class 5 · K-Means Clustering"
-          : "สารบัญคลาส 5 · K-Means Clustering";
+          ? "K-Means Clustering"
+          : "K-Means Clustering";
       tocList = (
         currentLang === "en" ? toc_int182_c5_en : toc_int182_c5_th
       ).map((item) => (
@@ -739,8 +560,8 @@ const TableOfContents = () => {
     if (isClass5) {
       tocTitle =
         currentLang === "en"
-          ? "Class 5 · Reverse Proxy + CORS"
-          : "สารบัญคลาส 5 · Reverse Proxy + CORS";
+          ? "Reverse Proxy + CORS"
+          : "Reverse Proxy + CORS";
       tocList = toc5.map((item) => (
         <li key={item.href}>
           <a href={item.href}>{item.label}</a>
@@ -749,8 +570,8 @@ const TableOfContents = () => {
     } else if (isClass4) {
       tocTitle =
         currentLang === "en"
-          ? "Class 4 · Backend + DBMS"
-          : "สารบัญคลาส 4 · Backend + DBMS";
+          ? "Backend + DBMS"
+          : "Backend + DBMS";
       tocList = toc4.map((item) => (
         <li key={item.href}>
           <a href={item.href}>{item.label}</a>
@@ -759,8 +580,8 @@ const TableOfContents = () => {
     } else if (isClass3) {
       tocTitle =
         currentLang === "en"
-          ? "Class 3 · Deploy Static Web"
-          : "สารบัญคลาส 3 · Deploy Static Web";
+          ? "Deploy Static Web"
+          : "Deploy Static Web";
       tocList = toc3.map((item) => (
         <li key={item.href}>
           <a href={item.href}>{item.label}</a>
@@ -769,8 +590,8 @@ const TableOfContents = () => {
     } else if (isSet1) {
       tocTitle =
         currentLang === "en"
-          ? "Set 1 · Service Management"
-          : "แบบฝึก 1 · การจัดการบริการ";
+          ? "Service Management"
+          : "การจัดการบริการ";
       tocList = [
         {
           href: "#T1",
@@ -918,8 +739,8 @@ const TableOfContents = () => {
     } else if (isSet2) {
       tocTitle =
         currentLang === "en"
-          ? "Set 2 · Frontend Deploy"
-          : "แบบฝึก 2 · การ Deploy Frontend";
+          ? "Frontend Deploy"
+          : "การ Deploy Frontend";
       tocList = [
         {
           href: "#T1",
@@ -1049,8 +870,8 @@ const TableOfContents = () => {
     } else if (isSet3) {
       tocTitle =
         currentLang === "en"
-          ? "Set 3 · Backend & DB"
-          : "แบบฝึก 3 · Backend & DB";
+          ? "Backend & DB"
+          : "Backend & DB";
       tocList = [
         {
           href: "#T1",
@@ -1182,14 +1003,14 @@ const TableOfContents = () => {
     } else if (isSet4) {
       tocTitle =
         currentLang === "en"
-          ? "Set 4 · Reverse Proxy"
-          : "แบบฝึก 4 · Reverse Proxy";
+          ? "Reverse Proxy"
+          : "Reverse Proxy";
       tocList = [];
     } else if (isClass2) {
       tocTitle =
         currentLang === "en"
-          ? "Class 2 · Managing Processes"
-          : "สารบัญคลาส 2 · Managing Processes";
+          ? "Managing Processes"
+          : "Managing Processes";
       tocList = toc2.map((item) => (
         <li key={item.href}>
           <a href={item.href}>{item.label}</a>
@@ -1239,6 +1060,13 @@ const TableOfContents = () => {
       );
     }
   }
+
+  // The title text is read from the rendered sidebar heading, which can be a translated element.
+  useEffect(() => {
+    const t = document.querySelector(".toc-title")?.textContent.trim();
+    const code = location.pathname.split("/")[1]?.toUpperCase();
+    document.title = t ? `${code} ${t} | OrLor` : "OrLor";
+  }, [location.pathname, currentLang]);
 
   return (
     <aside className="sidebar" id="sidebar">

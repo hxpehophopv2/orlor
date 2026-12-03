@@ -1,10 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { SprintStart, ReadyVsDone, CapacityCalc, ForecastPack, CarOption, WaterfallVsSlices, TaskBoard } from '../components/INT144Visuals';
-import {
-  Quote, FileText, Target, Users, HelpCircle, ShieldAlert, AlertTriangle, CheckCircle2, Flag,
-  ListChecks, Gauge, FlaskConical, Workflow, Swords, Layers, Bug, Wrench, Hammer,
-} from 'lucide-react';
+import { Quote, FileText, HelpCircle, ShieldAlert, AlertTriangle, CheckCircle2, Gauge, Hammer } from 'lucide-react';
 
 const iconRow = { display: 'flex', alignItems: 'center', gap: '8px' };
 const grid = (min) => ({ gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))` });
@@ -134,28 +131,11 @@ export default function INT144_Class4() {
     <main ref={mainRef} className="int144-theme">
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">INT144 · Agile Software Development</span>
         <h1>Scrum Sprints</h1>
-        <p className="lede">
-          {en
-            ? 'How a Sprint is set up, how a team plans one with real capacity numbers, and how work flows during execution.'
-            : 'Sprint ตั้งขึ้นอย่างไร ทีมวางแผนด้วยตัวเลข capacity จริงอย่างไร และงานไหลอย่างไรระหว่าง execution'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#sprint">The Sprint</a>
-          <a className="hero-chip" href="#planning">Sprint Planning</a>
-          <a className="hero-chip" href="#capacity">Team Capacity</a>
-          <a className="hero-chip" href="#confidence">Acquire Confidence</a>
-          <a className="hero-chip" href="#forecast">Forecast</a>
-          <a className="hero-chip" href="#execution">Sprint Execution</a>
-          <a className="hero-chip" href="#board">Task Board & Daily Scrum</a>
-          <a className="hero-chip" href="#debt">Technical Debt</a>
-        </div>
       </div>
 
       {/* 01 SPRINT */}
       <section className="lesson" id="sprint">
-        <div className="section-kicker"><span className="num">01</span><span className="line"></span></div>
         <h2 className="section-title">The Sprint</h2>
         <p>
           {en
@@ -183,7 +163,7 @@ export default function INT144_Class4() {
         </h3>
         <div className="compare-grid" style={grid(260)}>
           <div className="compare-card">
-            <h4 style={iconRow}><Target size={18} /> {en ? 'What it gives' : 'สิ่งที่ได้'}</h4>
+            <h4>{en ? 'What it gives' : 'สิ่งที่ได้'}</h4>
             <ul style={list}>
               <li>{en ? 'Flexibility: several ways to reach the goal.' : 'ความยืดหยุ่น มีหลายวิธีไปถึงเป้า'}</li>
               <li>{en ? 'Focus: everyone knows what increment this round ends with.' : 'โฟกัส ทุกคนรู้ว่ารอบนี้จบด้วย increment อะไร'}</li>
@@ -191,7 +171,7 @@ export default function INT144_Class4() {
             </ul>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Flag size={18} /> {en ? 'Who sets it' : 'ใครกำหนด'}</h4>
+            <h4>{en ? 'Who sets it' : 'ใครกำหนด'}</h4>
             <p>{en ? 'The PO sets the Initial Sprint Goal, since the PO is accountable for value. It is only a starting point. The goal that comes out of Sprint Planning is the agreed one.' : 'PO กำหนด Initial Sprint Goal เพราะ accountable ต่อ value เป็นแค่จุดตั้งต้น เป้าที่ออกจาก Sprint Planning คือเป้าที่ตกลงร่วมกัน'}</p>
           </div>
         </div>
@@ -238,7 +218,6 @@ export default function INT144_Class4() {
 
       {/* 02 PLANNING */}
       <section className="lesson" id="planning">
-        <div className="section-kicker"><span className="num">02</span><span className="line"></span></div>
         <h2 className="section-title">Sprint Planning</h2>
         <p>
           {en
@@ -251,15 +230,15 @@ export default function INT144_Class4() {
         </ul>
         <div className="compare-grid" style={grid(250)}>
           <div className="compare-card">
-            <h4 style={iconRow}><HelpCircle size={18} /> Why</h4>
+            <h4>Why</h4>
             <p>{en ? 'The PO brings the Initial Sprint Goal: how the product adds value in this Sprint. It may be adjusted at the start of planning.' : 'PO นำ Initial Sprint Goal มา คือผลิตภัณฑ์จะเพิ่ม value ใน Sprint นี้อย่างไร อาจถูกปรับตอนเริ่ม planning'}</p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><HelpCircle size={18} /> What</h4>
+            <h4>What</h4>
             <p>{en ? 'The Developers work diligently to find what they can deliver. If the team says "PBI 1 and 2" in under 5 minutes, that is not planning, since they have not seen the tasks. The result is a commitment.' : 'Developers ทำงานอย่างขยันขันแข็งเพื่อหาว่าส่งมอบอะไรได้ ถ้าตอบ "PBI 1 กับ 2" ใน 5 นาที ไม่ใช่การวางแผน เพราะยังไม่เห็นงานย่อย ผลลัพธ์คือ commitment'}</p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><HelpCircle size={18} /> How</h4>
+            <h4>How</h4>
             <p>{en ? 'Break each chosen PBI into tasks. Together they are the Sprint Backlog. Who does which task is decided as the work happens.' : 'แตกแต่ละ PBI เป็น task รวมกันเป็น Sprint Backlog ใครทำ task ไหนตัดสินตอนทำงานจริง'}</p>
           </div>
         </div>
@@ -412,7 +391,6 @@ export default function INT144_Class4() {
 
       {/* 03 CAPACITY */}
       <section className="lesson" id="capacity">
-        <div className="section-kicker"><span className="num">03</span><span className="line"></span></div>
         <h2 className="section-title">Team Capacity</h2>
         <p>
           {en
@@ -468,7 +446,6 @@ export default function INT144_Class4() {
 
       {/* 04 CONFIDENCE */}
       <section className="lesson" id="confidence">
-        <div className="section-kicker"><span className="num">04</span><span className="line"></span></div>
         <h2 className="section-title">Acquire Confidence</h2>
         <p>{en ? 'Break each PBI into tasks and estimate hours honestly. The buffer absorbs the wrong ones.' : 'แตกแต่ละ PBI เป็น task และประเมินชั่วโมงตามจริง ให้ buffer รับส่วนที่พลาด'}</p>
         <ul>
@@ -477,7 +454,7 @@ export default function INT144_Class4() {
         </ul>
         <div className="compare-grid" style={grid(280)}>
           <div className="compare-card" style={{ borderColor: 'var(--orange)' }}>
-            <h4 style={iconRow}><ListChecks size={18} /> {en ? 'Selecting PBIs' : 'การเลือก PBI'}</h4>
+            <h4>{en ? 'Selecting PBIs' : 'การเลือก PBI'}</h4>
             <ul style={list}>
               <li>{en ? 'Pick in order, following the Sprint Goal.' : 'หยิบตามลำดับ ตาม Sprint Goal'}</li>
               <li><strong>"Don't start what you cannot finish."</strong>{en ? ' Back end alone cannot take feedback, front end alone shows mock data.' : ' back end อย่างเดียวเก็บฟีดแบ็กไม่ได้ front end อย่างเดียวโชว์แต่ข้อมูลปลอม'}</li>
@@ -485,7 +462,7 @@ export default function INT144_Class4() {
             </ul>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><ShieldAlert size={18} /> {en ? 'Acquiring confidence' : 'การสร้างความมั่นใจ'}</h4>
+            <h4>{en ? 'Acquiring confidence' : 'การสร้างความมั่นใจ'}</h4>
             <ul style={list}>
               <li>{en ? 'The commitment must be appropriate and realistic.' : 'commitment ต้องเหมาะสมและเกิดขึ้นได้จริง'}</li>
               <li>{en ? 'Problems hide until you split into tasks, so splitting is design and just-in-time planning.' : 'ปัญหาซ่อนอยู่จนกว่าจะแตกเป็น task การแตกจึงเป็นการออกแบบและวางแผนแบบ just-in-time'}</li>
@@ -514,7 +491,7 @@ export default function INT144_Class4() {
         </p>
         <div className="compare-grid" style={grid(280)}>
           <div className="compare-card">
-            <h4 style={iconRow}><Wrench size={18} /> Technical spike</h4>
+            <h4>Technical spike</h4>
             <p>{en ? 'Answers "how do we build this?". If you have done it before, no spike.' : 'ตอบว่าจะสร้างอย่างไร ถ้าเคยทำแล้วไม่ต้องมี spike'}</p>
             <ul style={list}>
               <li>How to display date/time in local timezone? Not showing US time to a US user just because the server is elsewhere.</li>
@@ -524,7 +501,7 @@ export default function INT144_Class4() {
             </ul>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><FlaskConical size={18} /> Functional spike</h4>
+            <h4>Functional spike</h4>
             <p>{en ? 'New this year. About how the system should behave. A requirement says "safe and easy to use": study how, such as keeping a token and deciding how long a session lasts (half a year on a locked phone, 30 minutes on a shared machine).' : 'ใหม่ปีนี้ เกี่ยวกับว่าระบบควรทำงานอย่างไร requirement บอก "ปลอดภัยและใช้งานง่าย" ต้องศึกษาว่าทำอย่างไร เช่นเก็บ token และกำหนดอายุ session (ครึ่งปีบนมือถือที่ล็อกเครื่อง 30 นาทีบนเครื่องสาธารณะ)'}</p>
             <ul style={list}>
               <li>{en ? 'How do we offer a cancelled slot to the waiting list without two patients both accepting it?' : 'จะเสนอ slot ที่ถูกยกเลิกให้คนในคิวรอโดยไม่ให้สองคนรับพร้อมกันได้อย่างไร'}</li>
@@ -541,7 +518,6 @@ export default function INT144_Class4() {
 
       {/* 05 FORECAST */}
       <section className="lesson" id="forecast">
-        <div className="section-kicker"><span className="num">05</span><span className="line"></span></div>
         <h2 className="section-title">Capacity and Forecast</h2>
         <p>{en ? 'Put capacity and stories together. The hours are the slide\'s example.' : 'เอา capacity และ stories มารวมกัน ชั่วโมงคือตัวอย่างจากสไลด์'}</p>
         <ForecastPack en={en} />
@@ -599,7 +575,6 @@ export default function INT144_Class4() {
 
       {/* 06 EXECUTION */}
       <section className="lesson" id="execution">
-        <div className="section-kicker"><span className="num">06</span><span className="line"></span></div>
         <h2 className="section-title">Sprint Execution</h2>
         <p>
           {en
@@ -622,7 +597,7 @@ export default function INT144_Class4() {
             <p>{en ? 'No coordination, but someone slow may not finish, which costs value.' : 'ไม่ต้องประสานงาน แต่ถ้าใครช้าอาจทำไม่เสร็จ กระทบ value'}</p>
           </div>
           <div className="compare-card" style={{ borderColor: 'var(--orange)' }}>
-            <h4 style={iconRow}><Swords size={18} /> 2. {en ? 'Same car' : 'คันเดียวกัน'}</h4>
+            <h4>2. {en ? 'Same car' : 'คันเดียวกัน'}</h4>
             <CarOption kind="same" en={en} />
             <p>{en ? 'Everyone works on one car, then the next. The rugby scrum, and the answer for Scrum.' : 'ทุกคนทำรถคันเดียว เสร็จแล้วค่อยคันถัดไป นี่คือ rugby scrum และเป็นคำตอบของ Scrum'}</p>
           </div>
@@ -660,7 +635,7 @@ export default function INT144_Class4() {
 
         <div className="compare-grid" style={grid(280)}>
           <div className="compare-card">
-            <h4 style={iconRow}><Users size={18} /> Swarming</h4>
+            <h4>Swarming</h4>
             <p>
               {en ? 'With capacity left, do not pick up a new item. Find unfinished work and help finish it. Needs a ' : 'เมื่อมี capacity เหลือ อย่าหยิบงานใหม่ ไปช่วยงานที่ยังไม่เสร็จ ต้องมี '}
               <strong>Musketeer attitude</strong>
@@ -672,7 +647,7 @@ export default function INT144_Class4() {
             </p>
           </div>
           <div className="compare-card">
-            <h4 style={iconRow}><Workflow size={18} /> Pair programming</h4>
+            <h4>Pair programming</h4>
             <p>{en ? 'An XP practice the lecturer encourages. Extreme: only one person types and the other directs. Common: one writes code while the other reviews, or writes the test script. Debugging often takes longer than writing.' : 'แนวปฏิบัติจาก XP ที่อาจารย์ส่งเสริม แบบสุดโต่ง: คนหนึ่งพิมพ์ อีกคนสั่ง แบบทั่วไป: คนหนึ่งเขียน อีกคนรีวิวหรือเขียน test script debug มักนานกว่าเขียน'}</p>
             <ul style={list}>
               <li>{en ? 'Write, test, fix in a quick cycle.' : 'เขียน ทดสอบ แก้ วนเป็นรอบเร็ว'}</li>
@@ -691,7 +666,6 @@ export default function INT144_Class4() {
 
       {/* 07 BOARD + DAILY */}
       <section className="lesson" id="board">
-        <div className="section-kicker"><span className="num">07</span><span className="line"></span></div>
         <h2 className="section-title">Task Board & Daily Scrum</h2>
         <p>{en ? 'Tasks live on a task board (INT142 used GitHub Projects; also JIRA, Trello, ClickUp, Monday). The point is the status: To do, Doing, Done.' : 'task เก็บในบอร์ดงาน (INT142 ใช้ GitHub Projects มี JIRA, Trello, ClickUp, Monday ด้วย) ประเด็นคือสถานะ: To do, Doing, Done'}</p>
         <TaskBoard rows={board} en={en} />
@@ -786,7 +760,6 @@ export default function INT144_Class4() {
 
       {/* 08 DEBT */}
       <section className="lesson" id="debt">
-        <div className="section-kicker"><span className="num">08</span><span className="line"></span></div>
         <h2 className="section-title">Technical Debt</h2>
         <div className="callout">
           <span className="tag" style={iconRow}><HelpCircle size={14} /> {en ? 'What the lecturer said (start of Class 5)' : 'ที่อาจารย์อธิบาย (ต้นคลาส 5)'}</span>
@@ -809,9 +782,9 @@ export default function INT144_Class4() {
             : 'ความหมายกว้างขึ้นเป็นทางลัดที่รู้ว่าไม่ดีแต่ทำเพื่อส่งทัน อาจารย์นับการทดสอบไม่ครบและไม่จัด exception ด้วย เพราะทำให้เกิด fault ภายหลัง'}
         </p>
         <div className="compare-grid" style={grid(240)}>
-          <div className="compare-card"><h4 style={iconRow}><Layers size={18} /> Unfit (bad) design</h4><p>{en ? 'A design that once made sense but no longer does.' : 'การออกแบบที่เคยเหมาะสมแต่ไม่เหมาะอีกต่อไป'}</p></div>
-          <div className="compare-card"><h4 style={iconRow}><Bug size={18} /> Defect</h4><p>{en ? 'Known problems we have not invested time in removing.' : 'ปัญหาที่รู้แต่ยังไม่ได้ลงทุนเวลาแก้'}</p></div>
-          <div className="compare-card"><h4 style={iconRow}><FlaskConical size={18} /> Insufficient test coverage</h4><p>{en ? 'Areas we know need more testing but get none.' : 'ส่วนที่รู้ว่าควรทดสอบเพิ่มแต่ไม่ได้ทำ'}</p></div>
+          <div className="compare-card"><h4>Unfit (bad) design</h4><p>{en ? 'A design that once made sense but no longer does.' : 'การออกแบบที่เคยเหมาะสมแต่ไม่เหมาะอีกต่อไป'}</p></div>
+          <div className="compare-card"><h4>Defect</h4><p>{en ? 'Known problems we have not invested time in removing.' : 'ปัญหาที่รู้แต่ยังไม่ได้ลงทุนเวลาแก้'}</p></div>
+          <div className="compare-card"><h4>Insufficient test coverage</h4><p>{en ? 'Areas we know need more testing but get none.' : 'ส่วนที่รู้ว่าควรทดสอบเพิ่มแต่ไม่ได้ทำ'}</p></div>
         </div>
         <h3 className="sub-title">{en ? 'Examples' : 'ตัวอย่าง'}</h3>
         <ul>

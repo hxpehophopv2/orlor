@@ -33,7 +33,10 @@ const Header = () => {
             const isINT182 = location.pathname.includes("/int182");
             const isINT144 = location.pathname.includes("/int144");
             const isINT191 = location.pathname.includes("/int191");
-            const accentColor = isINT191
+            const isINT161 = location.pathname.includes("/int161");
+            const accentColor = isINT161
+              ? "hsl(145, 65%, 55%)"
+              : isINT191
               ? "hsl(262, 80%, 72%)"
               : isINT182
               ? "#f472b6"

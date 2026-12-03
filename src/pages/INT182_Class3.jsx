@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../context/I18nContext';
-import { Target, Split, Shuffle, GitCommit } from 'lucide-react';
+import { Split } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import Quiz from '../components/Quiz_INT182_Class3';
 import InteractiveEntropy from '../components/InteractiveEntropy';
@@ -54,28 +54,11 @@ export default function INT182_Class3() {
 
       {/* HERO */}
       <div className="hero">
-        <span className="eyebrow-badge">
-          {currentLang === 'en' ? 'INT182 · Class 3' : 'INT182 · คลาส 3'}
-        </span>
         <h1>{currentLang === 'en' ? 'Decision Trees & Classifiers' : 'Decision Trees & Classifiers'}</h1>
-        <p className="lede">
-          {currentLang === 'en' 
-            ? 'Learn how AI makes decisions and categorizes things in simple, jargon-free terms!' 
-            : 'เรียนรู้ว่า AI ตัดสินใจและแยกแยะสิ่งต่างๆ อย่างไรแบบง่ายๆ ไร้ศัพท์เทคนิค!'}
-        </p>
-        <div className="hero-chips">
-          <a className="hero-chip" href="#classifiers">{currentLang === 'en' ? 'Classifiers' : 'Classifier คืออะไร?'}</a>
-          <a className="hero-chip" href="#dt">{currentLang === 'en' ? 'Classify vs Regress' : 'การแยกประเภท vs การทำนาย'}</a>
-          <a className="hero-chip" href="#entropy">{currentLang === 'en' ? 'Entropy & IG' : 'ความมั่ว (Entropy)'}</a>
-          <a className="hero-chip" href="#id3">{currentLang === 'en' ? 'ID3 Algorithm' : 'การทำงานของ ID3'}</a>
-        </div>
       </div>
 
       {/* CLASSIFIERS */}
       <section className="lesson" id="classifiers">
-        <div className="section-kicker">
-          <span className="num">01</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'What is a Classifier?' : 'Classifier คืออะไร?'}
         </h2>
@@ -123,7 +106,7 @@ export default function INT182_Class3() {
             </p>
           </div>
           <div className="compare-card" style={{ gridColumn: '1 / -1' }}>
-            <h4 style={{ color: 'var(--orange)' }}>Decision Trees (DT)</h4>
+            <h4>Decision Trees (DT)</h4>
             <p>
               {currentLang === 'en' 
                 ? 'Asks a series of Yes/No questions until it reaches a conclusion (like the 20 Questions game!).' 
@@ -135,9 +118,6 @@ export default function INT182_Class3() {
 
       {/* DT */}
       <section className="lesson" id="dt">
-        <div className="section-kicker">
-          <span className="num">02</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'What can a Decision Tree do?' : 'Decision Tree (ต้นไม้ตัดสินใจ) ทำอะไรได้บ้าง?'}
         </h2>
@@ -150,7 +130,7 @@ export default function INT182_Class3() {
 
         <div className="compare-grid" style={{ marginBottom: '2rem' }}>
           <div className="compare-card">
-            <h4 style={{ color: 'var(--orange)' }}><Split size={18} /> Classification</h4>
+            <h4>Classification</h4>
             <p style={{ marginBottom: '1rem' }}>
               {currentLang === 'en' ? 'Sorts data into categories (target is a category).' : 'ใช้แยกของออกเป็นกลุ่มๆ (คำตอบเป็น หมวดหมู่)'}
             </p>
@@ -160,7 +140,7 @@ export default function INT182_Class3() {
             </div>
           </div>
           <div className="compare-card">
-            <h4 style={{ color: 'var(--orange)' }}><Target size={18} /> Regression</h4>
+            <h4>Regression</h4>
             <p style={{ marginBottom: '1rem' }}>
               {currentLang === 'en' ? 'Predicts a numeric value (target is a number).' : 'ใช้ทำนายตัวเลข (คำตอบเป็น ตัวเลข)'}
             </p>
@@ -174,9 +154,6 @@ export default function INT182_Class3() {
 
       {/* ENTROPY */}
       <section className="lesson" id="entropy">
-        <div className="section-kicker">
-          <span className="num">03</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Entropy & Information Gain' : 'ความมั่ว (Entropy) และ Information Gain'}
         </h2>
@@ -228,9 +205,6 @@ export default function INT182_Class3() {
 
       {/* ID3 */}
       <section className="lesson" id="id3">
-        <div className="section-kicker">
-          <span className="num">04</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'How the ID3 Algorithm Works' : 'ID3 Algorithm ทำงานยังไง?'}
         </h2>
@@ -241,7 +215,7 @@ export default function INT182_Class3() {
             : 'นี่คือขั้นตอนที่คอมพิวเตอร์ใช้สร้าง Decision Tree แบบทีละสเต็ป:'}
         </p>
 
-        <div className="callout" style={{ borderLeftColor: 'var(--orange)' }}>
+        <div className="callout">
           <ol style={{ margin: 0, paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <li>{currentLang === 'en' ? 'Start with the full dataset at the top (Root Node).' : 'เริ่มต้นที่ข้อมูลทั้งหมด (Root Node)'}</li>
             <li>{currentLang === 'en' ? 'Calculate the Entropy of the current group.' : 'คำนวณหาความมั่ว (Entropy) ของข้อมูลตอนนี้'}</li>
@@ -260,9 +234,6 @@ export default function INT182_Class3() {
 
       {/* QUIZ SECTION */}
       <section className="lesson" id="quiz">
-        <div className="section-kicker">
-          <span className="num">05</span><span className="line"></span>
-        </div>
         <h2 className="section-title">
           {currentLang === 'en' ? 'Self-Test Quiz' : 'ทดสอบความเข้าใจ'}
         </h2>

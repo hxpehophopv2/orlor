@@ -40,8 +40,8 @@ const quizData = [
   {
     q: "5. สั่ง sudo systemctl disable cron ตอนที่ cron กำลัง active อยู่ เช็คสถานะทันทีจะเห็นอะไร?",
     options: [
-      {t:"active — เพราะ disable ไม่ได้หยุดโพรเซสที่รันอยู่ตอนนี้", correct:true},
-      {t:"inactive — เพราะ disable ทำให้หยุดทำงานทันที", correct:false}
+      {t:"active, เพราะ disable ไม่ได้หยุดโพรเซสที่รันอยู่ตอนนี้", correct:true},
+      {t:"inactive, เพราะ disable ทำให้หยุดทำงานทันที", correct:false}
     ],
     explain: "disable ควบคุมแค่ 'จะเปิดตอนบูตครั้งหน้าไหม' เท่านั้น ไม่ได้ไปแตะสถานะการทำงานปัจจุบันเลย เซอร์วิสจึงยัง active อยู่จนกว่าจะสั่ง stop หรือ reboot เครื่อง"
   },

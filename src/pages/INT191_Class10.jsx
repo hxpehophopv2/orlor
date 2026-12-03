@@ -12,13 +12,8 @@ export default function INT191_Class10() {
   const { currentLang } = useI18n();
   const en = currentLang === 'en';
   const t = (a, b) => rich(en ? a : b, en);
-  const { title, lede, sections } = INT191[10];
-  const head = (i) => (
-    <>
-      <div className="section-kicker"><span className="num">{String(i + 1).padStart(2, '0')}</span><span className="line"></span></div>
-      <h2 className="section-title">{sections[i][1]}</h2>
-    </>
-  );
+  const { title, sections } = INT191[10];
+  const head = (i) => <h2 className="section-title">{sections[i][1]}</h2>;
   const note = (Icon, tag, a, b, cls = '') => (
     <div className={`callout${cls}`}>
       <span className="tag" style={iconRow}><Icon size={14} /> {tag}</span>
@@ -29,12 +24,7 @@ export default function INT191_Class10() {
   return (
     <main className="int191-theme">
       <div className="hero">
-        <span className="eyebrow-badge">INT191 · Relational Database Concepts and Design</span>
         <h1>{title}</h1>
-        <p className="lede">{en ? lede[0] : lede[1]}</p>
-        <div className="hero-chips">
-          {sections.map(([id, label]) => <a key={id} className="hero-chip" href={`#${id}`}>{label}</a>)}
-        </div>
       </div>
 
       {/* 01 HOW */}

@@ -4,8 +4,8 @@ import { useI18n } from '../context/I18nContext';
 const quizData = [
   {
     q: {
-      th: "1. apt install nginx (Ubuntu repo) vs ติดตั้งจาก nginx.org — มีอะไรต่างกันบ้าง?",
-      en: "1. 'apt install nginx' (Ubuntu repo) vs installing from nginx.org — what's different?"
+      th: "1. apt install nginx (Ubuntu repo) vs ติดตั้งจาก nginx.org, มีอะไรต่างกันบ้าง?",
+      en: "1. 'apt install nginx' (Ubuntu repo) vs installing from nginx.org, what's different?"
     },
     options: [
       {
@@ -31,8 +31,8 @@ const quizData = [
       },
     ],
     explain: {
-      th: "Ubuntu build แพ็กเกจของตัวเอง ส่วน nginx.org ก็ build ของตัวเอง — จึงได้เวอร์ชันต่างกัน โครงสร้างไดเรกทอรีต่างกัน (/etc/nginx/sites-enabled บน Ubuntu vs /etc/nginx/conf.d บน nginx.org) และ tutorial แต่ละเว็บมักจะสมมติรูปแบบใดรูปแบบหนึ่งไว้โดยไม่ได้บอก!",
-      en: "Ubuntu packages one build and nginx.org packages another — different versions, file layouts (/etc/nginx/sites-enabled on Ubuntu vs /etc/nginx/conf.d on nginx.org), and every tutorial assumes one silently."
+      th: "Ubuntu build แพ็กเกจของตัวเอง ส่วน nginx.org ก็ build ของตัวเอง, จึงได้เวอร์ชันต่างกัน โครงสร้างไดเรกทอรีต่างกัน (/etc/nginx/sites-enabled บน Ubuntu vs /etc/nginx/conf.d บน nginx.org) และ tutorial แต่ละเว็บมักจะสมมติรูปแบบใดรูปแบบหนึ่งไว้โดยไม่ได้บอก!",
+      en: "Ubuntu packages one build and nginx.org packages another, different versions, file layouts (/etc/nginx/sites-enabled on Ubuntu vs /etc/nginx/conf.d on nginx.org), and every tutorial assumes one silently."
     }
   },
   {
@@ -64,8 +64,8 @@ const quizData = [
       },
     ],
     explain: {
-      th: "nginx จาก nginx.org จะ auto-enable ตัวเองตอนติดตั้งทันที (is-enabled แสดงเป็น enabled) แต่ตัวมันยังไม่ได้ auto-start — ดังนั้น is-active จะแสดงเป็น inactive! สองสถานะนี้เป็นอิสระต่อกัน",
-      en: "nginx from nginx.org auto-enables itself at install. But it does NOT auto-start — so is-active shows inactive! These are two independent states."
+      th: "nginx จาก nginx.org จะ auto-enable ตัวเองตอนติดตั้งทันที (is-enabled แสดงเป็น enabled) แต่ตัวมันยังไม่ได้ auto-start, ดังนั้น is-active จะแสดงเป็น inactive! สองสถานะนี้เป็นอิสระต่อกัน",
+      en: "nginx from nginx.org auto-enables itself at install. But it does NOT auto-start, so is-active shows inactive! These are two independent states."
     }
   },
   {
@@ -98,7 +98,7 @@ const quizData = [
     ],
     explain: {
       th: "Master process ต้อง bind port 80 ซึ่งเป็น privileged port (<1024 ต้องใช้ root) ส่วน worker processes มีหน้าที่อ่านไฟล์และรับส่งข้อมูล connection จริง จะ drop สิทธิ์ root ทันทีเพื่อความปลอดภัย",
-      en: "The master binds port 80 (needs root, ports <1024 require root). Workers handle actual file reading and client connections — they drop root immediately for security."
+      en: "The master binds port 80 (needs root, ports <1024 require root). Workers handle actual file reading and client connections, they drop root immediately for security."
     }
   },
   {
@@ -116,8 +116,8 @@ const quizData = [
       },
       {
         t: {
-          th: "Firewall บล็อก port 80 — UFW กำลัง active และยังไม่มี rule อนุญาต port 80 เข้ามา",
-          en: "Firewall blocking port 80 — UFW is active and no rule allows port 80 in"
+          th: "Firewall บล็อก port 80, UFW กำลัง active และยังไม่มี rule อนุญาต port 80 เข้ามา",
+          en: "Firewall blocking port 80, UFW is active and no rule allows port 80 in"
         },
         correct: true
       },
@@ -131,7 +131,7 @@ const quizData = [
     ],
     explain: {
       th: "curl localhost ตรวจสอบได้ว่า: (1) process รันอยู่ไหม? (2) กำลัง listen อยู่ไหม? ซึ่งถ้า curl สำเร็จคำตอบคือ ใช่ ทั้งคู่ แต่คำถามที่ 3 คือ 'มีเส้นทางจากภายนอกเข้ามาได้หรือไม่' ซึ่งเป็นเรื่องของ Firewall โดยคำสั่ง sudo ufw allow 80/tcp คือวิธีแก้ไข",
-      en: "curl localhost checks: (1) is process running? (2) is it listening? Both YES if curl works. The THIRD question — is there a path in from outside — is the firewall. 'sudo ufw allow 80/tcp' is the fix."
+      en: "curl localhost checks: (1) is process running? (2) is it listening? Both YES if curl works. The THIRD question, is there a path in from outside, is the firewall. 'sudo ufw allow 80/tcp' is the fix."
     }
   },
   {
@@ -170,7 +170,7 @@ const quizData = [
   {
     q: {
       th: "6. คุณเขียน server block ใน /etc/nginx/conf.d/site.conf เมื่อผู้ใช้เปิดผ่าน IP address ของ VM กลับได้หน้า default nginx ทำไมถึงเป็นเช่นนั้น?",
-      en: "6. You write a server block in /etc/nginx/conf.d/site.conf. A visitor uses your VM's IP address — your site shows the default nginx page, not yours. Why?"
+      en: "6. You write a server block in /etc/nginx/conf.d/site.conf. A visitor uses your VM's IP address, your site shows the default nginx page, not yours. Why?"
     },
     options: [
       {
@@ -182,8 +182,8 @@ const quizData = [
       },
       {
         t: {
-          th: "nginx อ่านไฟล์ใน conf.d ตามลำดับตัวอักษร — default.conf มาก่อน site.conf จึงเป็น default server",
-          en: "nginx reads conf.d files in alphabetical order — default.conf sorts before site.conf, so it is the default server"
+          th: "nginx อ่านไฟล์ใน conf.d ตามลำดับตัวอักษร, default.conf มาก่อน site.conf จึงเป็น default server",
+          en: "nginx reads conf.d files in alphabetical order, default.conf sorts before site.conf, so it is the default server"
         },
         correct: true
       },
@@ -197,13 +197,13 @@ const quizData = [
     ],
     explain: {
       th: "เมื่อ Host: header ไม่ตรงกับ server_name ใดๆ nginx จะเลือก DEFAULT SERVER ซึ่งก็คือ block แรกสุดที่อ่านพบสำหรับพอร์ตนั้น และเนื่องจาก nginx โหลดไฟล์ตามลำดับตัวอักษร default.conf จึงชนะ site.conf เสมอ",
-      en: "When the Host: header doesn't match any server_name, nginx uses the DEFAULT SERVER — which is the FIRST block read for that port. Files are read alphabetically, so default.conf beats site.conf."
+      en: "When the Host: header doesn't match any server_name, nginx uses the DEFAULT SERVER, which is the FIRST block read for that port. Files are read alphabetically, so default.conf beats site.conf."
     }
   },
   {
     q: {
       th: "7. เพื่อแก้ปัญหาการเลือก server block ข้างต้นโดยไม่ต้องเปลี่ยนชื่อไฟล์ ต้องเติม keyword ใดลงในบรรทัด listen?",
-      en: "7. To fix the server block selection problem WITHOUT renaming files — what one keyword do you add to your listen line?"
+      en: "7. To fix the server block selection problem WITHOUT renaming files, what one keyword do you add to your listen line?"
     },
     options: [
       {
