@@ -3,6 +3,17 @@
 // Each line is [English, Thai].
 export const CHANGELOG = [
   {
+    version: '1.1.0', date: '2026-12-06',
+    course: 'int161', added: { classes: 2 },
+    headline: ['INT161 Classes 12 and 13, Prisma and JWT login', 'INT161 คลาส 12 และ 13 Prisma และ JWT login'],
+    summary: ['Two new INT161 classes. Class 12 covers Prisma: what an ORM is, the schema and data model, generating the client, CRUD without a repository, the BigInt JSON error, and db pull. Class 13 covers JWT login: the token structure, the token lifecycle, the authenticate and authorize middleware, and role checks.', 'INT161 สองคลาสใหม่ คลาส 12 เรื่อง Prisma: ORM คืออะไร, schema และ data model, การ generate client, CRUD โดยไม่มี repository, error BigInt ใน JSON และ db pull คลาส 13 เรื่อง JWT login: โครงสร้าง token, วงจรชีวิตของ token, middleware authenticate และ authorize และการตรวจ role'],
+    shot: { alt: ['The Class 12 query translator with findUnique selected: the Class 4 repository code next to the one-line Prisma call.', 'ตัวแปลง query ในคลาส 12 เมื่อเลือก findUnique: โค้ด repository จากคลาส 4 เทียบกับ Prisma บรรทัดเดียว'], caption: ['The query translator on Class 12.', 'ตัวแปลง query ในคลาส 12'] },
+    features: [
+      ['INT161 Class 12, Prisma ORM: ORM and the layered system, the three Prisma parts, configuration, the data model, generating the client, CRUD, the BigInt error and db pull, with a query translator, a schema line inspector, a BigInt toggle and a db pull renamer.', 'INT161 คลาส 12 Prisma ORM: ORM กับ layered system, สามส่วนของ Prisma, การตั้งค่า, data model, การ generate client, CRUD, error BigInt และ db pull พร้อมตัวแปลง query ตัวอธิบายบรรทัดของ schema ตัวสลับ BigInt และตัวเปลี่ยนชื่อหลัง db pull'],
+      ['INT161 Class 13, JWT Authentication: why a login server, the login flow, JWT structure and claims, the token lifecycle, the authenticate middleware, testing with Postman, and authorize with roles, with a JWT decoder, a request gate, a token timeline and a role matrix.', 'INT161 คลาส 13 JWT Authentication: ทำไมต้องมี login server, ลำดับการ login, โครงสร้างและ claim ของ JWT, วงจรชีวิตของ token, middleware authenticate, การทดสอบด้วย Postman และ authorize ตาม role พร้อมตัวถอด JWT ตัวจำลองด่านตรวจ request ไทม์ไลน์ของ token และตารางสิทธิ์ตาม role'],
+    ],
+  },
+  {
     version: '1.0.0', date: '2026-12-03',
     course: 'int182', added: { classes: 8 },
     headline: ['Eight new classes, and ready for the exam', 'แปดคลาสใหม่ และพร้อมสำหรับสอบ'],

@@ -1,4 +1,5 @@
 // Class titles and section outlines for INT161, taken from each class slide's own headings and the lecturer transcripts.
+// Classes 10 and 11 have no source material yet, so the list jumps from 9 to 12 and 13.
 // Class 6 is a template and CRUD practice class; its transcript only opens the error topic that class 7 (slide 06) teaches.
 export const INT161 = {
   1: { title: 'Introduction',
@@ -44,6 +45,16 @@ export const INT161 = {
     lede: ['A practice run of the practical exam: the endpoints to build, how it is scored, and how to self-test offline.', 'ซ้อมสอบปฏิบัติ: endpoint ที่ต้องทำ วิธีให้คะแนน และการทดสอบเองแบบ offline'],
     sections: [
       ['format', 'Exam Format'], ['setup', 'Setup'], ['endpoints', 'Endpoints and Scoring'], ['self-test', 'Self-Testing'], ['submit', 'Submission'] ] },
+  12: { title: 'Prisma ORM',
+    lede: ['Prisma writes the repository for you: a schema describes the tables, generate builds a client, and the service calls it for CRUD.', 'Prisma เขียน repository ให้: schema อธิบายตาราง generate สร้าง client และ service เรียกใช้ทำ CRUD'],
+    sections: [
+      ['orm', 'What is an ORM'], ['parts', 'Prisma Parts'], ['config', 'Configuration'], ['model', 'The Data Model'],
+      ['client', 'Generate and Connect'], ['crud', 'CRUD with Prisma Client'], ['testing', 'Testing and BigInt'], ['db-pull', 'Introspection with db pull'] ] },
+  13: { title: 'JWT Authentication',
+    lede: ['Let an auth server handle the login, then verify its JWT in Express and allow routes by role.', 'ให้ auth server จัดการ login แล้ว verify JWT ของมันใน Express และอนุญาต route ตาม role'],
+    sections: [
+      ['why', 'Why Authentication'], ['flow', 'The Login Flow'], ['jwt', 'JWT Structure'], ['claims', 'Claims'],
+      ['lifecycle', 'Token Lifecycle'], ['authenticate', 'The authenticate Middleware'], ['postman', 'Testing with Postman'], ['authorize', 'Authorization and Roles'] ] },
 };
 // Not a class: a standalone guide to the exam project template, linked after the classes.
 export const INT161_WALKTHROUGH = { title: 'Exam Walkthrough',

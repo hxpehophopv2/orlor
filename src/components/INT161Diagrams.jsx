@@ -150,7 +150,8 @@ const LAYERS = [
   ["L5", "Database", "MySQL"],
 ];
 
-export function LayersDiagram({ en }) {
+// focus: the highlighted layer index. notes: replaces the right-hand note of a layer by its id, such as { L4: 'Prisma Client' }.
+export function LayersDiagram({ en, focus = 2, notes = {} }) {
   return (
     <Dg w={640} h={330} title={tx(en, "Layered system", "Layered system")} desc={tx(en, "Five stacked layers: client, HTTP routing, service, data access and database. Each layer talks only to its neighbour.", "ห้าชั้นซ้อนกัน: client, HTTP routing, service, data access และ database แต่ละชั้นคุยกับชั้นข้างเคียงเท่านั้น")}>
       {(m) => (
@@ -161,12 +162,31 @@ export function LayersDiagram({ en }) {
           <A m={m} d="M48,300 V24" dash />
           {LAYERS.map(([idx, name, note], i) => (
             <g key={idx}>
-              <rect x="72" y={20 + i * 56} width="548" height="56" fill={i === 2 ? "var(--orange-soft)" : i % 2 ? "var(--card)" : "var(--paper-alt)"} stroke={i === 2 ? "var(--orange-dark)" : "var(--ink-soft)"} strokeWidth="1" />
+              <rect x="72" y={20 + i * 56} width="548" height="56" fill={i === focus ? "var(--orange-soft)" : i % 2 ? "var(--card)" : "var(--paper-alt)"} stroke={i === focus ? "var(--orange-dark)" : "var(--ink-soft)"} strokeWidth="1" />
               <text x="88" y={52 + i * 56} fontSize="8.5" fontFamily={MONO} letterSpacing="0.1em" fill="var(--ink-soft)">{idx}</text>
               <text x="132" y={52 + i * 56} fontSize="13" fontWeight="600" fill="var(--ink)">{name}</text>
-              <text x="608" y={52 + i * 56} textAnchor="end" fontSize="9" fontFamily={MONO} fill="var(--ink-soft)">{note}</text>
+              <text x="608" y={52 + i * 56} textAnchor="end" fontSize="9" fontFamily={MONO} fill="var(--ink-soft)">{notes[idx] ?? note}</text>
             </g>
           ))}
+        </>
+      )}
+    </Dg>
+  );
+}
+
+/* ---------- Class 12: Prisma workflow ---------- */
+
+const PRISMA_STEPS = [["Install", "3 packages"], ["Init", "npx prisma init"], ["Model", "schema.prisma"], ["Generate", "prisma generate"], ["Use", "in the service"]];
+
+export function PrismaFlowDiagram({ en }) {
+  return (
+    <Dg w={640} h={160} title={tx(en, "Prisma workflow", "ลำดับการใช้ Prisma")} desc={tx(en, "Five steps left to right: install, init, write the model, generate, use. A dashed arrow from the model back to generate shows that every schema change needs generate again.", "ห้าขั้นจากซ้ายไปขวา: install, init, เขียน model, generate, ใช้งาน ลูกศรประจากขั้น model กลับไป generate แสดงว่าทุกครั้งที่แก้ schema ต้อง generate ใหม่")}>
+      {(m) => (
+        <>
+          {PRISMA_STEPS.slice(1).map((_, i) => <A key={i} m={m} d={`M${116 + i * 128},54 H${140 + i * 128}`} />)}
+          <A m={m} kind="acc" dash d="M320,78 V122 Q320,130 328,130 H440 Q448,130 448,122 V80" />
+          <L x={384} y={134} t="GENERATE AGAIN" />
+          {PRISMA_STEPS.map(([name, sub], i) => <N key={name} x={12 + i * 128} y={30} w={104} h={48} name={name} sub={sub} focal={i === 3} />)}
         </>
       )}
     </Dg>
@@ -325,5 +345,59 @@ export function PageFlowDiagram({ en }) {
         </>
       )}
     </Dg>
+  );
+}
+
+/* ---------- Class 13: login and refresh ---------- */
+
+export function LoginSequence({ en }) {
+  return (
+    <Seq
+      title={tx(en, "Login and one API call", "login และการเรียก API หนึ่งครั้ง")}
+      desc={tx(en, "The user opens the login page, types credentials straight into the auth server, and the client trades the returned code for an access token and a refresh token. The client then calls the API with the access token. The API fetches the public keys from the auth server, verifies the token and answers.", "ผู้ใช้เปิดหน้า login พิมพ์รหัสผ่านตรงที่ auth server และ client เอา code ที่ได้ไปแลก access token กับ refresh token จากนั้น client เรียก API ด้วย access token API ดึง public key จาก auth server verify token แล้วตอบ")}
+      legend={[["ink", false, "call"], ["ink", true, "return"], ["acc", false, "answer to client"]]}
+      actors={[
+        { name: "User", sub: "browser" },
+        { name: "Client", sub: "front end" },
+        { name: "Auth server", sub: "Keycloak", focal: true },
+        { name: "API", sub: "Express" },
+      ]}
+      msgs={[
+        [0, 1, "click Login", "call"],
+        [1, 2, "open login page", "call"],
+        [2, 0, "login form", "ret"],
+        [0, 2, "credentials", "call"],
+        [2, 1, "redirect + code", "ret"],
+        [1, 2, "code + verifier", "call"],
+        [2, 1, "access, refresh token", "ret"],
+        [1, 3, "GET + Bearer token", "call"],
+        [3, 2, "get public keys", "call"],
+        [2, 3, "JWKS", "ret"],
+        [3, 1, "200 + data", "ok"],
+      ]}
+    />
+  );
+}
+
+export function RefreshSequence({ en }) {
+  return (
+    <Seq
+      title={tx(en, "Refresh after a 401", "refresh หลังได้ 401")}
+      desc={tx(en, "The client calls the API with an expired access token and gets a 401. It sends the refresh token to the auth server, receives new tokens, and repeats the API call with the new access token.", "client เรียก API ด้วย access token ที่หมดอายุและได้ 401 จึงส่ง refresh token ไปที่ auth server ได้ token ใหม่ แล้วเรียก API ซ้ำด้วย access token ใหม่")}
+      legend={[["ink", false, "call"], ["ink", true, "return"], ["fail", true, "rejected"]]}
+      actors={[
+        { name: "Client", sub: "front end" },
+        { name: "API", sub: "Express" },
+        { name: "Auth server", sub: "Keycloak", focal: true },
+      ]}
+      msgs={[
+        [0, 1, "GET, old token", "call"],
+        [1, 0, "401", "errret"],
+        [0, 2, "refresh token", "call"],
+        [2, 0, "new tokens", "ret"],
+        [0, 1, "GET, new token", "call"],
+        [1, 0, "200 + data", "ok"],
+      ]}
+    />
   );
 }

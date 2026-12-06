@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, X, Minus } from "lucide-react";
 import { rich161 } from "./Gloss";
+import { QUERIES, SCHEMA_LINES, PULL_COLUMNS, pullLine, jsonWithBigInt, BRAND_ROW, SLIDE_JWT, decodeJwt, tamper, GATE_STEPS, GATE_SCENARIOS, gate, tokenAt, ACCESS_MIN, REFRESH_MIN, allows, ROLES, ROLE_ROUTES } from "./int161Math";
 
 // Interactive graphics for the INT161 class pages. Every graphic takes `en` (true = English labels).
 // Controls are real buttons using the shared .vis / .vis-btn rules from index.css.
@@ -892,6 +893,248 @@ export function ScoreBoard({ en }) {
           "แต่ละ endpoint ให้คะแนนแยกกัน โปรเจกต์ที่ทำได้ครึ่งเดียวก็ยังได้คะแนน ใบงานบอกว่าคะแนนเต็มคือ 100 แต่รวมแต่ละส่วนได้ 85 อีก 15 ไม่ได้แจกแจง",
         )}
       </p>
+    </div>
+  );
+}
+
+/* ---------- Class 12: Prisma ORM ---------- */
+
+const preBox = { ...mono, fontSize: "0.85rem", margin: 0, overflowX: "auto", background: "var(--paper-alt)", border: "1px solid var(--line)", borderRadius: 10, padding: 10, whiteSpace: "pre-wrap", overflowWrap: "anywhere" };
+
+export function QueryTranslator({ en }) {
+  const [sel, setSel] = useState(1);
+  const q = QUERIES[sel];
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Prisma method", "method ของ Prisma")}>
+        {QUERIES.map((x, i) => (
+          <button key={x.op} type="button" className="hero-chip vis-btn" aria-pressed={sel === i} onClick={() => setSel(i)} style={mono}>{x.op}</button>
+        ))}
+      </div>
+      <div className="vis-two" aria-live="polite">
+        <div className="vis-col"><h4>{tx(en, "Class 4 repository", "repository ในคลาส 4")}</h4><pre style={preBox}>{q.old.join("\n")}</pre></div>
+        <div className="vis-col"><h4>Prisma</h4><pre style={preBox}>{q.prisma}</pre></div>
+      </div>
+      <p className="vis-cap" aria-live="polite" style={mono}>{tx(en, "SQL, roughly: ", "SQL โดยประมาณ: ")}{q.sql}</p>
+      <p className="vis-cap" aria-live="polite"><b>{tx(en, "If the id does not exist: ", "ถ้าไม่มี id นั้น: ")}</b>{txr(en, q.missing[0], q.missing[1])}</p>
+    </div>
+  );
+}
+
+export function SchemaInspector({ en }) {
+  const [sel, setSel] = useState(3);
+  const [code, [a, b], col] = SCHEMA_LINES[sel];
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Line of the model", "บรรทัดของ model")}>
+        {SCHEMA_LINES.map(([c], i) => (
+          <button key={c} type="button" className="hero-chip vis-btn" aria-pressed={sel === i} onClick={() => setSel(i)} style={mono}>{c.split(" ")[0]}</button>
+        ))}
+      </div>
+      <pre style={preBox}>{code}</pre>
+      <div className="vis-two" aria-live="polite" style={{ marginTop: 8 }}>
+        <div className="vis-col"><h4>{tx(en, "What it says", "ความหมาย")}</h4><p className="vis-cap">{txr(en, a, b)}</p></div>
+        <div className="vis-col"><h4>{tx(en, "MySQL column", "คอลัมน์ใน MySQL")}</h4><code style={{ display: "block", overflowX: "auto", whiteSpace: "pre" }}>{col}</code></div>
+      </div>
+    </div>
+  );
+}
+
+export function BigIntToggle({ en }) {
+  const [fix, setFix] = useState(false);
+  let out, ok = true;
+  try { out = jsonWithBigInt(BRAND_ROW, fix); } catch (e) { out = e.message; ok = false; }
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "JSON replacer", "JSON replacer")}>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={!fix} onClick={() => setFix(false)}>{tx(en, "No replacer", "ไม่มี replacer")}</button>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={fix} onClick={() => setFix(true)}>{tx(en, "With replacer", "มี replacer")}</button>
+      </div>
+      <pre style={preBox}>{fix
+        ? 'app.set("json replacer", (key, value) =>\n  typeof value === "bigint" ? value.toString() : value\n);\napp.use("/brands", brandRouter);'
+        : 'app.use("/brands", brandRouter);'}</pre>
+      <div className="vis-two" aria-live="polite" style={{ marginTop: 8 }}>
+        <div className="vis-col"><h4>GET /brands/1</h4><b style={{ color: ok ? "var(--ink)" : "var(--fail)" }}>{ok ? "200 OK" : "500"}</b></div>
+        <div className="vis-col"><h4>{tx(en, "Body", "Body")}</h4><code style={{ display: "block", overflowX: "auto", whiteSpace: "pre", color: ok ? "var(--ink)" : "var(--fail)" }}>{out}</code></div>
+      </div>
+      <p className="vis-cap">{tx(en, "Toy row. The id column is a BigInt, so Prisma hands you a BigInt and res.json cannot write it. The replacer turns it into a string. Register it before the routers.", "แถวตัวอย่าง คอลัมน์ id เป็น BigInt Prisma จึงส่ง BigInt มาและ res.json เขียนไม่ได้ replacer แปลงเป็น string วางไว้ก่อน router")}</p>
+    </div>
+  );
+}
+
+export function PullRenamer({ en }) {
+  const [renamed, setRenamed] = useState(false);
+  const lines = PULL_COLUMNS.map((c) => pullLine(c, renamed));
+  const raw = PULL_COLUMNS.map((c) => pullLine(c, false));
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Model version", "model เวอร์ชัน")}>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={!renamed} onClick={() => setRenamed(false)}>{tx(en, "db pull output", "ผลจาก db pull")}</button>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={renamed} onClick={() => setRenamed(true)}>{tx(en, "After renaming", "หลังเปลี่ยนชื่อ")}</button>
+      </div>
+      <pre style={preBox} aria-live="polite">
+        {"model brands {\n"}
+        {lines.map((l, i) => <span key={i} style={{ display: "block", ...(l !== raw[i] ? HL : null) }}>{"  " + l}</span>)}
+        {"}"}
+      </pre>
+      <p className="vis-cap" aria-live="polite">
+        {renamed
+          ? tx(en, "Each renamed field keeps its column through @map, so the database does not change. Run npx prisma generate after editing.", "field ที่เปลี่ยนชื่อยังอ่านคอลัมน์เดิมผ่าน @map database จึงไม่เปลี่ยน แก้เสร็จให้รัน npx prisma generate")
+          : tx(en, "db pull copies the column names as they are, so you get country_of_origin and is_active in your JavaScript.", "db pull คัดลอกชื่อคอลัมน์ตามที่เป็น จึงได้ country_of_origin และ is_active ใน JavaScript")}
+      </p>
+    </div>
+  );
+}
+
+/* ---------- Class 13: JWT authentication ---------- */
+
+const PART_NAMES = ["Header", "Payload", "Signature"];
+const utc = (sec) => new Date(sec * 1000).toISOString().replace("T", " ").slice(0, 19) + " UTC";
+
+export function JwtDecoder({ en }) {
+  const [sel, setSel] = useState(1);
+  const [bad, setBad] = useState(false);
+  const jwt = decodeJwt(bad ? tamper(SLIDE_JWT, { sub: "admin@gmai.com" }) : SLIDE_JWT);
+  const { iat, exp } = jwt.payload;
+  const notes = [
+    tx(en, "alg is the signing algorithm. HS256 shares one secret. The class itself uses RS256, with a key pair.", "alg คืออัลกอริทึมที่ใช้ sign HS256 ใช้ secret ตัวเดียวร่วมกัน ส่วนในคลาสใช้ RS256 ซึ่งเป็น key pair"),
+    `iat: ${utc(iat)}\nexp: ${utc(exp)}\nexp - iat = ${exp - iat} s = ${(exp - iat) / 3600} h`,
+    tx(en, "Not JSON. The auth server signed header.payload. The API recomputes it and compares.", "ไม่ใช่ JSON auth server sign header.payload ไว้ API คำนวณซ้ำแล้วเทียบ"),
+  ];
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Part of the token", "ส่วนของ token")}>
+        {PART_NAMES.map((n, i) => (
+          <button key={n} type="button" className="hero-chip vis-btn" aria-pressed={sel === i} onClick={() => setSel(i)}>{n}</button>
+        ))}
+        <button type="button" className="hero-chip vis-btn" aria-pressed={bad} onClick={() => setBad(!bad)}>{tx(en, "Edit the payload", "แก้ payload")}</button>
+      </div>
+      <pre style={preBox}>
+        {jwt.parts.map((p, i) => (
+          <React.Fragment key={i}>
+            {i > 0 && "."}
+            <span style={i === sel ? HL : undefined}>{p}</span>
+          </React.Fragment>
+        ))}
+      </pre>
+      <div className="vis-two" aria-live="polite" style={{ marginTop: 8 }}>
+        <div className="vis-col">
+          <h4>{tx(en, "Decoded", "ถอดรหัสแล้ว")}</h4>
+          <pre style={{ ...preBox, background: "transparent", border: 0, padding: 0 }}>{sel === 2 ? jwt.sig : JSON.stringify(sel === 0 ? jwt.header : jwt.payload, null, 2)}</pre>
+        </div>
+        <div className="vis-col">
+          <h4>{tx(en, "Reading it", "อ่านค่า")}</h4>
+          <p className="vis-cap" style={{ whiteSpace: "pre-line", margin: 0 }}>{notes[sel]}</p>
+        </div>
+      </div>
+      <p className="vis-cap" aria-live="polite">
+        {bad
+          ? tx(en, "The payload part changed and the signature part did not. The API recomputes the signature over what it received and gets a different value, so jwtVerify rejects the token with a 401.", "ส่วน payload เปลี่ยนแต่ส่วน signature ไม่เปลี่ยน API คำนวณ signature ใหม่จากสิ่งที่ได้รับแล้วได้ค่าต่างกัน jwtVerify จึงปฏิเสธ token ด้วย 401")
+          : tx(en, "Token from the slide, an HS256 example. Anyone can read the payload, so never put a password or a secret in it.", "token จากสไลด์ เป็นตัวอย่าง HS256 ใครก็อ่าน payload ได้ จึงห้ามใส่รหัสผ่านหรือ secret ลงไป")}
+      </p>
+    </div>
+  );
+}
+
+const STEP_ICON = { pass: Check, fail: X, skip: Minus };
+const STEP_LABEL = { pass: ["passed", "ผ่าน"], fail: ["stops here", "หยุดตรงนี้"], skip: ["not reached", "ไม่ถึง"] };
+
+export function RequestGate({ en }) {
+  const [sel, setSel] = useState(0);
+  const sc = GATE_SCENARIOS[sel];
+  const states = gate(sc);
+  const ok = sc.status === 200;
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Request", "request")}>
+        {GATE_SCENARIOS.map((x, i) => (
+          <button key={x.k} type="button" className="hero-chip vis-btn" aria-pressed={sel === i} onClick={() => setSel(i)}>{tx(en, x.label[0], x.label[1])}</button>
+        ))}
+      </div>
+      <pre style={preBox}>{"app.get('/orders', authenticate, authorize('customer'), handler)"}</pre>
+      <ol aria-live="polite" style={{ listStyle: "none", margin: "8px 0", padding: 0, display: "grid", gap: 6 }}>
+        {GATE_STEPS.map(([a, b], i) => {
+          const st = states[i];
+          const Icon = STEP_ICON[st];
+          return (
+            <li key={a} style={{ display: "flex", alignItems: "center", gap: 10, borderRadius: 10, padding: "6px 10px", background: st === "fail" ? "var(--fail-bg)" : "var(--paper-alt)", color: st === "fail" ? "var(--fail)" : st === "skip" ? "var(--ink-soft)" : "var(--ink)", border: "1px solid var(--line)" }}>
+              <Icon size={16} aria-hidden="true" style={{ color: st === "pass" ? "var(--success)" : undefined, flexShrink: 0 }} />
+              <span style={{ flex: 1 }}>{tx(en, a, b)}</span>
+              <small>{tx(en, STEP_LABEL[st][0], STEP_LABEL[st][1])}</small>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="vis-two" aria-live="polite">
+        <div className="vis-col"><h4>{tx(en, "Status", "Status")}</h4><b style={{ fontSize: "1.3rem", color: ok ? "var(--success)" : "var(--fail)" }}>{sc.status}</b></div>
+        <div className="vis-col"><h4>{tx(en, "Answer", "คำตอบ")}</h4><code style={{ display: "block", overflowX: "auto", whiteSpace: "pre" }}>{ok ? tx(en, sc.msg[0], sc.msg[1]) : `{ "message": "${sc.msg[0]}" }`}</code></div>
+      </div>
+      {sc.k === "refresh" && <p className="vis-cap">{tx(en, "A refresh token has typ Refresh. Keycloak may already fail it at jwtVerify, but the typ check is what the lecturer added to be sure.", "refresh token มี typ เป็น Refresh Keycloak อาจทำให้ตกที่ jwtVerify อยู่แล้ว แต่การตรวจ typ คือสิ่งที่อาจารย์เพิ่มเพื่อให้แน่ใจ")}</p>}
+    </div>
+  );
+}
+
+const SPAN = 40;
+
+export function TokenTimeline({ en }) {
+  const [min, setMin] = useState(3);
+  const state = tokenAt(min);
+  const text = {
+    valid: tx(en, "The access token still works. The API answers 200.", "access token ยังใช้ได้ API ตอบ 200"),
+    refresh: tx(en, "The access token expired. The API answers 401, the client trades the refresh token for new tokens, and repeats the call. The user sees nothing.", "access token หมดอายุ API ตอบ 401 client เอา refresh token ไปแลก token ใหม่และเรียกซ้ำ ผู้ใช้ไม่รู้สึกอะไร"),
+    login: tx(en, "The refresh token expired too. The auth server refuses it, so the user must log in again.", "refresh token หมดอายุด้วย auth server ปฏิเสธ ผู้ใช้จึงต้อง login ใหม่"),
+  }[state];
+  const seg = (from, to, bg) => ({ position: "absolute", top: 0, bottom: 0, left: `${(from / SPAN) * 100}%`, width: `${((to - from) / SPAN) * 100}%`, background: bg });
+  return (
+    <div className="vis">
+      <label className="vis-cap" style={{ display: "block", margin: 0 }} htmlFor="tl-min">
+        {tx(en, `Minutes since login: ${min}`, `นาทีนับจาก login: ${min}`)}
+      </label>
+      <input id="tl-min" className="vis-range" type="range" min={0} max={SPAN} value={min} onChange={(e) => setMin(Number(e.target.value))} />
+      <div style={{ position: "relative", height: 28, borderRadius: 8, overflow: "hidden", border: "1px solid var(--line)" }} aria-hidden="true">
+        {[[0, ACCESS_MIN, "var(--success-bg)", "access"], [ACCESS_MIN, REFRESH_MIN, "var(--orange-soft)", "refresh"], [REFRESH_MIN, SPAN, "var(--fail-bg)", "login"]].map(([a, b, bg, name]) => (
+          <div key={name} style={{ ...seg(a, b, bg), ...mono, fontSize: "0.7rem", display: "flex", alignItems: "center", paddingLeft: 6, color: "var(--ink-soft)" }}>{name}</div>
+        ))}
+        <div style={{ position: "absolute", top: 0, bottom: 0, width: 3, left: `calc(${(min / SPAN) * 100}% - 1px)`, background: "var(--ink)" }} />
+      </div>
+      <div className="vis-two" style={{ marginTop: 8 }}>
+        <div className="vis-col"><h4>access token</h4><code>{`0 to ${ACCESS_MIN} min`}</code></div>
+        <div className="vis-col"><h4>refresh token</h4><code>{`0 to ${REFRESH_MIN} min`}</code></div>
+      </div>
+      <p aria-live="polite" style={{ margin: "10px 0 0", fontWeight: 600 }}>{text}</p>
+      <p className="vis-cap">{tx(en, "Demo values from the class. Each auth server sets its own lifetimes: a bank may use 5 to 10 minutes for the access token, a normal app about 30.", "ค่าตัวอย่างจากในคลาส auth server แต่ละที่ตั้งอายุเอง ธนาคารอาจใช้ 5 ถึง 10 นาทีสำหรับ access token แอปทั่วไปราว 30 นาที")}</p>
+    </div>
+  );
+}
+
+export function RoleMatrix({ en }) {
+  const [roles, setRoles] = useState(["student"]);
+  const toggle = (r) => setRoles(roles.includes(r) ? roles.filter((x) => x !== r) : [...roles, r]);
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Roles in the token", "role ใน token")}>
+        {ROLES.map((r) => (
+          <button key={r} type="button" className="hero-chip vis-btn" aria-pressed={roles.includes(r)} onClick={() => toggle(r)} style={mono}>{r}</button>
+        ))}
+      </div>
+      <div className="tbl-wrap" aria-live="polite">
+        <table>
+          <thead><tr><th>{tx(en, "Route", "Route")}</th><th>authorize(...)</th><th>{tx(en, "Result", "ผล")}</th></tr></thead>
+          <tbody>
+            {ROLE_ROUTES.map(([route, allowed]) => {
+              const pass = allows(roles, allowed);
+              return (
+                <tr key={route}>
+                  <td style={mono}>{route}</td>
+                  <td style={mono}>{allowed.map((a) => `'${a}'`).join(", ")}</td>
+                  <td><b style={{ color: pass ? "var(--success)" : "var(--fail)" }}>{pass ? "200" : "403"}</b></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="vis-cap">{tx(en, "One matching role is enough. In the demo, a user with only the default roles got 403 on /orders until the allowed list included a role the user had. Toy roles and routes.", "ขอแค่มี role ที่ตรงหนึ่งตัวก็พอ ในตัวอย่าง ผู้ใช้ที่มีแค่ role เริ่มต้นได้ 403 ที่ /orders จนกว่ารายการที่อนุญาตจะมี role ที่ผู้ใช้มี role และ route เป็นตัวอย่าง")}</p>
     </div>
   );
 }

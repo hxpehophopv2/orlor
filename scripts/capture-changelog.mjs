@@ -102,6 +102,13 @@ try {
       await page.close();
     }
 
+    if (want('1.1.0')) {
+      page = await open(`${base}int161/class12`, { width: 1280, height: 900 });
+      vis = await page.$$('.vis');
+      await vis[1].scrollIntoView();
+      await save('1.1.0', (o) => vis[1].screenshot({ ...o })); // the query translator, findUnique selected by default
+      await page.close();
+    }
   } finally { server.httpServer.close(); }
 } finally {
   await browser.close();

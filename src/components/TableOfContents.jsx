@@ -233,7 +233,7 @@ const TableOfContents = () => {
   const isINT182 = location.pathname.startsWith("/int182");
   const isINT144 = location.pathname.startsWith("/int144");
   const isINT161 = location.pathname.startsWith("/int161");
-  const int161Class = INT161_CLASSES.find((n) => location.pathname.includes(`/int161/class${n}`));
+  const int161Class = INT161_CLASSES.find((n) => location.pathname === `/int161/class${n}`);
   const standalones = [
     ["walkthrough", INT161_WALKTHROUGH],
     ["simulation", INT161_SIMULATION],
@@ -245,7 +245,7 @@ const TableOfContents = () => {
   const pdfSlug = standaloneSlug ?? (int161Class && `class${int161Class}`);
   const int182Class = INT182_CLASSES.find((n) => location.pathname === `/int182/class${n}`);
   const isINT191 = location.pathname.startsWith("/int191");
-  const int191Class = INT191_CLASSES.find((n) => location.pathname.includes(`/int191/class${n}`));
+  const int191Class = INT191_CLASSES.find((n) => location.pathname === `/int191/class${n}`);
   const isInt144C1 = location.pathname.includes("/int144/class1");
   const isInt144C2 = location.pathname.includes("/int144/class2");
   const isInt144C3 = location.pathname.includes("/int144/class3");

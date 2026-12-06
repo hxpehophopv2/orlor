@@ -1,15 +1,17 @@
 // Prints every INT161 page to PDF in Thai and English. Run after a build: npm run pdf
+// Pass a slug to print just one page: node scripts/make-pdfs.mjs class12
 import fs from 'node:fs';
 import { preview } from 'vite';
 import puppeteer from 'puppeteer';
 import { INT161, INT161_CLASSES, INT161_WALKTHROUGH, INT161_SIMULATION } from '../src/data/int161.js';
 
 const OUT = 'public/pdf/int161';
+const only = process.argv[2];
 const pages = [
   ...INT161_CLASSES.map((n) => ({ slug: `class${n}`, title: INT161[n].title })),
   { slug: 'walkthrough', title: INT161_WALKTHROUGH.title },
   { slug: 'simulation', title: INT161_SIMULATION.title },
-];
+].filter((p) => !only || p.slug === only);
 const LANGS = ['th', 'en'];
 
 // Print-only rules live here so the site CSS stays untouched.

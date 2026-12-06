@@ -44,6 +44,8 @@ import INT161_Class6 from "./pages/INT161_Class6";
 import INT161_Class7 from "./pages/INT161_Class7";
 import INT161_Class8 from "./pages/INT161_Class8";
 import INT161_Class9 from "./pages/INT161_Class9";
+import INT161_Class12 from "./pages/INT161_Class12";
+import INT161_Class13 from "./pages/INT161_Class13";
 import INT161_Walkthrough from "./pages/INT161_Walkthrough";
 import INT161_Simulation from "./pages/INT161_Simulation";
 import INT161_Class5 from "./pages/INT161_Class5";
@@ -59,7 +61,7 @@ import "./index.css";
 import "./progress.css";
 
 // Classes with a real page; the rest render INT161_Stub.
-const INT161_PAGES = { 1: <INT161_Class1 />, 2: <INT161_Class2 />, 3: <INT161_Class3 />, 4: <INT161_Class4 />, 5: <INT161_Class5 />, 6: <INT161_Class6 />, 7: <INT161_Class7 />, 8: <INT161_Class8 />, 9: <INT161_Class9 /> };
+const INT161_PAGES = { 1: <INT161_Class1 />, 2: <INT161_Class2 />, 3: <INT161_Class3 />, 4: <INT161_Class4 />, 5: <INT161_Class5 />, 6: <INT161_Class6 />, 7: <INT161_Class7 />, 8: <INT161_Class8 />, 9: <INT161_Class9 />, 12: <INT161_Class12 />, 13: <INT161_Class13 /> };
 
 function App() {
   const { currentLang, loading } = useI18n();
