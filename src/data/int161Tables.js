@@ -54,3 +54,57 @@ export const authzModels = [
   ['PBAC', 'Users hold specific permissions, one by one.', 'ผู้ใช้ถือสิทธิ์เจาะจงทีละข้อ', 'book:create, book:delete, order:view'],
   ['ABAC', 'A policy over attributes of the user, the resource and the situation.', 'นโยบายที่ดู attribute ของผู้ใช้ ทรัพยากร และสถานการณ์', 'ALLOW if department == "Finance" AND resource.type == "Invoice" AND time < 6pm'],
 ];
+
+// Class 14. [name, English kind, English note, Thai kind, Thai note]
+export const validators = [
+  ['Joi', 'Schema-based', 'Declarative schemas from the Hapi team. Used last year.', 'schema-based', 'declarative schema จากทีม Hapi ปีที่แล้วใช้ตัวนี้'],
+  ['express-validator', 'Middleware-based', 'Uses validator.js inside and plugs straight into Express routes.', 'middleware-based', 'ใช้ validator.js ข้างใน และเสียบเข้ากับ route ของ Express ได้ตรงๆ'],
+  ['Yup', 'Schema-based', 'Inspired by Joi. Common with React and Formik.', 'schema-based', 'ได้แรงบันดาลใจจาก Joi นิยมใช้กับ React และ Formik'],
+  ['Zod', 'Schema-based, TypeScript native', 'Checks at runtime and infers the TypeScript type. The class uses it.', 'schema-based, TypeScript native', 'ตรวจตอนรันและ infer type ของ TypeScript ให้ คลาสนี้ใช้ตัวนี้'],
+  ['Valibot', 'Schema-based', 'Similar to Zod and lightweight.', 'schema-based', 'คล้าย Zod และเบากว่า'],
+];
+
+// Class 14. [what, code, English, Thai]
+export const zodBuiltins = [
+  ['String length', 'z.string().min(3).max(50)', 'At least 3 and at most 50 characters.', 'อย่างน้อย 3 และไม่เกิน 50 ตัวอักษร'],
+  ['String formats', 'z.string().email()', 'Also .url() and .uuid().', 'ใช้ .url() และ .uuid() ได้เช่นกัน'],
+  ['Clean up', 'z.string().trim()', 'Removes the spaces at both ends. .toLowerCase() lowercases.', 'ตัดช่องว่างหัวท้าย ส่วน .toLowerCase() ทำเป็นตัวพิมพ์เล็ก'],
+  ['Numbers', 'z.number().int().positive()', 'A whole number above 0. .min(0).max(100) sets a range.', 'จำนวนเต็มที่มากกว่า 0 ใช้ .min(0).max(100) กำหนดช่วง'],
+  ['optional', 'z.string().optional()', 'string or undefined: the field can be left out.', 'string หรือ undefined: ไม่ส่ง field นี้ได้'],
+  ['nullable', 'z.string().nullable()', 'string or null. Matches a Prisma String? column.', 'string หรือ null ตรงกับคอลัมน์ String? ของ Prisma'],
+  ['nullish', 'z.string().nullish()', 'string, null or undefined.', 'string, null หรือ undefined'],
+];
+
+// Class 14. [method, English, Thai]
+export const parseVsSafe = [
+  ['.parse(data)', 'Throws an error when validation fails. Use it inside try and catch, or behind a central error handler.', 'throw error เมื่อ validation ไม่ผ่าน ใช้ใน try และ catch หรือหลัง error handler กลาง'],
+  ['.safeParse(data)', 'Never throws. Returns { success: true, data } or { success: false, error }.', 'ไม่ throw เลย คืน { success: true, data } หรือ { success: false, error }'],
+];
+
+// Class 15. [method, English, Thai, example]
+export const prismaCrud = [
+  ['create()', 'Creates a single record.', 'สร้างหนึ่งรายการ', "prisma.user.create({ data: { name: 'Alice' } })"],
+  ['createMany()', 'Creates many records in one call. skipDuplicates: true ignores duplicates instead of failing.', 'สร้างหลายรายการในครั้งเดียว skipDuplicates: true ข้ามรายการซ้ำแทนที่จะ fail', 'prisma.user.createMany({ data: [...], skipDuplicates: true })'],
+  ['findUnique()', 'One record by a unique field, such as id or email.', 'หนึ่งรายการจาก field ที่ไม่ซ้ำ เช่น id หรือ email', 'prisma.user.findUnique({ where: { id: 1 } })'],
+  ['findFirst()', 'The first record that matches the criteria.', 'รายการแรกที่ตรงเงื่อนไข', "prisma.user.findFirst({ where: { name: 'Alice' } })"],
+  ['findMany()', 'All records that match. With no arguments it returns every record.', 'ทุกรายการที่ตรงเงื่อนไข ถ้าไม่ใส่อะไรจะได้ทุกรายการ', 'prisma.user.findMany({ where: {...} })'],
+  ['update()', 'Updates one unique record.', 'แก้หนึ่งรายการที่ระบุได้ไม่ซ้ำ', "prisma.user.update({ where: { id: 1 }, data: { name: 'New' } })"],
+  ['updateMany()', 'Updates every record that matches.', 'แก้ทุกรายการที่ตรงเงื่อนไข', "prisma.user.updateMany({ where: {...}, data: {...} })"],
+  ['upsert()', 'Updates the record if it exists and creates it if it does not.', 'แก้รายการถ้ามีอยู่ และสร้างใหม่ถ้ายังไม่มี', 'prisma.user.upsert({ where, update, create })'],
+  ['delete()', 'Deletes one unique record.', 'ลบหนึ่งรายการที่ระบุได้ไม่ซ้ำ', 'prisma.user.delete({ where: { id: 1 } })'],
+  ['deleteMany()', 'Deletes every record that matches.', 'ลบทุกรายการที่ตรงเงื่อนไข', "prisma.user.deleteMany({ where: { name: { contains: 'Test' } } })"],
+];
+
+// Class 15. [operator, English, Thai, example]
+export const filterOps = [
+  ['equals', 'Exact value. Writing the bare value does the same.', 'ค่าตรงเป๊ะ เขียนแค่ค่าเปล่า ๆ ก็เหมือนกัน', "name: 'Alice'"],
+  ['contains', 'Part of a string. Prisma adds the % wildcards for you.', 'ส่วนหนึ่งของ string Prisma ใส่ % ให้เอง', "name: { contains: 'phone' }"],
+  ['startsWith / endsWith', 'The start or the end of a string.', 'ต้นหรือท้ายของ string', "email: { endsWith: '@example.com' }"],
+  ['gt / gte', 'Greater than, or greater than or equal to.', 'มากกว่า หรือมากกว่าเท่ากับ', 'price: { gte: 100 }'],
+  ['lt / lte', 'Less than, or less than or equal to.', 'น้อยกว่า หรือน้อยกว่าเท่ากับ', 'price: { lte: 500 }'],
+  ['in', 'Matches any value in an array.', 'ตรงกับค่าใดค่าหนึ่งใน array', "name: { in: ['Apple', 'Nokia'] }"],
+  ['notIn', 'Matches anything except the values in the array.', 'ตรงกับทุกอย่างยกเว้นค่าใน array', 'id: { notIn: [1, 2, 3] }'],
+];
+
+// Class 15. The slide table, with the take column fixed. [page, limit, skip, rows returned]
+export const pageRows = [[1, 10, 0, '1 to 10'], [2, 10, 10, '11 to 20'], [3, 10, 20, '21 to 30'], [9, 10, 80, '81 to 90']];

@@ -401,3 +401,43 @@ export function RefreshSequence({ en }) {
     />
   );
 }
+
+/* ---------- Class 14: where validation runs ---------- */
+
+const PIPE = [["Request", "client"], ["authenticate", "who are you"], ["validate", "Zod schemas"], ["Controller", "res.locals.input"], ["Prisma", "database"]];
+
+export function ValidationPipeline({ en }) {
+  return (
+    <Dg w={640} h={176} title={tx(en, "Where validation runs", "validation ทำงานตรงไหน")} desc={tx(en, "A request passes authenticate, then validate, then the controller and Prisma. A missing or bad token stops at authenticate with a 401. Data that breaks the schema stops at validate with a 422 and never reaches the controller.", "request ผ่าน authenticate ตามด้วย validate แล้วถึง controller และ Prisma token ที่ไม่มีหรือไม่ถูกต้องจะหยุดที่ authenticate ด้วย 401 ข้อมูลที่ผิด schema จะหยุดที่ validate ด้วย 422 และไม่ถึง controller")}>
+      {(m) => (
+        <>
+          {PIPE.slice(1).map((_, i) => <A key={i} m={m} d={`M${116 + i * 128},54 H${140 + i * 128}`} />)}
+          <A m={m} kind="fail" d="M192,78 V112" />
+          <A m={m} kind="fail" d="M320,78 V112" />
+          {PIPE.map(([name, sub], i) => <N key={name} x={12 + i * 128} y={30} w={104} h={48} name={name} sub={sub} focal={i === 2} nameSize={i === 1 ? 11 : 12} />)}
+          <N x={140} y={112} w={104} h={40} name="401" sub="no or bad token" />
+          <N x={268} y={112} w={104} h={40} name="422" sub="VALIDATION_FAILED" />
+        </>
+      )}
+    </Dg>
+  );
+}
+
+/* ---------- Class 15: from query string to response ---------- */
+
+const FLOW = [["Query string", "?color=...&page=2"], ["validate", "productQuerySchema"], ["getAll", "where, skip, take"], ["findMany", "select, orderBy"], ["Response", "flat brand name"]];
+
+export function QueryFlow({ en }) {
+  return (
+    <Dg w={640} h={176} title={tx(en, "From query string to response", "จาก query string ถึง response")} desc={tx(en, "The query string is checked by the product query schema. The checked values go to getAll, which builds where, skip and take. findMany runs with select and orderBy, and the service flattens the brand name into the response. A schema failure stops at validate with a 422.", "query string ถูกตรวจด้วย schema ของ product query ค่าที่ผ่านไปที่ getAll ซึ่งสร้าง where, skip และ take แล้ว findMany ทำงานด้วย select และ orderBy และ service ทำให้ชื่อ brand แบนในผลลัพธ์ ถ้า schema ไม่ผ่านจะหยุดที่ validate ด้วย 422")}>
+      {(m) => (
+        <>
+          {FLOW.slice(1).map((_, i) => <A key={i} m={m} d={`M${116 + i * 128},54 H${140 + i * 128}`} />)}
+          <A m={m} kind="fail" d="M192,78 V112" />
+          {FLOW.map(([name, sub], i) => <N key={name} x={12 + i * 128} y={30} w={104} h={48} name={name} sub={sub} focal={i === 2} nameSize={12} />)}
+          <N x={140} y={112} w={104} h={40} name="422" sub="VALIDATION_FAILED" />
+        </>
+      )}
+    </Dg>
+  );
+}

@@ -21,8 +21,7 @@ const OLD = [
   ['0.3.0', '7063ce5', '/'],
   ['0.4.0', 'bc6fe1d', '/int144/class1'],
   ['0.5.0', '3b702fd', '/int191/class6'],
-  ['0.6.0', '5a7f09c', '/int161/class5'],
-  ['0.7.0', '12983bf', '/int161/walkthrough'],
+  ['0.6.0', '12983bf', '/int161/walkthrough'],
 ];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.pdf': 'application/pdf' };
 

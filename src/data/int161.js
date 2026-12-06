@@ -1,5 +1,5 @@
 // Class titles and section outlines for INT161, taken from each class slide's own headings and the lecturer transcripts.
-// Classes 10 and 11 have no source material yet, so the list jumps from 9 to 12 and 13.
+// Classes 10 and 11 have no source material yet, so the list jumps from 9 to 12, 13, 14 and 15.
 // Class 6 is a template and CRUD practice class; its transcript only opens the error topic that class 7 (slide 06) teaches.
 export const INT161 = {
   1: { title: 'Introduction',
@@ -55,6 +55,16 @@ export const INT161 = {
     sections: [
       ['why', 'Why Authentication'], ['flow', 'The Login Flow'], ['jwt', 'JWT Structure'], ['claims', 'Claims'],
       ['lifecycle', 'Token Lifecycle'], ['authenticate', 'The authenticate Middleware'], ['postman', 'Testing with Postman'], ['authorize', 'Authorization and Roles'] ] },
+  14: { title: 'Input Validation',
+    lede: ['Check the body, query and params with Zod in one middleware, so bad data stops with a clear error before the controller or Prisma.', 'ตรวจ body, query และ params ด้วย Zod ใน middleware ตัวเดียว ข้อมูลที่ผิดจะหยุดพร้อม error ที่ชัดเจนก่อนถึง controller หรือ Prisma'],
+    sections: [
+      ['what', 'What Input Validation Is'], ['prisma', 'Why Prisma Is Not Enough'], ['pipeline', 'Where Validation Runs'], ['libraries', 'Validator Libraries'],
+      ['zod', 'Zod Basics'], ['objects', 'Object Schemas'], ['coerce', 'coerce and refine'], ['middleware', 'The validate Middleware'], ['errors', 'Error Contract'] ] },
+  15: { title: 'Filtering and Pagination',
+    lede: ['Filter with where, page with skip and take, and shape the response with include, select and orderBy, all driven by the validated query string.', 'กรองด้วย where แบ่งหน้าด้วย skip และ take และจัดรูป response ด้วย include, select และ orderBy โดยทั้งหมดมาจาก query string ที่ผ่านการตรวจแล้ว'],
+    sections: [
+      ['crud', 'Prisma CRUD Recap'], ['where', 'Filtering with where'], ['combining', 'AND, OR and NOT'], ['query', 'Filters Come From the Query String'],
+      ['pagination', 'Offset Pagination'], ['relations', 'include, select and orderBy'], ['exam', 'Before the Exam'] ] },
 };
 // Not a class: a standalone guide to the exam project template, linked after the classes.
 export const INT161_WALKTHROUGH = { title: 'Exam Walkthrough',

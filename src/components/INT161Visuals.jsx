@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ArrowRight, Check, X, Minus } from "lucide-react";
 import { rich161 } from "./Gloss";
-import { QUERIES, SCHEMA_LINES, PULL_COLUMNS, pullLine, jsonWithBigInt, BRAND_ROW, SLIDE_JWT, decodeJwt, tamper, GATE_STEPS, GATE_SCENARIOS, gate, tokenAt, ACCESS_MIN, REFRESH_MIN, allows, ROLES, ROLE_ROUTES } from "./int161Math";
+import { QUERIES, SCHEMA_LINES, PULL_COLUMNS, pullLine, jsonWithBigInt, BRAND_ROW, SLIDE_JWT, decodeJwt, tamper, GATE_STEPS, GATE_SCENARIOS, gate, tokenAt, ACCESS_MIN, REFRESH_MIN, allows, ROLES, ROLE_ROUTES, nameRule, priceRule, objectRule, productQuery, QUERY_CASES, queryString, ERROR_CASES, WHERE_CASES, runProducts, pageWindow, TOY_TOTAL, BRAND_CASES, fmt, SHAPES } from "./int161Math";
 
 // Interactive graphics for the INT161 class pages. Every graphic takes `en` (true = English labels).
 // Controls are real buttons using the shared .vis / .vis-btn rules from index.css.
@@ -1135,6 +1135,226 @@ export function RoleMatrix({ en }) {
         </table>
       </div>
       <p className="vis-cap">{tx(en, "One matching role is enough. In the demo, a user with only the default roles got 403 on /orders until the allowed list included a role the user had. Toy roles and routes.", "ขอแค่มี role ที่ตรงหนึ่งตัวก็พอ ในตัวอย่าง ผู้ใช้ที่มีแค่ role เริ่มต้นได้ 403 ที่ /orders จนกว่ารายการที่อนุญาตจะมี role ที่ผู้ใช้มี role และ route เป็นตัวอย่าง")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 14: input validation ---------- */
+
+const textField = { width: "100%", height: 48, padding: "0 12px", border: "1px solid var(--line)", borderRadius: 10, background: "var(--card)", color: "var(--ink)", ...mono, fontSize: "0.95rem" };
+const verdict = (ok, text) => <b style={{ color: ok ? "var(--success)" : "var(--fail)" }}>{text}</b>;
+const bigintJson = (v) => JSON.stringify(v, (_, x) => (typeof x === "bigint" ? `${x}n` : x), 2);
+
+export function NamePlayground({ en }) {
+  const [name, setName] = useState("  Galaxy  ");
+  const [price, setPrice] = useState("12.50");
+  const [coerce, setCoerce] = useState(false);
+  const n = nameRule(name);
+  const p = priceRule(price, coerce);
+  return (
+    <div className="vis">
+      <pre style={preBox}>{`name: z.string().trim().toLowerCase().min(4).max(12)\nprice: ${coerce ? "z.coerce.number()" : "z.number()"}.optional()`}</pre>
+      <div className="vis-two" style={{ marginTop: 8 }}>
+        <div className="vis-col">
+          <label className="vis-cap" htmlFor="np-name" style={{ display: "block", margin: "0 0 4px" }}>{tx(en, "name from the query", "name จาก query")}</label>
+          <input id="np-name" type="text" value={name} onChange={(e) => setName(e.target.value)} style={textField} spellCheck={false} />
+          <div aria-live="polite" style={{ ...mono, fontSize: "0.85rem", marginTop: 8, display: "grid", gap: 2 }}>
+            <span>{tx(en, "typed", "พิมพ์")}: {JSON.stringify(name)}</span>
+            <span>trim: {JSON.stringify(n.trimmed)}</span>
+            <span>toLowerCase: {JSON.stringify(n.value)}</span>
+            {n.ok ? verdict(true, tx(en, "passes", "ผ่าน")) : n.issues.map((i) => <span key={i.code}>{verdict(false, i.message)}</span>)}
+          </div>
+        </div>
+        <div className="vis-col">
+          <label className="vis-cap" htmlFor="np-price" style={{ display: "block", margin: "0 0 4px" }}>{tx(en, "price from the query", "price จาก query")}</label>
+          <input id="np-price" type="text" value={price} onChange={(e) => setPrice(e.target.value)} style={textField} spellCheck={false} />
+          <div className="vis-controls" style={{ marginTop: 8 }}>
+            <button type="button" className="hero-chip vis-btn" aria-pressed={coerce} onClick={() => setCoerce(!coerce)} style={mono}>z.coerce</button>
+          </div>
+          <div aria-live="polite" style={{ ...mono, fontSize: "0.85rem", display: "grid", gap: 2 }}>
+            {p.ok ? verdict(true, p.value === undefined ? tx(en, "left out, optional", "ไม่ส่งมา เป็น optional") : `${tx(en, "passes", "ผ่าน")}: ${typeof p.value} ${p.value}`) : p.issues.map((i) => <span key={i.code}>{verdict(false, i.message)}</span>)}
+          </div>
+        </div>
+      </div>
+      <p className="vis-cap">{tx(en, "Rebuilt from the lecturer's /test route. Trim and toLowerCase run before the length check, so spaces never count. A query value is always a string, which is why price needs z.coerce.", "สร้างใหม่จาก route /test ของอาจารย์ trim และ toLowerCase ทำงานก่อนตรวจความยาว ช่องว่างจึงไม่นับ ค่าใน query เป็น string เสมอ price จึงต้องใช้ z.coerce")}</p>
+    </div>
+  );
+}
+
+const SAMSUNG = { name: "Samsung", isAdmin: true };
+
+export function StrictToggle({ en }) {
+  const [strict, setStrict] = useState(false);
+  const r = objectRule(SAMSUNG, strict);
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Schema", "Schema")}>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={!strict} onClick={() => setStrict(false)} style={mono}>z.object</button>
+        <button type="button" className="hero-chip vis-btn" aria-pressed={strict} onClick={() => setStrict(true)} style={mono}>z.strictObject</button>
+      </div>
+      <div className="vis-two">
+        <div className="vis-col"><h4>{tx(en, "Schema", "Schema")}</h4><pre style={{ ...preBox, background: "transparent", border: 0, padding: 0 }}>{`z.${strict ? "strictObject" : "object"}({\n  name: z.string(),\n})`}</pre></div>
+        <div className="vis-col"><h4>{tx(en, "Incoming", "ข้อมูลที่เข้ามา")}</h4><pre style={{ ...preBox, background: "transparent", border: 0, padding: 0 }}>{JSON.stringify(SAMSUNG)}</pre></div>
+      </div>
+      <div className="vis-col" aria-live="polite" style={{ marginTop: 8 }}>
+        <h4>{r.ok ? tx(en, "Validation succeeds", "validation ผ่าน") : tx(en, "Validation fails", "validation ไม่ผ่าน")}</h4>
+        <code style={{ display: "block", overflowX: "auto", whiteSpace: "pre", color: r.ok ? "var(--ink)" : "var(--fail)" }}>
+          {r.ok ? `${tx(en, "output", "ผลลัพธ์")}: ${JSON.stringify(r.value)}` : r.issues[0].message}
+        </code>
+      </div>
+      <p className="vis-cap">{tx(en, "z.object drops the unknown key and carries on. z.strictObject refuses the request. On write endpoints the policy is to reject unknown keys.", "z.object ตัด key ที่ไม่รู้จักทิ้งแล้วไปต่อ ส่วน z.strictObject ปฏิเสธ request ใน endpoint ที่เขียนข้อมูลมีนโยบายให้ปฏิเสธ key ที่ไม่รู้จัก")}</p>
+    </div>
+  );
+}
+
+export function QueryLab({ en }) {
+  const [sel, setSel] = useState(2);
+  const q = QUERY_CASES[sel];
+  const qs = queryString(q);
+  const r = productQuery(q);
+  const out = r.ok
+    ? `res.locals.input.query = ${bigintJson(r.data)}`
+    : bigintJson({ error: { code: "VALIDATION_FAILED", issues: r.issues } });
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Query string", "query string")}>
+        {QUERY_CASES.map((c, i) => (
+          <button key={i} type="button" className="hero-chip vis-btn" aria-pressed={sel === i} onClick={() => setSel(i)} style={{ ...mono, fontSize: "0.8rem" }}>{queryString(c) || tx(en, "no query", "ไม่มี query")}</button>
+        ))}
+      </div>
+      <pre style={preBox}>{`GET /product${qs ? "?" + qs : ""}`}</pre>
+      <div className="vis-two" aria-live="polite" style={{ marginTop: 8 }}>
+        <div className="vis-col"><h4>Status</h4><b style={{ fontSize: "1.3rem", color: r.ok ? "var(--success)" : "var(--fail)" }}>{r.ok ? tx(en, "200, the handler runs", "200 handler ทำงาน") : "422"}</b></div>
+        <div className="vis-col"><h4>{r.ok ? tx(en, "Trusted input", "input ที่เชื่อถือได้") : tx(en, "Answer", "คำตอบ")}</h4><pre style={{ ...preBox, background: "transparent", border: 0, padding: 0 }}>{out}</pre></div>
+      </div>
+      <p className="vis-cap">{tx(en, "Rebuilt from the lecturer's demo on the products query. Rules: page 1 to 10000, limit 4 to 100, name 4 to 50, color up to 30, both prices or neither, a swap if min is above max, and no unknown keys. limit=101 is added to show the upper edge.", "สร้างใหม่จากตัวอย่างของอาจารย์บน query ของ products กฎ: page 1 ถึง 10000, limit 4 ถึง 100, name 4 ถึง 50, color ไม่เกิน 30, ราคาต้องส่งทั้งคู่หรือไม่ส่งเลย สลับค่าถ้า min มากกว่า max และห้ามมี key ที่ไม่รู้จัก limit=101 เพิ่มเพื่อให้เห็นขอบบน")}</p>
+    </div>
+  );
+}
+
+export function ErrorPicker({ en }) {
+  const [sel, setSel] = useState(3);
+  const [, label, labelTh, code, name, why, whyTh] = ERROR_CASES[sel];
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "What went wrong", "อะไรผิดพลาด")}>
+        {ERROR_CASES.map((c, i) => (
+          <button key={c[0]} type="button" className="hero-chip vis-btn" aria-pressed={sel === i} onClick={() => setSel(i)}>{tx(en, c[1], c[2])}</button>
+        ))}
+      </div>
+      <div className="vis-two" aria-live="polite">
+        <div className="vis-col"><h4>{tx(en, label, labelTh)}</h4><b style={{ fontSize: "1.3rem" }}>{code}</b> <span style={mono}>{name}</span></div>
+        <div className="vis-col"><h4>{tx(en, "Why", "เพราะ")}</h4><p className="vis-cap" style={{ margin: 0 }}>{tx(en, why, whyTh)}</p></div>
+      </div>
+      <p className="vis-cap">{tx(en, "Answering 400 for a schema failure is also a valid policy, as long as the team writes the error contract down.", "ตอบ 400 เมื่อ schema ไม่ผ่านก็เป็นนโยบายที่ใช้ได้ ขอแค่ทีมเขียนข้อตกลงเรื่อง error ไว้")}</p>
+    </div>
+  );
+}
+
+/* ---------- Class 15: filtering and pagination ---------- */
+
+const rowLines = (rows) => rows.map((r) => `${r.sku.padEnd(9)}${r.name.padEnd(17)}${String(r.price).padStart(6)}  ${r.color.padEnd(9)}${r.brand}`).join("\n");
+
+export function WhereBuilder({ en }) {
+  const [sel, setSel] = useState(5);
+  const q = WHERE_CASES[sel];
+  const r = runProducts(q);
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Request", "request")}>
+        {WHERE_CASES.map((c, i) => (
+          <button key={i} type="button" className="hero-chip vis-btn" aria-pressed={sel === i} onClick={() => setSel(i)} style={{ ...mono, fontSize: "0.8rem" }}>{queryString(c) || tx(en, "no query", "ไม่มี query")}</button>
+        ))}
+      </div>
+      <div style={{ ...preBox, marginBottom: 8 }}>GET /products{queryString(q) ? "?" + queryString(q) : ""}</div>
+      <div className="vis-two" aria-live="polite">
+        {r.ok ? (
+          <>
+            <div className="vis-col"><h4>{tx(en, "What getAll runs", "สิ่งที่ getAll รัน")}</h4><pre style={preBox}>{r.call}</pre></div>
+            <div className="vis-col">
+              <h4>{tx(en, `Rows returned (${r.rows.length} of ${r.total} matches)`, `แถวที่ได้ (${r.rows.length} จาก ${r.total} ที่ตรง)`)}</h4>
+              <pre style={preBox}>{r.rows.length ? rowLines(r.rows) : "[]"}</pre>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="vis-col"><h4>Status</h4><b style={{ fontSize: "1.3rem", color: "var(--fail)" }}>422</b></div>
+            <div className="vis-col"><h4>{tx(en, "No query runs", "ไม่มี query ถูกรัน")}</h4><pre style={preBox}>{r.issues.map((i) => `${i.path}: ${i.message}`).join("\n")}</pre></div>
+          </>
+        )}
+      </div>
+      <p className="vis-cap">{tx(en, "Toy table of 9 products and 4 brands, not the lecturer's database. Every request goes through the Class 14 schema first, and the price pair is swapped when min is above max.", "ตารางจำลอง 9 สินค้าและ 4 brand ไม่ใช่ฐานข้อมูลของอาจารย์ ทุก request ผ่าน schema ของคลาส 14 ก่อน และสลับคู่ราคาเมื่อ min มากกว่า max")}</p>
+    </div>
+  );
+}
+
+const PAGE_LIMITS = [4, 10, 20];
+
+export function PageWindow({ en }) {
+  const [page, setPage] = useState(9);
+  const [limit, setLimit] = useState(10);
+  const w = pageWindow(page, limit, TOY_TOTAL);
+  const rows = [["skip", `(${page} - 1) * ${limit} = ${w.skip}`], ["take", String(w.take)], [tx(en, "rows returned", "แถวที่ได้"), w.count ? `${w.from} to ${w.to} (${w.count})` : "[]"], [tx(en, "last page", "หน้าสุดท้าย"), String(w.lastPage)]];
+  return (
+    <div className="vis">
+      <label className="vis-cap" htmlFor="pw-page" style={{ margin: 0 }}>page = {page}</label>
+      <input id="pw-page" className="vis-range" type="range" min={1} max={25} value={page} onChange={(e) => setPage(Number(e.target.value))} />
+      <div className="vis-controls" role="group" aria-label="limit">
+        <span className="vis-cap" style={{ margin: 0 }}>limit</span>
+        {PAGE_LIMITS.map((l) => (
+          <button key={l} type="button" className="hero-chip vis-btn" aria-pressed={limit === l} onClick={() => setLimit(l)}>{l}</button>
+        ))}
+      </div>
+      <div className="vis-two" aria-live="polite">
+        {rows.map(([k, v]) => (
+          <div className="vis-col" key={k}><h4 style={mono}>{k}</h4><code>{v}</code></div>
+        ))}
+      </div>
+      <p className="vis-cap">{tx(en, `Toy total of ${TOY_TOTAL} rows. A page past the last one is not an error: Prisma returns an empty list.`, `ผลรวมจำลอง ${TOY_TOTAL} แถว หน้าที่เกินหน้าสุดท้ายไม่ใช่ error Prisma คืนรายการว่าง`)}</p>
+    </div>
+  );
+}
+
+export function BrandLab({ en }) {
+  const [sel, setSel] = useState(3);
+  const c = BRAND_CASES[sel];
+  const labels = ["contains 'land'", "contains 'LAND'", "in [4 names]", "in + OR", "gte 'J', lt 'K'", "startsWith 'J'"];
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Exercise", "แบบฝึก")}>
+        {labels.map((l, i) => (
+          <button key={l} type="button" className="hero-chip vis-btn" aria-pressed={sel === i} onClick={() => setSel(i)} style={{ ...mono, fontSize: "0.8rem" }}>{l}</button>
+        ))}
+      </div>
+      <div className="vis-two" aria-live="polite">
+        <div className="vis-col"><h4>where</h4><pre style={preBox}>{fmt(c.where)}</pre></div>
+        <div className="vis-col">
+          <h4>{tx(en, `Brands returned (${c.rows.length})`, `brand ที่ได้ (${c.rows.length})`)}</h4>
+          <pre style={preBox}>{c.rows.map((b) => `${b.name} (${b.countryOfOrigin})`).join("\n") || "[]"}</pre>
+        </div>
+      </div>
+      <p className="vis-cap">{tx(en, "Toy brands: Apple, Samsung, Huawei, Nokia, Philips and Sony. Philips and Sony are added here so that land and J have matches. On MySQL's default collation contains and string ranges ignore case, so 'LAND' still matches.", "brand จำลอง: Apple, Samsung, Huawei, Nokia, Philips และ Sony เพิ่ม Philips และ Sony เพื่อให้ land และ J มีรายการตรง บน collation เริ่มต้นของ MySQL contains และช่วง string ไม่สนตัวพิมพ์ใหญ่เล็ก 'LAND' จึงยังตรง")}</p>
+    </div>
+  );
+}
+
+const SHAPE_LABELS = [["no include", "ไม่ใช้ include"], ["include", "include"], ["include + select + orderBy", "include + select + orderBy"], ["select DTO, flat brand", "select DTO, brand แบน"]];
+
+export function ShapeToggle({ en }) {
+  const [sel, setSel] = useState(1);
+  const s = SHAPES[sel];
+  return (
+    <div className="vis">
+      <div className="vis-controls" role="group" aria-label={tx(en, "Query option", "option ของ query")}>
+        {SHAPE_LABELS.map(([a, b], i) => (
+          <button key={a} type="button" className="hero-chip vis-btn" aria-pressed={sel === i} onClick={() => setSel(i)} style={{ ...mono, fontSize: "0.8rem" }}>{tx(en, a, b)}</button>
+        ))}
+      </div>
+      <div className="vis-two" aria-live="polite">
+        <div className="vis-col"><h4>{tx(en, "Query", "query")}</h4><pre style={preBox}>{s.code}</pre></div>
+        <div className="vis-col"><h4>{tx(en, "Response", "response")}</h4><pre style={preBox}>{JSON.stringify(s.out, null, 2)}</pre></div>
+      </div>
+      <p className="vis-cap">{tx(en, "Toy rows for the Apple brand. In the nested select, the two iPhones at 25900 are ordered by name because the price ties.", "แถวจำลองของ brand Apple ใน select ซ้อน iPhone สองรุ่นที่ 25900 เรียงตามชื่อเพราะราคาเท่ากัน")}</p>
     </div>
   );
 }

@@ -114,3 +114,236 @@ export const ROLE_ROUTES = [
   ['/orders', ['customer']],
   ['/admin/report', ['admin']],
 ];
+
+/* ---------- Class 14: input validation with Zod ---------- */
+// Plain JavaScript copies of the Zod rules the lecturer typed in class, so the widgets run without the library.
+// Messages follow Zod 4 wording. Each rule returns { ok, value, issues } with issues as { path, code, message }.
+
+const issue = (path, code, message) => ({ path, code, message });
+const tooSmall = (path, what, n) => issue(path, 'too_small', `Too small: expected ${what} to be >=${n}`);
+const tooBig = (path, what, n) => issue(path, 'too_big', `Too big: expected ${what} to be <=${n}`);
+
+// The /test route: z.string().trim().toLowerCase().min(4).max(12). Trim and lowercase run first, then the length checks.
+export function nameRule(raw) {
+  const trimmed = raw.trim();
+  const value = trimmed.toLowerCase();
+  const issues = [];
+  if (value.length < 4) issues.push(issue('name', 'too_small', 'Too small: expected string to have >=4 characters'));
+  if (value.length > 12) issues.push(issue('name', 'too_big', 'Too big: expected string to have <=12 characters'));
+  return { ok: !issues.length, value, trimmed, issues };
+}
+
+// price: z.number() from a query string fails, z.coerce.number() converts first. An empty box means the field was left out (optional).
+export function priceRule(raw, coerce) {
+  if (raw === '') return { ok: true, value: undefined, issues: [] };
+  if (!coerce) return { ok: false, issues: [issue('price', 'invalid_type', 'Invalid input: expected number, received string')] };
+  const n = Number(raw);
+  if (Number.isNaN(n)) return { ok: false, issues: [issue('price', 'invalid_type', 'Invalid input: expected number, received NaN')] };
+  return { ok: true, value: n, issues: [] };
+}
+
+// z.object strips keys it does not know. z.strictObject rejects them.
+export function objectRule(input, strict) {
+  const extra = Object.keys(input).filter((k) => k !== 'name');
+  if (strict && extra.length) {
+    return { ok: false, issues: [issue('', 'unrecognized_keys', `Unrecognized key${extra.length > 1 ? 's' : ''}: ${extra.map((k) => `"${k}"`).join(', ')}`)] };
+  }
+  return { ok: true, value: { name: input.name }, issues: [] };
+}
+
+// GET /product query, rebuilt from the lecturer's description (the project files were not on a slide). Strict keys, then each field,
+// then the both-or-neither price rule and the swap. Paths start with "query" because validate() parses { body, params, query } together.
+const KEYS = ['brandId', 'name', 'color', 'minPrice', 'maxPrice', 'page', 'limit'];
+const PRICE = /^(0|[1-9]\d{0,6})(\.\d{1,2})?$/;
+function intField(raw, path, min, max, dflt) {
+  if (raw === undefined) return { value: dflt };
+  const n = Number(raw);
+  if (raw === '' || !Number.isInteger(n)) return { issue: issue(path, 'invalid_type', 'Invalid input: expected int, received string') };
+  if (n < min) return { issue: tooSmall(path, 'number', min) };
+  if (n > max) return { issue: tooBig(path, 'number', max) };
+  return { value: n };
+}
+function textField(raw, path, min, max) {
+  if (raw === undefined) return {};
+  const v = raw.trim();
+  if (v.length < min) return { issue: issue(path, 'too_small', `Too small: expected string to have >=${min} characters`) };
+  if (v.length > max) return { issue: issue(path, 'too_big', `Too big: expected string to have <=${max} characters`) };
+  return { value: v };
+}
+export function productQuery(query) {
+  const issues = [];
+  const data = {};
+  const unknown = Object.keys(query).filter((k) => !KEYS.includes(k));
+  if (unknown.length) issues.push(issue('query', 'unrecognized_keys', `Unrecognized key${unknown.length > 1 ? 's' : ''}: ${unknown.map((k) => `"${k}"`).join(', ')}`));
+  const take = (r) => { if (r.issue) issues.push(r.issue); return r.value; };
+  if (query.brandId !== undefined) {
+    if (/^[1-9]\d*$/.test(query.brandId) && Number(query.brandId) <= Number.MAX_SAFE_INTEGER) data.brandId = BigInt(query.brandId);
+    else issues.push(issue('query.brandId', 'invalid_format', 'Invalid string: must match pattern /^[1-9]\\d*$/'));
+  }
+  const name = take(textField(query.name, 'query.name', 4, 50));
+  const color = take(textField(query.color, 'query.color', 1, 30));
+  if (name !== undefined) data.name = name;
+  if (color !== undefined) data.color = color;
+  const prices = {};
+  for (const k of ['minPrice', 'maxPrice']) {
+    if (query[k] === undefined) continue;
+    if (query[k].length <= 11 && PRICE.test(query[k])) prices[k] = Number(query[k]);
+    else issues.push(issue(`query.${k}`, 'invalid_format', 'Invalid string: must match the price pattern (up to 7 digits, 2 decimals)'));
+  }
+  if ((query.minPrice === undefined) !== (query.maxPrice === undefined)) issues.push(issue('query', 'custom', 'Provide both minPrice and maxPrice or neither'));
+  else if (prices.minPrice !== undefined && prices.maxPrice !== undefined) {
+    data.minPrice = Math.min(prices.minPrice, prices.maxPrice);
+    data.maxPrice = Math.max(prices.minPrice, prices.maxPrice);
+  }
+  data.page = take(intField(query.page, 'query.page', 1, 10000, 1));
+  data.limit = take(intField(query.limit, 'query.limit', 4, 100, 20));
+  return issues.length ? { ok: false, issues } : { ok: true, data };
+}
+
+// The requests the lecturer tried against GET /product, in the order of the demo. limit=101 is added to show the upper edge.
+export const QUERY_CASES = [
+  {}, { page: '2' }, { page: '2', limit: '6' }, { limit: '3' }, { limit: '60' }, { limit: '101' }, { page: '20000' },
+  { minPrice: '40000' }, { minPrice: '40000', maxPrice: '30009' }, { category: 'flagship' }, { color: 'titanium' },
+];
+export const queryString = (q) => new URLSearchParams(q).toString();
+
+// The status table from the slide. [key, English label, Thai label, status, name, English reason, Thai reason]
+export const ERROR_CASES = [
+  ['json', 'Malformed JSON', 'JSON ผิดรูปแบบ', 400, 'Bad Request', 'The body is not valid JSON, so it fails before any schema runs.', 'body ไม่ใช่ JSON ที่ถูกต้อง จึงพังก่อนที่ schema ใดจะทำงาน'],
+  ['big', 'Body over the limit', 'body ใหญ่เกิน limit', 413, 'Content Too Large', 'The body is bigger than the limit the server allows.', 'body ใหญ่กว่า limit ที่ server อนุญาต'],
+  ['media', 'Wrong media type', 'media type ไม่รองรับ', 415, 'Unsupported Media Type', 'The server does not accept this request media type, such as plain text instead of JSON.', 'server ไม่รับ media type ของ request นี้ เช่น ข้อความธรรมดาแทน JSON'],
+  ['schema', 'Schema fails', 'schema ไม่ผ่าน', 422, 'Unprocessable Content', 'The JSON is well formed, but it breaks the input contract.', 'JSON ถูกรูปแบบ แต่ผิดข้อตกลงของ input'],
+  ['sku', 'Duplicate SKU', 'SKU ซ้ำ', 409, 'Conflict', 'The unique SKU clashes with what is already stored.', 'SKU ที่ต้องไม่ซ้ำชนกับข้อมูลที่เก็บอยู่แล้ว'],
+  ['id', 'Id does not exist', 'ไม่มี id นี้', 404, 'Not Found', 'The target resource is absent.', 'ไม่มี resource เป้าหมาย'],
+  ['crash', 'Unexpected crash', 'พังโดยไม่คาดคิด', 500, 'Internal Server Error', 'An unexpected failure. Send no internal details to the client.', 'ความผิดพลาดที่ไม่คาดคิด ห้ามส่งรายละเอียดภายในให้ client'],
+];
+
+/* ---------- Class 15: filtering, pagination, include and select. Toy data, not the lecturer's database. ---------- */
+
+export const TOY_BRANDS = [
+  { id: 1, name: 'Apple', countryOfOrigin: 'United States' },
+  { id: 2, name: 'Samsung', countryOfOrigin: 'South Korea' },
+  { id: 3, name: 'Huawei', countryOfOrigin: 'China' },
+  { id: 4, name: 'Nokia', countryOfOrigin: 'Finland' },
+  { id: 5, name: 'Philips', countryOfOrigin: 'Netherlands' },
+  { id: 6, name: 'Sony', countryOfOrigin: 'Japan' },
+];
+export const TOY_PRODUCTS = [
+  { id: 1, sku: 'IP15-256', name: 'iPhone 15 Pro', price: 39990, color: 'Titanium', brandId: 1 },
+  { id: 2, sku: 'IP14-128', name: 'iPhone 14', price: 25900, color: 'Blue', brandId: 1 },
+  { id: 3, sku: 'IP13-128', name: 'iPhone 13', price: 25900, color: 'Midnight', brandId: 1 },
+  { id: 4, sku: 'SG-S24U', name: 'Galaxy S24 Ultra', price: 41900, color: 'Titanium', brandId: 2 },
+  { id: 5, sku: 'SG-A55', name: 'Galaxy A55', price: 15900, color: 'Navy', brandId: 2 },
+  { id: 6, sku: 'SG-TABS9', name: 'Galaxy Tab S9', price: 29900, color: 'Graphite', brandId: 2 },
+  { id: 7, sku: 'HW-P60', name: 'Huawei P60 Pro', price: 33990, color: 'Black', brandId: 3 },
+  { id: 8, sku: 'HW-NV11', name: 'Nova 11', price: 12990, color: 'Green', brandId: 3 },
+  { id: 9, sku: 'NK-3310', name: 'Nokia 3310', price: 1990, color: 'Yellow', brandId: 4 },
+];
+const brandOf = (id) => TOY_BRANDS.find((b) => b.id === id);
+
+// MySQL's default collation ignores case, so contains and string ranges do too. shortcut: no real collation rules, only lowercase.
+const norm = (v) => (typeof v === 'string' ? v.toLowerCase() : Number(v));
+const OPS = {
+  equals: (a, b) => norm(a) === norm(b),
+  contains: (a, b) => norm(a).includes(norm(b)),
+  startsWith: (a, b) => norm(a).startsWith(norm(b)),
+  endsWith: (a, b) => norm(a).endsWith(norm(b)),
+  gt: (a, b) => norm(a) > norm(b),
+  gte: (a, b) => norm(a) >= norm(b),
+  lt: (a, b) => norm(a) < norm(b),
+  lte: (a, b) => norm(a) <= norm(b),
+  in: (a, b) => b.some((x) => norm(a) === norm(x)),
+  notIn: (a, b) => !b.some((x) => norm(a) === norm(x)),
+};
+const arr = (x) => (Array.isArray(x) ? x : [x]);
+// Fields join with AND. OR needs one match, and an empty OR matches nothing. NOT removes rows that match.
+export function matches(row, where = {}) {
+  return Object.entries(where).every(([k, v]) => {
+    if (k === 'AND') return arr(v).every((w) => matches(row, w));
+    if (k === 'OR') return arr(v).some((w) => matches(row, w));
+    if (k === 'NOT') return !arr(v).some((w) => matches(row, w));
+    const conds = v !== null && typeof v === 'object' && !(typeof v === 'bigint') ? v : { equals: v };
+    return Object.entries(conds).every(([op, arg]) => OPS[op](row[k], arg));
+  });
+}
+export const applyWhere = (rows, where) => rows.filter((r) => matches(r, where));
+
+// The where object the lecturer's getAll builds: start empty, add only the fields that arrived.
+export function buildWhere(d) {
+  const where = {};
+  if (d.brandId !== undefined) where.brandId = d.brandId;
+  if (d.name !== undefined) where.name = { contains: d.name };
+  if (d.color !== undefined) where.color = { contains: d.color };
+  if (d.minPrice !== undefined && d.maxPrice !== undefined) where.price = { gte: d.minPrice, lte: d.maxPrice };
+  return where;
+}
+
+// Prints a value the way the slides write it: bare keys, single quotes, short objects on one line.
+export function fmt(v, ind = 0) {
+  if (typeof v === 'string') return `'${v}'`;
+  if (typeof v === 'bigint') return `${v}n`;
+  if (v === null || typeof v !== 'object') return String(v);
+  const pad = ' '.repeat(ind + 2);
+  const items = Array.isArray(v) ? v.map((x) => fmt(x, ind + 2)) : Object.entries(v).map(([k, x]) => `${k}: ${fmt(x, ind + 2)}`);
+  const [o, c] = Array.isArray(v) ? ['[', ']'] : ['{', '}'];
+  if (!items.length) return o + c;
+  const line = `${o} ${items.join(', ')} ${c}`;
+  if (!line.includes('\n') && line.length <= 50) return line;
+  return `${o}\n${items.map((s) => pad + s).join(',\n')}\n${' '.repeat(ind)}${c}`;
+}
+
+// skip = (page - 1) * limit, take = limit. Past the last page the answer is an empty list.
+export function pageWindow(page, limit, total) {
+  const skip = (page - 1) * limit;
+  const count = Math.max(0, Math.min(limit, total - skip));
+  return { skip, take: limit, count, from: count ? skip + 1 : 0, to: count ? skip + count : 0, lastPage: Math.ceil(total / limit) };
+}
+export const TOY_TOTAL = 95;
+
+// Every query the where builder offers. getAll() runs productQuery first, then buildWhere.
+export const WHERE_CASES = [
+  {}, { name: 'phone' }, { color: 'Titanium' }, { brandId: '1' }, { minPrice: '40005', maxPrice: '30009' },
+  { color: 'Titanium', minPrice: '30009', maxPrice: '40005' }, { page: '2', limit: '4' }, { name: 'abc' },
+];
+export function runProducts(query) {
+  const r = productQuery(query);
+  if (!r.ok) return { ok: false, issues: r.issues };
+  const { page, limit, ...rest } = r.data;
+  const where = buildWhere(rest);
+  const all = applyWhere(TOY_PRODUCTS, where);
+  const skip = (page - 1) * limit;
+  const rows = all.slice(skip, skip + limit).map((p) => ({ sku: p.sku, name: p.name, price: p.price, color: p.color, brand: brandOf(p.brandId).name }));
+  const call = `prisma.products.findMany({\n  select: defaultDto,\n  where: ${fmt(where, 2)},\n  skip: ${skip},\n  take: ${limit},\n  orderBy: { id: 'asc' },\n})`;
+  return { ok: true, where, call, rows, total: all.length };
+}
+
+// The lecturer's live exercises on the brand table. [label, where]
+export const BRAND_CASES = [
+  [{ countryOfOrigin: { contains: 'land' } }],
+  [{ countryOfOrigin: { contains: 'LAND' } }],
+  [{ name: { in: ['Apple', 'Samsung', 'Huawei', 'Nokia'] } }],
+  [{ name: { in: ['Apple', 'Samsung', 'Huawei', 'Nokia'] }, OR: [{ countryOfOrigin: { contains: 'United' } }, { countryOfOrigin: { contains: 'China' } }] }],
+  [{ countryOfOrigin: { gte: 'J', lt: 'K' } }],
+  [{ countryOfOrigin: { startsWith: 'J' } }],
+].map(([where]) => ({ where, rows: applyWhere(TOY_BRANDS, where) }));
+
+export const orderRows = (rows, order) => [...rows].sort((a, b) => {
+  for (const o of order) {
+    const [k, dir] = Object.entries(o)[0];
+    if (a[k] !== b[k]) return (a[k] > b[k] ? 1 : -1) * (dir === 'desc' ? -1 : 1);
+  }
+  return 0;
+});
+// What one brand or product looks like with each option. The Apple row is toy data.
+export const SHAPES = (() => {
+  const apple = TOY_BRANDS[0];
+  const own = TOY_PRODUCTS.filter((p) => p.brandId === 1);
+  const pick = ({ sku, name, price }) => ({ sku, name, price });
+  const p1 = TOY_PRODUCTS[0];
+  return [
+    { k: 'plain', code: 'prisma.brands.findUnique({\n  where: { id: 1 },\n})', out: apple },
+    { k: 'include', code: 'prisma.brands.findUnique({\n  where: { id: 1 },\n  include: { products: true },\n})', out: { ...apple, products: own } },
+    { k: 'nested', code: "prisma.brands.findUnique({\n  where: { id: 1 },\n  include: {\n    products: {\n      select: { sku: true, name: true, price: true },\n      orderBy: [{ price: 'desc' }, { name: 'asc' }],\n    },\n  },\n})", out: { ...apple, products: orderRows(own, [{ price: 'desc' }, { name: 'asc' }]).map(pick) } },
+    { k: 'flat', code: "const product = await prisma.products.findUnique({\n  select: defaultDto,\n  where: { id: 1 },\n});\nreturn { ...product, brand: product.brand.name };", out: { sku: p1.sku, name: p1.name, price: p1.price, color: p1.color, brand: apple.name } },
+  ];
+})();
