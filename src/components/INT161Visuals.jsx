@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ArrowRight, Check, X, Minus } from "lucide-react";
 import { rich161 } from "./Gloss";
-import { QUERIES, SCHEMA_LINES, PULL_COLUMNS, pullLine, jsonWithBigInt, BRAND_ROW, SLIDE_JWT, decodeJwt, tamper, GATE_STEPS, GATE_SCENARIOS, gate, tokenAt, ACCESS_MIN, REFRESH_MIN, allows, ROLES, ROLE_ROUTES, nameRule, priceRule, objectRule, productQuery, QUERY_CASES, queryString, ERROR_CASES, WHERE_CASES, runProducts, pageWindow, TOY_TOTAL, BRAND_CASES, fmt, SHAPES } from "./int161Math";
+import { QUERIES, SCHEMA_LINES, PULL_COLUMNS, pullLine, jsonWithBigInt, BRAND_ROW, SLIDE_JWT, decodeJwt, tamper, GATE_STEPS, GATE_SCENARIOS, gate, tokenAt, ACCESS_MIN, REFRESH_MIN, allows, ROLES, ROLE_ROUTES, nameRule, priceRule, objectRule, productQuery, QUERY_CASES, queryString, ERROR_CASES, WHERE_CASES, runProducts, pageWindow, TOY_TOTAL, BRAND_CASES, fmt, SHAPES, EXAM_STEPS, progress } from "./int161Math";
 
 // Interactive graphics for the INT161 class pages. Every graphic takes `en` (true = English labels).
 // Controls are real buttons using the shared .vis / .vis-btn rules from index.css.
@@ -1355,6 +1355,53 @@ export function ShapeToggle({ en }) {
         <div className="vis-col"><h4>{tx(en, "Response", "response")}</h4><pre style={preBox}>{JSON.stringify(s.out, null, 2)}</pre></div>
       </div>
       <p className="vis-cap">{tx(en, "Toy rows for the Apple brand. In the nested select, the two iPhones at 25900 are ordered by name because the price ties.", "แถวจำลองของ brand Apple ใน select ซ้อน iPhone สองรุ่นที่ 25900 เรียงตามชื่อเพราะราคาเท่ากัน")}</p>
+    </div>
+  );
+}
+
+/* ---------- Lab exam checklist ---------- */
+
+const CHECK_KEY = "int161_exam_checklist";
+const readDone = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHECK_KEY));
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+};
+
+export function ExamChecklist({ en }) {
+  const [done, setDone] = useState(readDone);
+  const save = (next) => {
+    setDone(next);
+    try { localStorage.setItem(CHECK_KEY, JSON.stringify(next)); } catch { /* storage blocked: ticks last for this visit */ }
+  };
+  const p = progress(done);
+  return (
+    <div className="vis">
+      <p className="vis-cap" aria-live="polite" style={{ margin: "0 0 6px" }}>
+        {tx(en, `${p.count} of ${p.total} steps, ${p.minutes} of 120 minutes`, `${p.count} จาก ${p.total} ขั้น, ${p.minutes} จาก 120 นาที`)}
+      </p>
+      <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p.percent} aria-label={tx(en, "Progress", "ความคืบหน้า")} style={{ height: 8, borderRadius: 4, background: "var(--paper-alt)", border: "1px solid var(--line)", overflow: "hidden", marginBottom: 10 }}>
+        <div style={{ height: "100%", width: `${p.percent}%`, background: "var(--orange-dark)", transition: "width 200ms ease-out" }} />
+      </div>
+      <div style={{ display: "grid", gap: 8 }}>
+        {EXAM_STEPS.map(([id, min, a, b], i) => {
+          const on = done.includes(id);
+          return (
+            <button key={id} type="button" className="vis-btn" aria-pressed={on} onClick={() => save(on ? done.filter((x) => x !== id) : [...done, id])} style={{ ...box(on), display: "flex", alignItems: "center", gap: 10, minHeight: 48, textAlign: "left", color: "var(--ink)" }}>
+              {on ? <Check size={18} aria-hidden="true" /> : <Minus size={18} aria-hidden="true" />}
+              <span style={{ flex: 1 }}>{i + 1}. {tx(en, a, b)}</span>
+              <span>{min} {tx(en, "min", "นาที")}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="vis-controls" style={{ marginTop: 8 }}>
+        <button type="button" className="hero-chip vis-btn" onClick={() => save([])} disabled={!done.length}>{tx(en, "Reset", "ล้าง")}</button>
+      </div>
+      <p className="vis-cap">{tx(en, "The minutes are our suggested split of a 2 hour practical. The lecturer did not set them. Ticks are saved in this browser.", "จำนวนนาทีเป็นการแบ่งเวลาภาคปฏิบัติ 2 ชั่วโมงที่เราแนะนำ อาจารย์ไม่ได้กำหนด เครื่องหมายถูกบันทึกไว้ในเบราว์เซอร์นี้")}</p>
     </div>
   );
 }

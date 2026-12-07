@@ -7,69 +7,13 @@ import CodeBlock from '../components/CodeBlock';
 import { LoginSequence, RefreshSequence } from '../components/INT161Diagrams';
 import { JwtDecoder, RequestGate, TokenTimeline, RoleMatrix } from '../components/INT161Visuals';
 import { TriangleAlert } from 'lucide-react';
+import { SETUP, AUTHENTICATE, AUTHORIZE } from '../data/int161Code';
 
 const iconRow = { display: 'flex', alignItems: 'center', gap: '8px' };
 
 const ENV = [
   'KEYCLOAK_ISSUER="https://YOUR_KEYCLOAK/auth/realms/YOUR_REALM"',
   'KEYCLOAK_API_AUDIENCE="express-api"',
-].join('\n');
-
-const SETUP = [
-  "import 'dotenv/config';",
-  "import { createRemoteJWKSet, jwtVerify, errors } from 'jose';",
-  '',
-  'const issuer = process.env.KEYCLOAK_ISSUER;',
-  'const audience = process.env.KEYCLOAK_API_AUDIENCE;',
-  'if (!issuer || !audience) {',
-  "  throw new Error('Set KEYCLOAK_ISSUER and KEYCLOAK_API_AUDIENCE in .env');",
-  '}',
-  '',
-  '// Keycloak publishes its public keys as JSON (JWKS). No client secret is needed.',
-  'const publicKeyUrl = new URL(`${issuer}/protocol/openid-connect/certs`);',
-  '// Outside the middleware, so every request shares the cached keys.',
-  'const publicKeys = createRemoteJWKSet(publicKeyUrl);',
-].join('\n');
-
-const AUTHENTICATE = [
-  'export async function authenticate(req, res, next) {',
-  "  // 1. Authorization: Bearer eyJ...",
-  "  const header = req.get('Authorization');",
-  '  if (!header) {',
-  "    res.set('WWW-Authenticate', 'Bearer');",
-  "    return res.status(401).json({ message: 'Authorization header is required' });",
-  '  }',
-  '  // 2. Read the scheme and the token with plain string operations.',
-  "  const parts = header.trim().split(' ').filter((part) => part !== '');",
-  "  if (parts.length !== 2 || parts[0].toLowerCase() !== 'bearer') {",
-  '    res.set(\'WWW-Authenticate\', \'Bearer error="invalid_token"\');',
-  "    return res.status(401).json({ message: 'Use Authorization: Bearer <access_token>' });",
-  '  }',
-  '  const token = parts[1];',
-  '',
-  '  try {',
-  '    // 3. Verify signature, issuer, audience and time.',
-  '    const { payload } = await jwtVerify(token, publicKeys, {',
-  "      issuer, audience, algorithms: ['RS256'],",
-  "      requiredClaims: ['sub', 'exp', 'iat'], clockTolerance: 5,",
-  '    });',
-  "    if (payload.typ !== 'Bearer') {",
-  '      res.set(\'WWW-Authenticate\', \'Bearer error="invalid_token"\');',
-  "      return res.status(401).json({ message: 'An access token is required' });",
-  '    }',
-  '    // 4. Expose the claims only after verification succeeded.',
-  '    req.user = payload;',
-  '  } catch (error) {',
-  '    if (error instanceof errors.JWKSTimeout || !(error instanceof errors.JOSEError)',
-  "        || error.code === 'ERR_JWKS_INVALID' || error.code === 'ERR_JWK_INVALID') {",
-  "      return res.status(503).json({ message: 'Unable to obtain verification keys' });",
-  '    }',
-  '    res.set(\'WWW-Authenticate\', \'Bearer error="invalid_token"\');',
-  "    return res.status(401).json({ message: 'Invalid or expired access token' });",
-  '  }',
-  '  // 5. Continue to the protected route.',
-  '  next();',
-  '}',
 ].join('\n');
 
 const ROUTES = [
@@ -88,24 +32,6 @@ const ROUTES = [
   '    email: req.user.email,',
   '  });',
   '});',
-].join('\n');
-
-const AUTHORIZE = [
-  'export function authorize(...allowedRoles) {',
-  '  return function (req, res, next) {',
-  '    // authenticate must have run first',
-  '    if (!req.user) {',
-  "      return res.status(401).json({ message: 'Authentication is required' });",
-  '    }',
-  '    const userRoles = req.user.realm_access?.roles ?? [];',
-  '    // at least one role must be allowed by this endpoint',
-  '    const hasPermission = allowedRoles.some((role) => userRoles.includes(role));',
-  '    if (!hasPermission) {',
-  "      return res.status(403).json({ message: 'You do not have permission' });",
-  '    }',
-  '    next();',
-  '  };',
-  '}',
 ].join('\n');
 
 const AUTHZ_ROUTES = [
@@ -321,7 +247,7 @@ export default function INT161_Class13() {
         <ul>
           <li>{t('For finer rules, put authorize inside the router on single methods. For example, GET and POST stay open to every user and DELETE is for admin only.', 'ถ้าต้องการกฎละเอียดขึ้น ให้วาง authorize ใน router เฉพาะ method เช่น GET และ POST เปิดให้ทุกผู้ใช้ ส่วน DELETE สำหรับ admin เท่านั้น')}</li>
         </ul>
-        {tip('Exam tip: type authorize, pick the IDE suggestion, and it writes the import for you. The lecturer expects a test with a token whose signature does not match. jwtVerify rejects it with a 401.', 'เคล็ดลับสอบ: พิมพ์ authorize เลือก suggestion ของ IDE แล้วมันเขียน import ให้ อาจารย์คาดว่าจะมีการทดสอบด้วย token ที่ signature ไม่ตรง jwtVerify จะปฏิเสธด้วย 401')}
+        {tip('Type authorize, pick the IDE suggestion, and it writes the import for you. A token whose signature does not match is rejected by jwtVerify with a 401. The announced final exam asks about authentication in the multiple choice only.', 'พิมพ์ authorize เลือก suggestion ของ IDE แล้วมันเขียน import ให้ token ที่ signature ไม่ตรงจะถูก jwtVerify ปฏิเสธด้วย 401 สอบปลายภาคตามประกาศถามเรื่อง authentication ในปรนัยเท่านั้น')}
       </section>
     </main>
   );

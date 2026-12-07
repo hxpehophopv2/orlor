@@ -347,3 +347,21 @@ export const SHAPES = (() => {
     { k: 'flat', code: "const product = await prisma.products.findUnique({\n  select: defaultDto,\n  where: { id: 1 },\n});\nreturn { ...product, brand: product.brand.name };", out: { sku: p1.sku, name: p1.name, price: p1.price, color: p1.color, brand: apple.name } },
   ];
 })();
+
+/* ---------- Lab exam: a suggested 2 hour split. The minutes are ours, not the lecturer's. [id, minutes, English, Thai] ---------- */
+export const EXAM_STEPS = [
+  ['spec', 10, 'Read the whole spec', 'อ่าน spec ให้ครบ'],
+  ['install', 5, 'Open the starter and npm ci', 'เปิด starter และ npm ci'],
+  ['env', 5, 'Fill in .env for int161_exam_db', 'กรอก .env สำหรับ int161_exam_db'],
+  ['pull', 15, 'db pull, @map, generate', 'db pull, @map, generate'],
+  ['mount', 5, 'Mount the router and errorHandler', 'mount router และ errorHandler'],
+  ['schemas', 15, 'Zod schemas and validate', 'Zod schema และ validate'],
+  ['services', 20, 'Services: filtering and relations', 'service: filtering และ relation'],
+  ['paging', 15, 'Pagination with count', 'pagination พร้อม count'],
+  ['errors', 15, 'Error cases: 400, 404, 409', 'กรณี error: 400, 404, 409'],
+  ['test', 15, 'Run the tests and fix', 'รัน test แล้วแก้'],
+];
+export function progress(done) {
+  const hit = EXAM_STEPS.filter(([id]) => done.includes(id));
+  return { count: hit.length, total: EXAM_STEPS.length, minutes: hit.reduce((a, [, m]) => a + m, 0), percent: Math.round((hit.length / EXAM_STEPS.length) * 100) };
+}

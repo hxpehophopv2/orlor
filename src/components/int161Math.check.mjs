@@ -1,6 +1,6 @@
 // Run: node src/components/int161Math.check.mjs
 import assert from 'node:assert/strict';
-import { snakeToCamel, PULL_COLUMNS, pullLine, jsonWithBigInt, BRAND_ROW, SCHEMA_LINES, QUERIES, b64urlEncode, SLIDE_JWT, decodeJwt, tamper, GATE_STEPS, GATE_SCENARIOS, gate, tokenAt, allows, ROLE_ROUTES, nameRule, priceRule, objectRule, productQuery, QUERY_CASES, queryString, ERROR_CASES, TOY_BRANDS, TOY_PRODUCTS, applyWhere, buildWhere, fmt, pageWindow, TOY_TOTAL, WHERE_CASES, runProducts, BRAND_CASES, SHAPES, orderRows } from './int161Math.js';
+import { snakeToCamel, PULL_COLUMNS, pullLine, jsonWithBigInt, BRAND_ROW, SCHEMA_LINES, QUERIES, b64urlEncode, SLIDE_JWT, decodeJwt, tamper, GATE_STEPS, GATE_SCENARIOS, gate, tokenAt, allows, ROLE_ROUTES, nameRule, priceRule, objectRule, productQuery, QUERY_CASES, queryString, ERROR_CASES, TOY_BRANDS, TOY_PRODUCTS, applyWhere, buildWhere, fmt, pageWindow, TOY_TOTAL, WHERE_CASES, runProducts, BRAND_CASES, SHAPES, orderRows, EXAM_STEPS, progress } from './int161Math.js';
 
 assert.equal(snakeToCamel('country_of_origin'), 'countryOfOrigin');
 assert.equal(snakeToCamel('id'), 'id');
@@ -134,4 +134,10 @@ assert.equal(SHAPES[0].out.products, undefined);
 assert.equal(SHAPES[1].out.products.length, 3);
 assert.deepEqual(Object.keys(SHAPES[2].out.products[0]), ['sku', 'name', 'price']);
 assert.equal(SHAPES[3].out.brand, 'Apple');
+// Lab exam checklist: the suggested minutes fill exactly two hours.
+assert.equal(EXAM_STEPS.reduce((a, [, m]) => a + m, 0), 120);
+assert.equal(new Set(EXAM_STEPS.map((s) => s[0])).size, EXAM_STEPS.length);
+assert.deepEqual(progress([]), { count: 0, total: 10, minutes: 0, percent: 0 });
+assert.deepEqual(progress(['spec', 'install', 'create']), { count: 2, total: 10, minutes: 15, percent: 20 });
+assert.equal(progress(EXAM_STEPS.map((s) => s[0])).percent, 100);
 console.log('int161Math ok');

@@ -441,3 +441,24 @@ export function QueryFlow({ en }) {
     </Dg>
   );
 }
+
+/* ---------- Lab exam: empty folder to a passing checker ---------- */
+
+const EXAM_ROWS = [
+  [["Spec", "read first"], ["Install", "npm ci"], [".env", "exam db"], ["db pull", "generate"], ["Mount", "router, errors"]],
+  [["Schemas", "Zod"], ["Services", "filter, include"], ["Paging", "count()"], ["Errors", "400 404 409"], ["Tests", "fix, rerun"]],
+];
+
+export function ExamFlow({ en }) {
+  return (
+    <Dg w={640} h={168} title={tx(en, "From the starter project to passing tests", "จาก starter project ถึงผ่าน test")} desc={tx(en, "Read the spec, install, fill in .env, pull and generate the schema, mount the router and the error handler. Then write the Zod schemas, the services with filtering and relations, pagination with count, the error cases, and run the tests.", "อ่าน spec ติดตั้ง กรอก .env ดึงและ generate schema แล้ว mount router กับ error handler จากนั้นเขียน Zod schema, service ที่มี filtering และ relation, pagination พร้อม count, กรณี error แล้วรัน test")}>
+      {(m) => (
+        <>
+          {EXAM_ROWS.map((row, r) => row.slice(1).map((_, i) => <A key={`${r}-${i}`} m={m} d={`M${116 + i * 128},${40 + r * 88} H${140 + i * 128}`} />))}
+          <A m={m} d="M576,64 V84 H64 V104" />
+          {EXAM_ROWS.map((row, r) => row.map(([name, sub], i) => <N key={name} x={12 + i * 128} y={16 + r * 88} w={104} h={48} name={name} sub={sub} focal={r === 1 && i === 4} nameSize={12} />))}
+        </>
+      )}
+    </Dg>
+  );
+}

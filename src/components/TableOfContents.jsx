@@ -5,7 +5,7 @@ import { useSetContext } from "../context/SetContext";
 import { INT191, INT191_CLASSES } from "../data/int191";
 import { COURSES } from "../data/courses";
 import { INT182, INT182_CLASSES, INT182_CHEATSHEET } from "../data/int182";
-import { INT161, INT161_CLASSES, INT161_WALKTHROUGH, INT161_SIMULATION } from "../data/int161";
+import { INT161, INT161_CLASSES, INT161_WALKTHROUGH, INT161_SIMULATION, INT161_LABEXAM } from "../data/int161";
 import { Circle, CheckCircle2, XCircle, Download } from "lucide-react";
 
 const toc2_th = [
@@ -235,6 +235,7 @@ const TableOfContents = () => {
   const isINT161 = location.pathname.startsWith("/int161");
   const int161Class = INT161_CLASSES.find((n) => location.pathname === `/int161/class${n}`);
   const standalones = [
+    ["lab-exam", INT161_LABEXAM],
     ["walkthrough", INT161_WALKTHROUGH],
     ["simulation", INT161_SIMULATION],
   ];

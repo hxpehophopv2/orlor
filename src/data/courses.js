@@ -23,8 +23,9 @@ export const COURSES = {
   ],
   int161: [
     ...INT161_CLASSES.map((n) => num(n, null, INT161)),
-    ["walkthrough", "Exam Project Walkthrough", "พาทำโปรเจกต์สอบ"],
-    ["simulation", "Mock Exam Simulation", "ซ้อมสอบตามอาจารย์"],
+    ["walkthrough", "Module II Lab Exam: Walkthrough", "สอบปฏิบัติ Module II: พาทำโปรเจกต์"],
+    ["simulation", "Module II Lab Exam: Simulation", "สอบปฏิบัติ Module II: ซ้อมสอบ"],
+    ["lab-exam", "Module III Lab Exam", "สอบปฏิบัติ Module III"],
   ],
   int182: [
     ["class1", "Class 1: Intro to DS", "คลาส 1: บทนำ DS"],

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../context/I18nContext';
 import { INT161 } from '../data/int161';
 import { rich161 } from '../components/Gloss';
@@ -8,6 +9,7 @@ import Terminal from '../components/Terminal';
 import { ValidationPipeline } from '../components/INT161Diagrams';
 import { NamePlayground, StrictToggle, QueryLab, ErrorPicker } from '../components/INT161Visuals';
 import { TriangleAlert } from 'lucide-react';
+import { VALIDATE } from '../data/int161Code';
 
 const iconRow = { display: 'flex', alignItems: 'center', gap: '8px' };
 
@@ -71,27 +73,6 @@ const REFINE = [
   '  (value) => Date.parse(value.end) > Date.parse(value.start),',
   "  { path: ['end'], message: 'End must follow start' },",
   ');',
-].join('\n');
-
-const VALIDATE = [
-  'export const validate = (locations) => async (req, res, next) => {',
-  '  const schema = z.object(locations);',
-  '  const result = await schema.safeParseAsync({',
-  '    body: req.body, params: req.params, query: req.query,',
-  '  });',
-  '  if (!result.success) {',
-  '    return res.status(422).json({',
-  '      error: {',
-  "        code: 'VALIDATION_FAILED',",
-  '        issues: result.error.issues.map((i) => ({',
-  "          path: i.path.join('.'), code: i.code, message: i.message,",
-  '        })),',
-  '      },',
-  '    });',
-  '  }',
-  '  res.locals.input = result.data; // trusted copy, apart from the raw request',
-  '  next();',
-  '};',
 ].join('\n');
 
 const ROUTER = [
@@ -280,7 +261,7 @@ export default function INT161_Class14() {
         <CodeBlock title="schemas/common-schema.js" code={PROJECT} />
         <p>{t('Pick a request to see what validate answers.', 'เลือก request เพื่อดูว่า validate ตอบอะไร')}</p>
         <QueryLab en={en} />
-        {tip('If Prisma will not connect in the exam room, run npx prisma generate, then npx prisma studio to test the connection, then npm i, and start again.', 'ถ้า Prisma เชื่อมต่อไม่ได้ในห้องสอบ ให้รัน npx prisma generate แล้ว npx prisma studio เพื่อทดสอบการเชื่อมต่อ จากนั้น npm i แล้วเริ่มใหม่')}
+        {tip('If Prisma will not connect in the exam room, run npx prisma generate and start again.', 'ถ้า Prisma เชื่อมต่อไม่ได้ในห้องสอบ ให้รัน npx prisma generate แล้วรันใหม่')}
       </section>
 
       {/* 09 ERRORS */}
@@ -296,7 +277,8 @@ export default function INT161_Class14() {
           <li>{t('Use a restricted alphabet and a case policy for the SKU.', 'ใช้ชุดตัวอักษรที่จำกัดและนโยบายตัวพิมพ์ใหญ่เล็กสำหรับ SKU')}</li>
           <li>{t('Set upper bounds for strings, arrays and pagination.', 'กำหนดขอบบนให้ string, array และ pagination')}</li>
         </ul>
-        {tip('The lecturer likely expects the exam project to bring Prisma, validation and authentication together.', 'อาจารย์คาดว่าโปรเจกต์สอบน่าจะรวม Prisma, validation และ authentication เข้าด้วยกัน')}
+        {tip('The final exam starter answers a validation failure with 400, not 422. The announced practical covers Prisma, validation and the exception handler.', 'starter ของสอบปลายภาคตอบ 400 เมื่อ validation ไม่ผ่าน ไม่ใช่ 422 ภาคปฏิบัติตามประกาศออกเรื่อง Prisma, validation และ exception handler')}
+        <p><Link to="/int161/lab-exam">Module III Lab Exam</Link></p>
       </section>
     </main>
   );

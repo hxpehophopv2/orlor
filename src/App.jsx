@@ -48,6 +48,7 @@ import INT161_Class12 from "./pages/INT161_Class12";
 import INT161_Class13 from "./pages/INT161_Class13";
 import INT161_Class14 from "./pages/INT161_Class14";
 import INT161_Class15 from "./pages/INT161_Class15";
+import INT161_LabExam from "./pages/INT161_LabExam";
 import INT161_Walkthrough from "./pages/INT161_Walkthrough";
 import INT161_Simulation from "./pages/INT161_Simulation";
 import INT161_Class5 from "./pages/INT161_Class5";
@@ -239,6 +240,7 @@ function App() {
             {INT161_CLASSES.map((n) => (
               <Route key={n} path={`class${n}`} element={INT161_PAGES[n] ?? <INT161_Stub n={n} />} />
             ))}
+            <Route path="lab-exam" element={<INT161_LabExam />} />
             <Route path="walkthrough" element={<INT161_Walkthrough />} />
             <Route path="simulation" element={<INT161_Simulation />} />
           </Route>

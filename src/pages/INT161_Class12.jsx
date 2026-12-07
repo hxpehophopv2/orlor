@@ -8,29 +8,11 @@ import Terminal from '../components/Terminal';
 import { LayersDiagram, PrismaFlowDiagram } from '../components/INT161Diagrams';
 import { QueryTranslator, SchemaInspector, BigIntToggle, PullRenamer } from '../components/INT161Visuals';
 import { TriangleAlert } from 'lucide-react';
+import { SCHEMA_HEAD, CONFIG, CLIENT } from '../data/int161Code';
 
 const iconRow = { display: 'flex', alignItems: 'center', gap: '8px' };
 
 const ENV = 'DATABASE_URL="mysql://root:YOUR_PASSWORD@localhost:3306/mobile_distributor"';
-
-const SCHEMA_HEAD = [
-  'generator client {',
-  '  provider = "prisma-client"',
-  '  output   = "../src/generated/prisma"',
-  '}',
-  '',
-  'datasource db {',
-  '  provider = "mysql"',
-  '}',
-].join('\n');
-
-const CONFIG = [
-  'export default defineConfig({',
-  '  schema: "prisma/schema.prisma",',
-  '  migrations: { path: "prisma/migrations" },',
-  '  datasource: { url: process.env["DATABASE_URL"] },',
-  '});',
-].join('\n');
 
 const MODEL = [
   'model brands {',
@@ -41,22 +23,6 @@ const MODEL = [
   '  isActive        Boolean   @default(true) @map("is_active")',
   '  createdAt       DateTime? @db.Timestamp(0) @map("created_at")',
   '}',
-].join('\n');
-
-const CLIENT = [
-  "import 'dotenv/config';",
-  "import { PrismaMariaDb } from '@prisma/adapter-mariadb';",
-  "import { PrismaClient } from '../generated/prisma/client.ts';",
-  '',
-  'const adapter = new PrismaMariaDb({',
-  "  host: process.env.DB_HOST || 'localhost',",
-  '  port: Number(process.env.DB_PORT) || 3306,',
-  "  user: process.env.DB_USER || 'root',",
-  "  password: process.env.DB_PASSWORD || 'YOUR_PASSWORD',",
-  "  database: process.env.DB_NAME || 'mobile_distributor',",
-  '  connectionLimit: 5,',
-  '});',
-  'export const prisma = new PrismaClient({ adapter });',
 ].join('\n');
 
 const SERVICE = [
@@ -167,9 +133,9 @@ export default function INT161_Class12() {
         </ul>
         <CodeBlock title="prisma/schema.prisma" code={SCHEMA_HEAD} />
         <ul>
-          <li>{t('prisma.config.ts points at the schema and reads DATABASE_URL from the environment. If you rename the variable, change it in both places.', 'prisma.config.ts ชี้ไปที่ schema และอ่าน DATABASE_URL จาก environment ถ้าเปลี่ยนชื่อตัวแปร ต้องแก้ทั้งสองที่')}</li>
+          <li>{t('prisma7.config.ts points at the schema and reads DATABASE_URL from the environment. If you rename the variable, change it in both places.', 'prisma7.config.ts ชี้ไปที่ schema และอ่าน DATABASE_URL จาก environment ถ้าเปลี่ยนชื่อตัวแปร ต้องแก้ทั้งสองที่')}</li>
         </ul>
-        <CodeBlock title="prisma.config.ts" code={CONFIG} />
+        <CodeBlock title="prisma7.config.ts" code={CONFIG} />
         {warn('Replace YOUR_PASSWORD with your own. A password that contains @, : or / must be URL-encoded, or the URL breaks.', 'แทน YOUR_PASSWORD ด้วยรหัสของคุณเอง รหัสที่มี @, : หรือ / ต้อง URL-encode ไม่อย่างนั้น URL จะพัง', ['Placeholder', 'ค่าแทน'])}
       </section>
 
@@ -193,13 +159,14 @@ export default function INT161_Class12() {
         {head(4)}
         <p>{t('Getting a client takes three steps: install, init, generate.', 'การได้ client มีสามขั้น: install, init, generate')}</p>
         <Terminal title="set up Prisma">
-          {cmd('npm install prisma')}
-          {cmd('npm install @prisma/client')}
-          {cmd('npm install @prisma/adapter-mariadb mariadb')}
+          {cmd('npm install prisma@7')}
+          {cmd('npm install @prisma/client@7')}
+          {cmd('npm install @prisma/adapter-mariadb@7 mariadb')}
           {cmd('npx prisma init')}
           <span className="ln t-comment"># edit .env and schema.prisma, then</span>
           {cmd('npx prisma generate')}
         </Terminal>
+        <p>{t('Keep the @7. Without it, npm install prisma currently gives the version 8 release candidate, which does not match @prisma/client 7.', 'ใส่ @7 ไว้เสมอ ถ้าไม่ใส่ ตอนนี้ npm install prisma จะได้ release candidate ของเวอร์ชัน 8 ซึ่งไม่ตรงกับ @prisma/client 7')}</p>
         <ul>
           <li>{t('Three packages: prisma, the tool; @prisma/client; and the adapter. MySQL uses the MariaDB adapter, so you also install mariadb.', 'สาม package: prisma ตัวเครื่องมือ, @prisma/client และ adapter MySQL ใช้ MariaDB adapter จึงต้องติดตั้ง mariadb ด้วย')}</li>
           <li>{t('npx prisma init creates the prisma folder with schema.prisma. npx prisma generate reads that schema and writes the client into src/generated/prisma. Open the folder once and see that it is real code.', 'npx prisma init สร้างโฟลเดอร์ prisma พร้อม schema.prisma ส่วน npx prisma generate อ่าน schema นั้นแล้วเขียน client ลงใน src/generated/prisma ลองเปิดโฟลเดอร์ดูครั้งหนึ่งว่าเป็นโค้ดจริง')}</li>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../context/I18nContext';
 import { INT161 } from '../data/int161';
 import { rich161 } from '../components/Gloss';
@@ -208,15 +209,13 @@ export default function INT161_Class15() {
       {/* 07 EXAM */}
       <section className="lesson" id="exam">
         {head(6)}
-        <p>{t('What the lecturer said about the exam, in the order it came up.', 'สิ่งที่อาจารย์พูดเรื่องสอบ ตามลำดับที่พูด')}</p>
+        <p>{t('The lecturer announced the final exam after this class. Where the two differ, the announcement wins.', 'อาจารย์ประกาศเรื่องสอบปลายภาคหลังคลาสนี้ ถ้าไม่ตรงกันให้ยึดประกาศ')}</p>
         <ul>
-          <li>{t('About 50 multiple choice questions, with 1 hour of theory and 2 hours of practical. The exam covers everything after the midterm.', 'ข้อสอบปรนัยประมาณ 50 ข้อ ทฤษฎี 1 ชั่วโมง และปฏิบัติ 2 ชั่วโมง ข้อสอบครอบคลุมทุกอย่างหลังกลางภาค')}</li>
-          <li>{t('Filtering data will be on the practical.', 'การกรองข้อมูลออกสอบภาคปฏิบัติแน่นอน')}</li>
-          <li>{t('The same auto checker as in class grades the answers. It mostly compares the response body, and some messages must match exactly.', 'ใช้ตัวตรวจอัตโนมัติตัวเดียวกับในคลาส ส่วนใหญ่เทียบ response body และบางข้อความต้องตรงเป๊ะ')}</li>
-          <li>{t('You create the project yourself, with no template. Prepare your config in advance. Downloads are allowed only in the first 15 minutes.', 'ต้องสร้างโปรเจกต์เอง ไม่มี template เตรียม config ไว้ล่วงหน้า ดาวน์โหลดได้เฉพาะ 15 นาทีแรก')}</li>
-          <li>{t('The lecturer will name the modules: Prisma, Express, MySQL and probably jose. If jose is listed, expect authentication, authorization and tokens.', 'อาจารย์จะบอกชื่อ module: Prisma, Express, MySQL และน่าจะมี jose ถ้ามี jose ให้เตรียมเรื่อง authentication, authorization และ token')}</li>
+          <li>{t('55 multiple choice questions in 1 hour, closed book.', 'ปรนัย 55 ข้อ 1 ชั่วโมง close book')}</li>
+          <li>{t('The practical covers Prisma pagination, filtering and relations, input validation and the exception handler, on a starter project handed out in the room.', 'ภาคปฏิบัติออกเรื่อง Prisma pagination, filtering และ relation, input validation และ exception handler บน starter project ที่แจกในห้องสอบ')}</li>
+          <li>{t('The starter limits a page to 50 rows and defaults to 10, not the 4 to 100 and 20 shown in class.', 'starter จำกัดหน้าละไม่เกิน 50 แถว และ default เป็น 10 ไม่ใช่ 4 ถึง 100 และ 20 แบบที่แสดงในคลาส')}</li>
         </ul>
-        {tip('If Prisma will not connect, the fix from Class 14 applies: npx prisma generate, then npx prisma studio. A fresh project in the exam room should not hit that bug.', 'ถ้า Prisma เชื่อมต่อไม่ได้ ใช้วิธีจากคลาส 14: npx prisma generate แล้ว npx prisma studio โปรเจกต์ใหม่ในห้องสอบไม่น่าเจอบั๊กนี้')}
+        <p><Link to="/int161/lab-exam">Module III Lab Exam</Link></p>
       </section>
     </main>
   );

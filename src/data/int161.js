@@ -66,13 +66,19 @@ export const INT161 = {
       ['crud', 'Prisma CRUD Recap'], ['where', 'Filtering with where'], ['combining', 'AND, OR and NOT'], ['query', 'Filters Come From the Query String'],
       ['pagination', 'Offset Pagination'], ['relations', 'include, select and orderBy'], ['exam', 'Before the Exam'] ] },
 };
+// Not a class: the final exam, from the lecturer's announcement, answers and starter project (classes 12 to 15 as backup).
+export const INT161_LABEXAM = { title: 'Module III Lab Exam',
+  lede: ['What the final exam covers, what you get in the room, what the starter project does and the order to work in.', 'สอบปลายภาคออกอะไร ได้อะไรในห้องสอบ starter project ทำอะไรให้ และควรทำตามลำดับไหน'],
+  sections: [
+      ['format', 'The Exam at a Glance'], ['given', 'What You Get and What You Do'], ['graded', 'How It Is Graded'], ['before', 'Before Exam Day'],
+      ['steps', 'Step by Step'], ['starter', 'The Starter Project'], ['breaks', 'When It Breaks'] ] };
 // Not a class: a standalone guide to the exam project template, linked after the classes.
-export const INT161_WALKTHROUGH = { title: 'Exam Walkthrough',
+export const INT161_WALKTHROUGH = { title: 'Module II Lab Exam: Walkthrough',
   lede: ['Start the exam from the lecturer\'s template, step by step: what is a stub, what is broken, and the order to build it in.', 'เริ่มทำข้อสอบจาก template ของอาจารย์ทีละขั้น: อะไรเป็นโครง อะไรพัง และลำดับที่ควรสร้าง'],
   sections: [
       ['open', 'Open the Project'], ['database', 'Database in VS Code'], ['offline', 'Offline Prep'], ['tour', 'Tour of the Template'], ['config', 'Config and First Boot'], ['layers', 'Build Order'], ['testing', 'Test Without Postman'], ['errors', 'Error Middleware'], ['checklist', 'Time Plan and Checklist'] ] };
 // Not a class either: the lecturer-guided mock exam, in the order he ran it.
-export const INT161_SIMULATION = { title: 'Mock Exam Simulation',
+export const INT161_SIMULATION = { title: 'Module II Lab Exam: Simulation',
   lede: ['Follow the lecturer\'s practice exam in order: get the files, load the database, read the spec, run the checker, and do question 1 live.', 'ทำตามลำดับที่อาจารย์พาซ้อมสอบ: รับไฟล์ นำเข้า database อ่านใบงาน รันตัวตรวจ และทำข้อ 1 สดๆ'],
   sections: [
       ['kit', 'What You Get'], ['database', 'Load the Database'], ['spec', 'Read the Spec'], ['checker', 'Run the Checker'], ['q1', 'Question 1 Live'], ['adapt', 'From Sample to Exam'], ['after', 'Rules and Rehearsal'] ] };
